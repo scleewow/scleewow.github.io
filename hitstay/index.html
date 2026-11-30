@@ -192,6 +192,11 @@
         .seat .nm { font-weight: 900; font-size: 0.95rem; overflow-wrap: anywhere; }
         .seat .chips { text-align: right; font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
         .seat .chips b { font-size: 1rem; color: var(--ink); }
+        /* 그림과 숫자 가운데 정렬 */
+        .ph-left .pot { display: inline-flex; align-items: center; gap: 0.3rem; line-height: 1; }
+        .ph-left .pot .chip-stack { margin: 0; vertical-align: 0; }
+        .seat .chips { display: flex; align-items: center; justify-content: flex-end; gap: 0.25rem; line-height: 1; }
+        .seat .chips .chip-ico { margin: 0; vertical-align: 0; flex: 0 0 auto; }
         /* 판돈: 칩 더미 */
         .chip-stack { display: inline-flex; flex-direction: column-reverse; vertical-align: -0.1rem; margin-right: 0.3rem; }
         .chip-stack .chip-ico { width: 1.15rem; height: 0.55rem; border-radius: 50%; margin: -0.12rem 0 0; border-width: 2px; vertical-align: 0;
@@ -996,7 +1001,7 @@
             const ph = ended ? 'END' : pub.phase;
             document.getElementById('phase-name').innerText = ended ? '게임 종료' : (PHASE_NAME[ph] || '');
             const pot = (ph === 'SHOW' && pub.result) ? Object.values(pub.result.contrib || {}).reduce((a, b) => a + Number(b), 0) : potTotal();
-            document.getElementById('pot-total').innerHTML = ended ? '🏁' : `<span class="chip-stack"><span class="chip-ico"></span><span class="chip-ico"></span><span class="chip-ico"></span></span><b>${pot}</b>개`;
+            document.getElementById('pot-total').innerHTML = ended ? '🏁' : `<span class="chip-stack"><span class="chip-ico"></span><span class="chip-ico"></span><span class="chip-ico"></span></span><span><b>${pot}</b>개</span>`;
             const ti = turnInfo(ph);
             const tiEl = document.getElementById('turn-info');
             tiEl.innerHTML = `<div>${ti.html}</div>`;
