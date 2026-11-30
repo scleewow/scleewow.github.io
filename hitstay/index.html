@@ -989,6 +989,21 @@
             document.getElementById('force-btn').innerText = ph === 'SHOW' ? '⏭️ 다음 라운드 바로 시작' : '⏩ 강제 진행 (멈춘 사람 자동 처리)';
         }
 
+        // 라운드 결과 요약 (테이블 머리 오른쪽)
+        function resultSummary() {
+            const { pots, main, net } = roundOutcome();
+            if (!main) return '';
+            const names = ws => ws.map(w => esc(pname(w))).join(', ');
+            let head;
+            if (main.kind === 'win') head = `🏆 <b>${esc(pname(main.winners[0]))}</b> 승리! <b>+${net(main.winners[0])}</b>`;
+            else if (main.kind === 'fold') head = `🏆 <b>${esc(pname(main.winners[0]))}</b> 획득 (모두 포기)`;
+            else if (main.kind === 'tie') head = `🤝 <b>무승부</b> · ${names(main.winners)}`;
+            else head = `💥 <b>모두 초과</b> · 무승부`;
+            const side = pots.filter(pt => pt !== main && pt.kind !== 'return')
+                .map(pt => `사이드팟 ${pt.amount}개 → ${names(pt.winners)}`).join('<br>');
+            return head + (side ? `<br><small>${side}</small>` : '');
+        }
+
         // 테이블 머리 오른쪽: 누가 무엇을 해야 하는지
         function turnInfo(ph) {
             const t = pub.turn;
@@ -1004,7 +1019,7 @@
                 return { mine: me_, html: `${who}<br>${need ? `콜하려면 ${need}개` : '체크 가능'}` };
             }
             if (ph === 'HIT') return { mine: me_, html: `${who}<br>힛 또는 스테이` };
-            if (ph === 'SHOW') return { mine: false, html: pub.result && pub.result.byFold ? '<b>모두 포기!</b><br>남은 한 명이 가져가요' : '<b>승부!</b><br>모든 카드 공개' };
+            if (ph === 'SHOW') return { mine: false, html: resultSummary() };
             if (ph === 'END') return { mine: false, html: pub.endReason === 'bust' ? '<b>게임 종료</b><br>칩 0개인 사람이 나왔어요' : '<b>게임 종료</b><br>최대 라운드 완료' };
             return { mine: false, html: '' };
         }
@@ -1043,7 +1058,7 @@
                     cards += `<span class="my-sum ${tot > lim ? 'bust' : 'ok'}">합 ${tot}${tot > lim ? ' 초과!' : (tot === lim ? ' 🎯' : '')}</span>`;
                 } else if (shown) {
                     cards = res.hands[pid].cards.map(v => cardHtml(v)).join('') +
-                        `<span class="small" style="margin-left:0.25rem;">= <b style="color:${res.hands[pid].bust ? '#dc2626' : 'var(--ink)'}">${res.hands[pid].sum}</b>${res.hands[pid].bust ? ' 초과' : ''}</span>`;
+                        `<span class="small" style="margin-left:0.25rem;">= <b style="color:${res.hands[pid].bust ? '#dc2626' : 'var(--ink)'}">${res.hands[pid].sum}</b>${res.hands[pid].bust ? ' 초과' : ''} · ${res.hands[pid].cnt}장</span>`;
                 } else {
                     const open = r.open || [];
                     const hidden = Math.max(0, Number(r.cnt || 0) - open.length);
@@ -1136,52 +1151,8 @@
             raiseAmt = Math.min(max, Math.max(1, raiseAmt + d)); renderMyArea(pub.phase);
         }
 
-        function renderResult(ph) {
-            const el = document.getElementById('result-area');
-            const res = pub.result;
-            if (ph !== 'SHOW' || !res) { el.innerHTML = ''; return; }
-            const gains = res.gains || {}, contrib = res.contrib || {};
-            const oc = roundOutcome();
-            const winners = oc.winners;
-            const m = oc.main;
-            const head = !m ? '' : m.kind === 'win' ? `🏆 ${esc(pname(m.winners[0]))} 승리!`
-                : m.kind === 'fold' ? `🏆 ${esc(pname(m.winners[0]))} 획득! (모두 포기)`
-                : m.kind === 'tie' ? '🤝 무승부!' : '💥 모두 초과! 무승부';
-
-            const rows = seats().map(pid => {
-                const net = Number(gains[pid] || 0) - Number(contrib[pid] || 0);
-                const h = (res.hands || {})[pid];
-                const folded = rp(pid).folded;
-                const status = folded ? '포기' : (h ? (h.bust ? `${h.sum} (초과)` : `합 ${h.sum} · ${h.cnt}장`) : '');
-                return { pid, net, h, folded, status };
-            }).sort((a, b) => b.net - a.net);
-
-            const potLines = (res.pots || []).map((pt, i) => {
-                const label = (res.pots.length > 1) ? (i === 0 ? '메인팟' : `사이드팟${res.pots.length > 2 ? ' ' + i : ''}`) : '팟';
-                const w = pt.winners.map(pname).map(esc).join(', ');
-                const what = pt.kind === 'win' ? `🏆 ${w} 승리`
-                    : pt.kind === 'fold' ? `🏆 ${w} (모두 포기)`
-                    : pt.kind === 'tie' ? `🤝 무승부 → ${w} 나눠 가짐`
-                    : pt.kind === 'allbust' ? `💥 모두 초과 무승부 → ${w} 나눠 가짐`
-                    : `↩️ ${w} 혼자 더 건 칩 (본인이 가져감)`;
-                return `• ${label} ${pt.amount}개: ${what}`;
-            }).join('<br>');
-
-            const remain = Math.max(0, Math.ceil((Number(pub.deadline || 0) - serverNow()) / 1000));
-            el.innerHTML = `
-                <div class="card">
-                    <div class="small">라운드 ${pub.round} 결과 · 한계 숫자 ${pub.limit}</div>
-                    <div class="res-head">${head}</div>
-                    ${rows.map(x => `
-                        <div class="res-row ${winners.has(x.pid) ? 'win' : ''} ${x.h && x.h.bust ? 'bust' : ''}">
-                            <span class="nm">${winners.has(x.pid) ? '🏆 ' : ''}${esc(pname(x.pid))}${x.pid === myPlayerId ? ' (나)' : ''} <span class="small">${esc(x.status)}</span></span>
-                            <span class="gain ${x.net > 0 ? 'plus' : (x.net < 0 ? 'minus' : '')}">${x.net > 0 ? '+' : ''}${x.net}</span>
-                            ${x.h ? `<div class="cards">${x.h.cards.map(v => cardHtml(v)).join('')}</div>` : ''}
-                        </div>`).join('')}
-                    <div class="pot-sum">${potLines}</div>
-                    <p class="small" style="margin-top:0.5rem;" id="next-round-text">${remain}초 뒤 다음 단계로 넘어갑니다.</p>
-                </div>`;
-        }
+        // 라운드 결과는 현황판(테이블)에 모두 표시하므로 별도 결과 영역은 쓰지 않는다
+        function renderResult() { document.getElementById('result-area').innerHTML = ''; }
 
         // ===== 라운드 승자 정리 / 연출 =====
         function roundOutcome() {
@@ -1245,7 +1216,7 @@
             const b = document.getElementById('win-banner');
             b.classList.remove('hidden');
             if (winBannerTimer) clearTimeout(winBannerTimer);
-            winBannerTimer = setTimeout(hideWinBanner, 3800);
+            winBannerTimer = setTimeout(hideWinBanner, 2500);
         }
         let winBannerTimer = null;
         function hideWinBanner() {
