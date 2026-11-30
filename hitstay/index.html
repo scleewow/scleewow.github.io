@@ -396,6 +396,10 @@
                             <option value="1">포커 룰 (올인 · 사이드팟)</option>
                         </select>
                     </div>
+                    <div>
+                        <label class="small" for="opt-showSec">결과 공개 시간</label>
+                        <select id="opt-showSec" onchange="setOption('showSec', this.value)"></select>
+                    </div>
                 </div>
                 <p class="small" id="side-desc" style="margin-top:0.5rem; text-align:left;"></p>
                 <p class="small" style="margin-top:0.3rem; text-align:left;">※ 시간이 지나면 공개 카드는 랜덤, 베팅은 콜(체크), 힛/스테이는 스테이로 자동 처리됩니다.</p>
@@ -550,7 +554,7 @@
             </div>
             <div id="tab-play" class="tab-body hidden">
                 <h4>🏠 대기실</h4>
-                <p>• 방장이 시작 칩, 차례 제한 시간, 최대 라운드, 베팅 방식을 정하고 시작합니다. (2~7명)<br>
+                <p>• 방장이 시작 칩, 차례 제한 시간, 최대 라운드, 베팅 방식, 결과 공개 시간을 정하고 시작합니다. (2~7명)<br>
                 • 자리 순서는 랜덤으로 정해집니다.</p>
                 <h4>🤖 AI 봇</h4>
                 <p>• 인원이 모자라면 방장이 대기실에서 봇을 추가할 수 있습니다. (쉬움 · 보통 · 어려움)<br>
@@ -564,7 +568,7 @@
                 <h4>⏱️ 시간 초과</h4>
                 <p>• 공개 카드를 고르지 않으면 랜덤으로 공개, 베팅 차례는 <b>자동 콜(체크)</b>, 힛/스테이 차례는 <b>자동 스테이</b>입니다.<br>
                 • 방장은 언제든 '강제 진행'으로 멈춘 사람을 자동 처리할 수 있습니다.<br>
-                • 라운드 결과 화면은 잠시 뒤 자동으로 다음 라운드로 넘어갑니다. (방장은 바로 넘길 수 있음)</p>
+                • 라운드 결과는 방장이 정한 시간 동안 보여준 뒤 다음 라운드로 넘어갑니다. "방장이 넘길 때까지"로 정하면 방장이 다음 라운드 버튼을 눌러야 진행됩니다.</p>
                 <h4>🔄 새로고침 / 재접속</h4>
                 <p>• 같은 기기·같은 브라우저라면 새로고침해도 자리가 그대로 유지됩니다.<br>
                 • 게임 중에 들어온 사람은 구경만 하고, 다음 게임부터 참여합니다.</p>
@@ -741,6 +745,8 @@
         const CHIP_OPTIONS = [10, 20, 30, 40, 50, 70, 100, 130];
         const TIME_OPTIONS = [0, 10, 15, 20, 30, 45, 60, 90, 120];
         const ROUND_OPTIONS = [0, 10, 15, 20, 30, 40, 50];
+        const SHOW_OPTIONS = [5, 10, 15, 20, 30, 45, 60, 0];
+        const fmtShow = s => Number(s) > 0 ? `${s}초` : '방장이 넘길 때까지';
         const PHASE_NAME = { OPEN: '카드 공개', BET1: '1차 베팅', HIT: '힛 / 스테이', BET2: '2차 베팅', SHOW: '라운드 결과' };
 
         let roomCode = '', myPlayerId = '', myNickname = '', isHost = false;
@@ -799,6 +805,7 @@
 
             document.getElementById('opt-startChips').innerHTML = CHIP_OPTIONS.map(s => `<option value="${s}">${s}개</option>`).join('');
             document.getElementById('opt-turnSec').innerHTML = TIME_OPTIONS.map(s => `<option value="${s}">${fmtSec(s)}</option>`).join('');
+            document.getElementById('opt-showSec').innerHTML = SHOW_OPTIONS.map(s => `<option value="${s}">${fmtShow(s)}</option>`).join('');
             document.getElementById('opt-maxRounds').innerHTML = ROUND_OPTIONS.map(s => `<option value="${s}">${s ? s + '라운드' : '무제한'}</option>`).join('');
 
             setInterval(uiLoop, 250);
@@ -904,10 +911,10 @@
             const keys = Object.keys(players);
             document.getElementById('player-count').innerText = keys.length;
 
-            const st = Object.assign({ startChips: 30, turnSec: 30, maxRounds: 20, sidePot: 0 }, pub.settings || {});
+            const st = Object.assign({ startChips: 30, turnSec: 30, maxRounds: 20, sidePot: 0, showSec: 15 }, pub.settings || {});
             document.getElementById('host-setting-card').classList.toggle('hidden', !isHost);
             document.getElementById('guest-setting-card').classList.toggle('hidden', isHost);
-            ['startChips', 'turnSec', 'maxRounds', 'sidePot'].forEach(k => {
+            ['startChips', 'turnSec', 'maxRounds', 'sidePot', 'showSec'].forEach(k => {
                 const el = document.getElementById('opt-' + k);
                 if (el && document.activeElement !== el) el.value = String(st[k]);
             });
@@ -916,7 +923,7 @@
                 : '원작 룰: 포기하지 않은 사람 중 칩이 가장 적은 사람이 낼 수 있는 만큼까지만 베팅할 수 있습니다.';
             document.getElementById('side-desc').innerText = sideText;
             document.getElementById('guest-setting-text').innerHTML =
-                `⚙️ 시작 칩 <b>${st.startChips}개</b> · 차례 제한 <b>${fmtSec(st.turnSec)}</b> · 최대 <b>${st.maxRounds ? st.maxRounds + '라운드' : '무제한'}</b><br>💰 ${esc(sideText)}`;
+                `⚙️ 시작 칩 <b>${st.startChips}개</b> · 차례 제한 <b>${fmtSec(st.turnSec)}</b> · 최대 <b>${st.maxRounds ? st.maxRounds + '라운드' : '무제한'}</b> · 결과 공개 <b>${fmtShow(st.showSec)}</b><br>💰 ${esc(sideText)}`;
 
             const listEl = document.getElementById('lobby-player-list');
             listEl.innerHTML = keys.map(pid => {
@@ -1170,7 +1177,7 @@
                 return show(title(`⏳ ${turnName}님 차례 · 내 합 ${tot} / ${lim}`) + hitButtons(false), false);
             }
             // 라운드 결과
-            return show(title('🏁 라운드 결과 확인 중 · 곧 다음 라운드') + betButtons(false), false);
+            return show(title(pub.deadline == null ? '🏁 라운드 결과 · 방장이 다음 라운드를 시작하면 진행돼요' : '🏁 라운드 결과 확인 중 · 곧 다음 라운드') + betButtons(false), false);
         }
         function stepRaise(d) {
             const max = Math.max(1, maxLevel(myPlayerId) - curMax());
@@ -1290,7 +1297,7 @@
             const el = document.getElementById('timer-display');
             const setT = (val, warn) => { el.innerText = val; el.classList.toggle('timer-warning', !!warn); };
             if (!pub || pub.state !== 'PLAY') { setT('⏱ --:--'); return; }
-            if (pub.deadline == null) { setT('⏱ 무제한'); return; }
+            if (pub.deadline == null) { setT(pub.phase === 'SHOW' ? '⏭ 방장 대기' : '⏱ 무제한'); return; }
             const remain = Math.max(0, Math.ceil((Number(pub.deadline) - serverNow()) / 1000));
             if (pub.phase === 'SHOW') {
                 setT(`⏭ ${remain}초`);
