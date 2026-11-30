@@ -111,11 +111,60 @@
             background: var(--felt); border: 3px solid var(--gold-d); border-radius: 18px; padding: 0.7rem;
             margin-bottom: 0.9rem; box-shadow: inset 0 0 30px rgba(0,0,0,0.35);
         }
-        .pot-line { text-align: center; color: #fff; margin-bottom: 0.55rem; }
-        .pot-line .phase { display: inline-block; background: rgba(0,0,0,0.3); border: 1px solid var(--gold); color: var(--gold); font-weight: 900; border-radius: 999px; padding: 0.15rem 0.7rem; font-size: 0.85rem; }
-        .pot-line .pot { font-size: 1.25rem; font-weight: 900; margin-top: 0.3rem; }
-        .pot-line .pot b { color: var(--gold); font-size: 1.5rem; }
-        .pot-line .desc { font-size: 0.8rem; color: #d7e7dc; margin-top: 0.15rem; }
+        /* 상단 상태바 (스크롤해도 고정) */
+        .status-bar {
+            position: sticky; top: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; gap: 0.4rem;
+            background: var(--felt-d); color: #e8efe9; border: 2px solid var(--gold-d); border-radius: 10px;
+            padding: 0.35rem 0.6rem; margin-bottom: 0.6rem; font-size: 0.82rem; font-weight: bold; white-space: nowrap;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+        }
+        .status-bar .limit { color: var(--gold); font-size: 1rem; }
+        .status-bar .limit b { font-size: 1.25rem; }
+        .status-bar .timer { min-width: 4.2rem; text-align: right; }
+        .status-bar .timer.timer-warning { color: #fca5a5 !important; animation: pulse 1s infinite; }
+
+        /* 테이블 머리: 왼쪽 상황 / 오른쪽 할 일 */
+        .pot-head { display: grid; grid-template-columns: auto 1fr; gap: 0.45rem; margin-bottom: 0.5rem; }
+        .ph-left, .ph-right {
+            background: rgba(0,0,0,0.28); border: 1px solid rgba(212,169,55,0.6); border-radius: 10px;
+            padding: 0.35rem 0.6rem; color: #fff; display: flex; flex-direction: column; justify-content: center;
+        }
+        .ph-left { align-items: center; min-width: 6.2rem; }
+        .ph-left .phase { color: var(--gold); font-weight: 900; font-size: 0.82rem; }
+        .ph-left .pot { font-size: 1.05rem; font-weight: 900; }
+        .ph-left .pot b { color: var(--gold); font-size: 1.3rem; }
+        .ph-right { font-size: 0.82rem; line-height: 1.35; color: #d7e7dc; }
+        .ph-right b { color: #fff; font-size: 0.95rem; }
+        .ph-right.myturn { background: #f59e0b; border-color: #fde68a; color: #451a03; animation: glowTurn 1.2s infinite; }
+        .ph-right.myturn b { color: #451a03; }
+        @keyframes glowTurn { 0%,100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.7); } 50% { box-shadow: 0 0 0 5px rgba(245,158,11,0); } }
+
+        /* 내 자리의 내 카드 */
+        .pc.mine-hid { border-style: dashed; opacity: 0.8; background: #f3f4f6; }
+        .pc.pickable { cursor: pointer; animation: wiggle 1.4s infinite; }
+        .pc.picked { outline: 3px solid #f59e0b; transform: translateY(-3px); opacity: 1; }
+        @keyframes wiggle { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+        .my-sum { font-size: 0.78rem; margin-left: 0.25rem; font-weight: bold; }
+        .my-sum.bust { color: #dc2626; } .my-sum.ok { color: var(--accent); }
+
+        /* 하단 고정 행동 바 */
+        .action-bar {
+            position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; z-index: 900;
+            width: 100%; max-width: 760px; background: #fffbeb; border-top: 3px solid #f59e0b;
+            border-radius: 14px 14px 0 0; box-shadow: 0 -6px 18px rgba(0,0,0,0.3);
+            padding: 0.55rem 0.7rem calc(0.6rem + env(safe-area-inset-bottom));
+            animation: slideUp 0.25s ease-out;
+        }
+        @keyframes slideUp { from { transform: translate(-50%, 100%); } to { transform: translate(-50%, 0); } }
+        .action-bar .ab-title { font-size: 0.82rem; font-weight: bold; color: #b45309; margin-bottom: 0.3rem; text-align: center; }
+        .action-bar button { margin-top: 0; padding: 0.7rem 0.4rem; }
+        .action-bar .btn-row { display: flex; gap: 0.4rem; }
+        .action-bar .raise-row { display: flex; gap: 0.3rem; margin-top: 0.4rem; align-items: center; }
+        .action-bar .raise-row .stp { width: 2.6rem; flex: 0 0 auto; background: #6b7068; padding: 0.6rem 0; }
+        .action-bar .raise-row .amt { min-width: 2.6rem; text-align: center; font-weight: 900; font-size: 1.15rem; }
+        .action-bar .raise-row .mx { width: auto; flex: 0 0 auto; background: #e7e5dc; color: var(--ink); padding: 0.6rem 0.55rem; font-size: 0.8rem; }
+        .action-bar .raise-row .go { flex: 1; }
+        body.has-bar { padding-bottom: 9.5rem; }
         .seats { display: grid; gap: 0.4rem; }
         @media (min-width: 640px) { .seats { grid-template-columns: 1fr 1fr; } }
         .seat {
@@ -365,22 +414,24 @@
 
         <!-- 3. 게임 화면 -->
         <div id="screen-game" class="hidden">
-            <div class="top-row">
-                <div class="badge" id="round-badge"></div>
-                <div class="badge limit" id="limit-badge"></div>
-                <div class="badge" id="timer-display"><small>제한 시간</small><span class="val">--:--</span></div>
+            <div class="status-bar">
+                <span id="round-badge"></span>
+                <span class="limit" id="limit-badge"></span>
+                <span class="timer" id="timer-display">⏱ --:--</span>
             </div>
 
             <div class="table">
-                <div class="pot-line">
-                    <div class="phase" id="phase-name"></div>
-                    <div class="pot" id="pot-total"></div>
-                    <div class="desc" id="phase-desc"></div>
+                <div class="pot-head">
+                    <div class="ph-left">
+                        <span class="phase" id="phase-name"></span>
+                        <span class="pot" id="pot-total"></span>
+                    </div>
+                    <div class="ph-right" id="turn-info"></div>
                 </div>
                 <div class="seats" id="seats"></div>
             </div>
 
-            <div id="my-area"></div>
+            <div id="my-area" class="action-bar hidden"></div>
             <div id="result-area"></div>
 
             <div class="card hidden" id="log-card">
@@ -900,16 +951,18 @@
             if (!pub) return;
             const ended = pub.state === 'ENDED';
             const st = pub.settings || {};
-            document.getElementById('round-badge').innerHTML =
-                `<small>라운드${st.maxRounds ? ' / ' + st.maxRounds : ''}</small><span class="val">${pub.round || '-'}</span><small>기본 베팅 ${pub.baseBet || 1}개 · 남은 카드 ${pub.deckLeft ?? '-'}장</small>`;
-            document.getElementById('limit-badge').innerHTML =
-                `<small>🎲 한계 숫자</small><span class="num">${pub.limit ?? '-'}</span><small>${Number(st.sidePot) === 1 ? '포커 룰' : '원작 룰'}</small>`;
+            document.getElementById('round-badge').innerText =
+                `R${pub.round || '-'}${st.maxRounds ? '/' + st.maxRounds : ''} · 기본 ${pub.baseBet || 1} · 덱 ${pub.deckLeft ?? '-'}`;
+            document.getElementById('limit-badge').innerHTML = `🎲 한계 <b>${pub.limit ?? '-'}</b>`;
 
             const ph = ended ? 'END' : pub.phase;
             document.getElementById('phase-name').innerText = ended ? '게임 종료' : (PHASE_NAME[ph] || '');
             const pot = (ph === 'SHOW' && pub.result) ? Object.values(pub.result.contrib || {}).reduce((a, b) => a + Number(b), 0) : potTotal();
-            document.getElementById('pot-total').innerHTML = ended ? '🏁' : `총 베팅 <b>${pot}</b>개`;
-            document.getElementById('phase-desc').innerText = phaseDesc(ph);
+            document.getElementById('pot-total').innerHTML = ended ? '🏁' : `💰 <b>${pot}</b>개`;
+            const ti = turnInfo(ph);
+            const tiEl = document.getElementById('turn-info');
+            tiEl.innerHTML = `<div>${ti.html}</div>`;
+            tiEl.classList.toggle('myturn', ti.mine);
 
             renderSeats(ended ? 'SHOW' : ph);
             renderMyArea(ph);
@@ -923,17 +976,24 @@
             document.getElementById('force-btn').innerText = ph === 'SHOW' ? '⏭️ 다음 라운드 바로 시작' : '⏩ 강제 진행 (멈춘 사람 자동 처리)';
         }
 
-        function phaseDesc(ph) {
-            const t = pub.turn ? pname(pub.turn) : '';
+        // 테이블 머리 오른쪽: 누가 무엇을 해야 하는지
+        function turnInfo(ph) {
+            const t = pub.turn;
+            const me_ = t === myPlayerId;
+            const who = t ? (me_ ? '👉 <b>내 차례!</b>' : `👉 <b>${esc(pname(t))}</b>님 차례`) : '';
             if (ph === 'OPEN') {
                 const left = seats().filter(pid => !rp(pid).opened).length;
-                return `카드 3장 중 공개할 1장을 고르세요. (남은 사람 ${left}명, 모두 고르면 한꺼번에 공개)`;
+                const mine = inGame() && !rp(myPlayerId).opened;
+                return { mine, html: mine ? '👉 <b>공개할 카드 1장</b>을<br>내 자리에서 골라 주세요' : `공개할 카드 고르는 중<br>(남은 사람 ${left}명)` };
             }
-            if (ph === 'BET1' || ph === 'BET2') return t ? `${t}님의 베팅 차례 · 콜하려면 ${Math.max(0, curMax() - Number(rp(pub.turn).contrib || 0))}개` : '';
-            if (ph === 'HIT') return t ? `${t}님의 차례 · 힛 또는 스테이` : '';
-            if (ph === 'SHOW') return pub.result && pub.result.byFold ? '모두 포기해서 남은 한 명이 가져갑니다.' : '모든 카드를 공개하고 승부!';
-            if (ph === 'END') return pub.endReason === 'bust' ? '칩이 0개가 된 플레이어가 나와 게임이 끝났습니다.' : '최대 라운드가 끝났습니다.';
-            return '';
+            if (ph === 'BET1' || ph === 'BET2') {
+                const need = t ? Math.max(0, curMax() - Number(rp(t).contrib || 0)) : 0;
+                return { mine: me_, html: `${who}<br>${need ? `콜하려면 ${need}개` : '체크 가능'}` };
+            }
+            if (ph === 'HIT') return { mine: me_, html: `${who}<br>힛 또는 스테이` };
+            if (ph === 'SHOW') return { mine: false, html: pub.result && pub.result.byFold ? '<b>모두 포기!</b><br>남은 한 명이 가져가요' : '<b>승부!</b><br>모든 카드 공개' };
+            if (ph === 'END') return { mine: false, html: pub.endReason === 'bust' ? '<b>게임 종료</b><br>칩 0개인 사람이 나왔어요' : '<b>게임 종료</b><br>최대 라운드 완료' };
+            return { mine: false, html: '' };
         }
 
         function renderSeats(ph) {
@@ -952,7 +1012,23 @@
 
                 let cards;
                 const shown = ph === 'SHOW' && res.hands && res.hands[pid];
-                if (shown) {
+                const mineLive = pid === myPlayerId && pub.state === 'PLAY' && me && (me.hand || []).length && !shown;
+                if (mineLive) {
+                    const hand = me.hand;
+                    const openIdx = (r.openIdx != null) ? Number(r.openIdx) : (me.openPick != null ? Number(me.openPick) : null);
+                    const picking = ph === 'OPEN' && !r.opened;
+                    const key = pid + ':' + pub.round;
+                    const before = seenCards[key] || 0;
+                    cards = hand.map((v, i) => {
+                        const isOpen = i >= 3 || openIdx === i;
+                        const cls = [isOpen ? '' : 'mine-hid', picking ? 'pickable' : '', picking && selOpen === i ? 'picked' : '',
+                                     i >= 3 && i >= before && before > 0 ? 'new' : ''].join(' ');
+                        return picking ? cardHtml(v, cls).replace('<span ', `<span onclick="pickOpen(${i})" `) : cardHtml(v, cls);
+                    }).join('');
+                    seenCards[key] = hand.length;
+                    const tot = sum(hand), lim = Number(pub.limit);
+                    cards += `<span class="my-sum ${tot > lim ? 'bust' : 'ok'}">합 ${tot}${tot > lim ? ' 초과!' : (tot === lim ? ' 🎯' : '')}</span>`;
+                } else if (shown) {
                     cards = res.hands[pid].cards.map(v => cardHtml(v)).join('') +
                         `<span class="small" style="margin-left:0.25rem;">= <b style="color:${res.hands[pid].bust ? '#dc2626' : 'var(--ink)'}">${res.hands[pid].sum}</b>${res.hands[pid].bust ? ' 초과' : ''}</span>`;
                 } else {
@@ -989,88 +1065,62 @@
             document.getElementById('seats').innerHTML = html;
         }
 
+        // 하단 고정 행동 바 (내가 할 일이 있을 때만)
         function renderMyArea(ph) {
             const el = document.getElementById('my-area');
-            if (pub.state !== 'PLAY') { el.innerHTML = ''; return; }
-            if (!inGame()) {
-                el.innerHTML = `<div class="card"><p class="wait-msg">👀 이번 게임은 구경 중입니다. 다음 게임부터 참여할 수 있어요.</p></div>`;
-                return;
-            }
+            const show = html => {
+                el.innerHTML = html;
+                el.classList.toggle('hidden', !html);
+                document.body.classList.toggle('has-bar', !!html);
+            };
+            if (pub.state !== 'PLAY' || !inGame()) return show('');
             const r = rp(myPlayerId);
-            const hand = (me && me.hand) || [];
-            const openIdx = (r.openIdx != null) ? Number(r.openIdx) : (me && me.openPick != null ? Number(me.openPick) : null);
-            const lim = Number(pub.limit);
-            const total = sum(hand);
+            if (r.folded) return show('');
             const myTurn = pub.turn === myPlayerId;
 
-            const cardsHtml = hand.map((v, i) => {
-                const isOpen = i >= 3 || (openIdx === i);
-                const sel = ph === 'OPEN' && !r.opened && selOpen === i;
-                const clickable = ph === 'OPEN' && !r.opened;
-                return `<span class="pc big ${Number(v) < 0 ? 'neg' : (Number(v) >= 6 ? 'hi' : '')} ${isOpen ? 'open' : ''} ${sel ? 'sel' : ''} ${clickable ? 'pc-btn' : ''}"
-                    ${clickable ? `onclick="pickOpen(${i})"` : ''}>${Number(v)}</span>`;
-            }).join('');
-
-            let controls = '';
-            if (r.folded) {
-                controls = `<p class="wait-msg" style="color:var(--muted);">이번 라운드는 포기했습니다.</p>`;
-            } else if (ph === 'OPEN') {
-                controls = r.opened
-                    ? `<p class="wait-msg">✅ 공개할 카드를 골랐습니다. 다른 사람을 기다리는 중…</p>`
-                    : `<p class="small">공개할 카드 1장을 누른 뒤 공개하기를 눌러 주세요.</p>
-                       <button ${selOpen === null || busy ? 'disabled' : ''} onclick="doOpen()">👁️ 이 카드 공개하기</button>`;
-            } else if ((ph === 'BET1' || ph === 'BET2') && myTurn && !r.allin) {
+            if (ph === 'OPEN' && !r.opened) {
+                return show(`
+                    <div class="ab-title">👆 내 자리에서 공개할 카드 1장을 누르세요</div>
+                    <button ${selOpen === null || busy ? 'disabled' : ''} onclick="doOpen()">👁️ ${selOpen === null ? '카드를 먼저 고르세요' : '이 카드 공개하기'}</button>`);
+            }
+            if ((ph === 'BET1' || ph === 'BET2') && myTurn && !r.allin) {
                 const cur = curMax();
                 const myC = Number(r.contrib || 0), mySt = chipsOf(myPlayerId);
                 const need = Math.max(0, cur - myC);
-                const callLabel = need === 0 ? '✋ 체크' : (mySt <= need ? `🔥 올인 콜 (${mySt}개)` : `📞 콜 (${need}개)`);
+                const callLabel = need === 0 ? '✋ 체크' : (mySt <= need ? `🔥 올인 콜 ${mySt}` : `📞 콜 ${need}개`);
                 const maxRaise = canRaiseOthers(myPlayerId) ? Math.max(0, maxLevel(myPlayerId) - cur) : 0;
                 if (raiseAmt > maxRaise) raiseAmt = Math.max(1, maxRaise);
                 const raisePay = cur + raiseAmt - myC;
-                controls = `
+                return show(`
+                    <div class="ab-title">🔔 내 베팅 차례 · 보유 ${mySt}개</div>
                     <div class="btn-row">
                         <button ${busy ? 'disabled' : ''} onclick="doBet('call')">${callLabel}</button>
                         <button class="danger" ${busy ? 'disabled' : ''} onclick="doBet('fold')">🏳️ 포기</button>
                     </div>
                     ${maxRaise >= 1 ? `
-                    <div class="raise-box">
-                        <div class="small">레이즈 (최대 +${maxRaise}개)</div>
-                        <div class="stepper">
-                            <button class="secondary" onclick="stepRaise(-1)">−</button>
-                            <span class="amt">+${raiseAmt}</span>
-                            <button class="secondary" onclick="stepRaise(1)">+</button>
-                        </div>
-                        <div class="quick">
-                            <button onclick="setRaise(1)">+1</button><button onclick="setRaise(3)">+3</button>
-                            <button onclick="setRaise(5)">+5</button><button onclick="setRaise(${maxRaise})">최대</button>
-                        </div>
-                        <button class="gold" ${busy ? 'disabled' : ''} onclick="doBet('raise')">⬆️ 레이즈 +${raiseAmt} (칩 ${raisePay}개 내기${raisePay >= mySt ? ' · 올인' : ''})</button>
-                    </div>` : `<p class="small" style="margin-top:0.4rem;">${canRaiseOthers(myPlayerId) ? '베팅 한도에 도달해 레이즈할 수 없습니다.' : '레이즈를 받을 상대가 없어 콜 또는 포기만 할 수 있습니다.'}</p>`}`;
-            } else if (ph === 'HIT' && myTurn) {
-                controls = `
+                    <div class="raise-row">
+                        <button class="stp" onclick="stepRaise(-1)">−</button>
+                        <span class="amt">+${raiseAmt}</span>
+                        <button class="stp" onclick="stepRaise(1)">+</button>
+                        <button class="mx" onclick="setRaise(${maxRaise})">최대</button>
+                        <button class="gold go" ${busy ? 'disabled' : ''} onclick="doBet('raise')">⬆️ 레이즈 (${raisePay}개${raisePay >= mySt ? ' 올인' : ''})</button>
+                    </div>` : `<div class="small" style="margin-top:0.35rem; text-align:center;">${canRaiseOthers(myPlayerId) ? '베팅 한도에 도달해 레이즈할 수 없어요.' : '레이즈를 받을 상대가 없어요.'}</div>`}`);
+            }
+            if (ph === 'HIT' && myTurn) {
+                const hand = (me && me.hand) || [];
+                const tot = sum(hand), lim = Number(pub.limit);
+                return show(`
+                    <div class="ab-title">🔔 내 차례 · 합 ${tot} / 한계 ${lim} · 남은 카드 ${pub.deckLeft}장</div>
                     <div class="btn-row">
                         <button ${busy ? 'disabled' : ''} onclick="doHit('hit')">🃏 힛 (1장 더)</button>
                         <button class="secondary" ${busy ? 'disabled' : ''} onclick="doHit('stay')">✋ 스테이</button>
-                    </div>
-                    <p class="small" style="margin-top:0.35rem;">남은 카드 ${pub.deckLeft}장 · 스테이하면 이번 라운드에는 다시 힛할 수 없어요.</p>`;
-            } else if (ph === 'SHOW') {
-                controls = '';
-            } else if (r.allin && (ph === 'BET1' || ph === 'BET2')) {
-                controls = `<p class="wait-msg">🔥 올인 상태입니다. 베팅은 하지 않고 승부까지 갑니다.</p>`;
-            } else if (ph === 'HIT' && r.stayed) {
-                controls = `<p class="wait-msg">✋ 스테이했습니다. ${pub.turn ? esc(pname(pub.turn)) + '님 차례' : ''}</p>`;
-            } else {
-                controls = `<p class="wait-msg">⏳ ${pub.turn ? esc(pname(pub.turn)) + '님 차례입니다.' : '잠시 기다려 주세요.'}</p>`;
+                    </div>`);
             }
-
-            el.innerHTML = `
-                <div class="card my-box ${myTurn ? 'turn' : ''}">
-                    <h3>${myTurn ? '🔔 내 차례!' : '🃏 내 카드'}</h3>
-                    <div class="my-cards">${cardsHtml}</div>
-                    <div class="sum-line ${total > lim ? 'bust' : 'ok'}">합계 <b>${total}</b> / 한계 ${lim} ${total > lim ? '· ⚠️ 초과!' : (lim - total === 0 ? '· 🎯 딱 맞음!' : `· 여유 ${lim - total}`)}</div>
-                    <div class="small" style="margin-bottom:0.3rem;">보유 칩 ${chipsOf(myPlayerId)}개 · 이번 라운드 베팅 ${Number(r.contrib || 0)}개</div>
-                    ${controls}
-                </div>`;
+            show('');
+        }
+        function stepRaise(d) {
+            const max = Math.max(1, maxLevel(myPlayerId) - curMax());
+            raiseAmt = Math.min(max, Math.max(1, raiseAmt + d)); renderMyArea(pub.phase);
         }
 
         function renderResult(ph) {
@@ -1191,8 +1241,7 @@
         }
 
         // ===== 행동 =====
-        function pickOpen(i) { selOpen = i; renderMyArea(pub.phase); }
-        function stepRaise(d) { raiseAmt = Math.max(1, raiseAmt + d); renderMyArea(pub.phase); }
+        function pickOpen(i) { selOpen = i; renderGame(); }
         function setRaise(n) { raiseAmt = Math.max(1, n); renderMyArea(pub.phase); }
 
         function act(kind, val) {
@@ -1229,22 +1278,18 @@
         // ===== 타이머 / 진행 루프 =====
         function updateTimer() {
             const el = document.getElementById('timer-display');
-            const setT = (label, val, warn) => {
-                el.innerHTML = `<small>${label}</small><span class="val">${val}</span>`;
-                el.classList.toggle('timer-warning', !!warn);
-            };
-            if (!pub || pub.state !== 'PLAY') { setT('제한 시간', '--:--'); return; }
-            if (pub.deadline == null) { setT('제한 시간', '무제한'); return; }
+            const setT = (val, warn) => { el.innerText = val; el.classList.toggle('timer-warning', !!warn); };
+            if (!pub || pub.state !== 'PLAY') { setT('⏱ --:--'); return; }
+            if (pub.deadline == null) { setT('⏱ 무제한'); return; }
             const remain = Math.max(0, Math.ceil((Number(pub.deadline) - serverNow()) / 1000));
             if (pub.phase === 'SHOW') {
-                setT('다음 라운드까지', `${remain}초`);
+                setT(`⏭ ${remain}초`);
                 const t = document.getElementById('next-round-text');
                 if (t) t.innerText = `${remain}초 뒤 다음 단계로 넘어갑니다.`;
                 return;
             }
-            const m = String(Math.floor(remain / 60)).padStart(2, '0');
-            const s = String(remain % 60).padStart(2, '0');
-            setT('제한 시간', remain === 0 ? '시간 초과' : `${m}:${s}`, remain <= 10);
+            const m = Math.floor(remain / 60), s = String(remain % 60).padStart(2, '0');
+            setT(remain === 0 ? '⏱ 초과' : `⏱ ${m}:${s}`, remain <= 10);
         }
 
         function uiLoop() {
