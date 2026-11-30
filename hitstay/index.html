@@ -172,7 +172,13 @@
         .action-bar .raise-row .amt { min-width: 2.6rem; text-align: center; font-weight: 900; font-size: 1.15rem; }
         .action-bar .raise-row .mx { width: auto; flex: 0 0 auto; background: #e7e5dc; color: var(--ink); padding: 0.6rem 0.55rem; font-size: 0.8rem; }
         .action-bar .raise-row .go { flex: 1; }
-        body.has-bar { padding-bottom: 9.5rem; }
+        body.has-bar { padding-bottom: 10rem; }
+        .action-bar { min-height: 8.6rem; transition: background 0.2s, border-color 0.2s; animation: none; }
+        .action-bar.idle { background: #f5f5f0; border-top-color: #a8a29e; box-shadow: 0 -4px 12px rgba(0,0,0,0.18); }
+        .action-bar .ab-title { color: #57534e; }
+        .action-bar .ab-title.hot { color: #b45309; font-size: 0.9rem; }
+        .action-bar .hit-note { text-align: center; margin-top: 0.45rem; }
+        .action-bar .raise-row button:disabled { opacity: 0.45; }
         .seats { display: grid; gap: 0.4rem; }
         @media (min-width: 640px) { .seats { grid-template-columns: 1fr 1fr; } }
         .seat {
@@ -1093,58 +1099,78 @@
             document.getElementById('seats').innerHTML = html;
         }
 
-        // 하단 고정 행동 바 (내가 할 일이 있을 때만)
+        // 하단 고정 행동 바: 게임 중에는 항상 같은 자리에 있고, 내 차례가 아니면 버튼이 비활성화된다
         function renderMyArea(ph) {
             const el = document.getElementById('my-area');
-            const show = html => {
+            const show = (html, active) => {
                 el.innerHTML = html;
                 el.classList.toggle('hidden', !html);
+                el.classList.toggle('idle', !!html && !active);
                 document.body.classList.toggle('has-bar', !!html);
             };
             if (pub.state !== 'PLAY' || !inGame()) return show('');
             const r = rp(myPlayerId);
-            if (r.folded) return show('');
-            const myTurn = pub.turn === myPlayerId;
+            const myTurn = pub.turn === myPlayerId && !r.folded;
+            const turnName = pub.turn ? esc(pname(pub.turn)) : '';
+            const D = 'disabled';
 
-            if (ph === 'OPEN' && !r.opened) {
-                return show(`
-                    <div class="ab-title">👆 내 자리에서 공개할 카드 1장을 누르세요</div>
-                    <button ${selOpen === null || busy ? 'disabled' : ''} onclick="doOpen()">👁️ ${selOpen === null ? '카드를 먼저 고르세요' : '이 카드 공개하기'}</button>`);
-            }
-            if ((ph === 'BET1' || ph === 'BET2') && myTurn && !r.allin) {
+            // 베팅 버튼 묶음 (on=true 일 때만 누를 수 있음)
+            const betButtons = (on) => {
                 const cur = curMax();
                 const myC = Number(r.contrib || 0), mySt = chipsOf(myPlayerId);
                 const need = Math.max(0, cur - myC);
-                const callLabel = need === 0 ? '✋ 체크' : (mySt <= need ? `🔥 올인 콜 ${mySt}` : `📞 콜 ${need}개`);
-                const maxRaise = canRaiseOthers(myPlayerId) ? Math.max(0, maxLevel(myPlayerId) - cur) : 0;
+                const callLabel = !on ? '📞 콜 / 체크' : need === 0 ? '✋ 체크' : (mySt <= need ? `🔥 올인 콜 ${mySt}` : `📞 콜 ${need}개`);
+                const maxRaise = on && canRaiseOthers(myPlayerId) ? Math.max(0, maxLevel(myPlayerId) - cur) : 0;
                 if (raiseAmt > maxRaise) raiseAmt = Math.max(1, maxRaise);
+                const canR = on && maxRaise >= 1;
                 const raisePay = cur + raiseAmt - myC;
-                return show(`
-                    <div class="ab-title">🔔 내 베팅 차례 · 보유 ${mySt}개</div>
+                const dis = !on || busy ? D : '';
+                return `
                     <div class="btn-row">
-                        <button ${busy ? 'disabled' : ''} onclick="doBet('call')">${callLabel}</button>
-                        <button class="danger" ${busy ? 'disabled' : ''} onclick="doBet('fold')">🏳️ 포기</button>
+                        <button ${dis} onclick="doBet('call')">${callLabel}</button>
+                        <button class="danger" ${dis} onclick="doBet('fold')">🏳️ 포기</button>
                     </div>
-                    ${maxRaise >= 1 ? `
                     <div class="raise-row">
-                        <button class="stp" onclick="stepRaise(-1)">−</button>
-                        <span class="amt">+${raiseAmt}</span>
-                        <button class="stp" onclick="stepRaise(1)">+</button>
-                        <button class="mx" onclick="setRaise(${maxRaise})">최대</button>
-                        <button class="gold go" ${busy ? 'disabled' : ''} onclick="doBet('raise')">⬆️ 레이즈 (${raisePay}개${raisePay >= mySt ? ' 올인' : ''})</button>
-                    </div>` : `<div class="small" style="margin-top:0.35rem; text-align:center;">${canRaiseOthers(myPlayerId) ? '베팅 한도에 도달해 레이즈할 수 없어요.' : '레이즈를 받을 상대가 없어요.'}</div>`}`);
-            }
-            if (ph === 'HIT' && myTurn) {
-                const hand = (me && me.hand) || [];
-                const tot = sum(hand), lim = Number(pub.limit);
-                return show(`
-                    <div class="ab-title">🔔 내 차례 · 합 ${tot} / 한계 ${lim} · 남은 카드 ${pub.deckLeft}장</div>
+                        <button class="stp" ${canR ? '' : D} onclick="stepRaise(-1)">−</button>
+                        <span class="amt">+${canR ? raiseAmt : '-'}</span>
+                        <button class="stp" ${canR ? '' : D} onclick="stepRaise(1)">+</button>
+                        <button class="mx" ${canR ? '' : D} onclick="setRaise(${maxRaise})">최대</button>
+                        <button class="gold go" ${canR && !busy ? '' : D} onclick="doBet('raise')">${canR
+                            ? `⬆️ 레이즈 (${raisePay}개${raisePay >= mySt ? ' 올인' : ''})`
+                            : (on ? (canRaiseOthers(myPlayerId) ? '레이즈 한도 도달' : '레이즈 상대 없음') : '⬆️ 레이즈')}</button>
+                    </div>`;
+            };
+            const hitButtons = (on) => `
                     <div class="btn-row">
-                        <button ${busy ? 'disabled' : ''} onclick="doHit('hit')">🃏 힛 (1장 더)</button>
-                        <button class="secondary" ${busy ? 'disabled' : ''} onclick="doHit('stay')">✋ 스테이</button>
-                    </div>`);
+                        <button ${!on || busy ? D : ''} onclick="doHit('hit')">🃏 힛 (1장 더)</button>
+                        <button class="secondary" ${!on || busy ? D : ''} onclick="doHit('stay')">✋ 스테이</button>
+                    </div>
+                    <div class="small hit-note">남은 카드 ${pub.deckLeft}장 · 스테이하면 이번 라운드에는 다시 힛할 수 없어요</div>`;
+            const title = (txt, hot) => `<div class="ab-title ${hot ? 'hot' : ''}">${txt}</div>`;
+
+            if (ph === 'OPEN') {
+                if (!r.opened) {
+                    return show(title('👆 내 자리에서 공개할 카드 1장을 누르세요', true) + `
+                        <div class="btn-row"><button ${selOpen === null || busy ? D : ''} onclick="doOpen()">👁️ ${selOpen === null ? '카드를 먼저 고르세요' : '이 카드 공개하기'}</button></div>
+                        <div class="small hit-note">모두 고르면 한꺼번에 공개돼요</div>`, true);
+                }
+                return show(title('✅ 공개 카드 선택 완료 · 다른 사람을 기다리는 중') + betButtons(false), false);
             }
-            show('');
+            if (ph === 'BET1' || ph === 'BET2') {
+                if (r.folded) return show(title('🏳️ 이번 라운드는 포기했어요') + betButtons(false), false);
+                if (r.allin) return show(title('🔥 올인 상태 · 승부까지 기다려요') + betButtons(false), false);
+                if (myTurn) return show(title(`🔔 내 베팅 차례 · 보유 ${chipsOf(myPlayerId)}개`, true) + betButtons(true), true);
+                return show(title(`⏳ ${turnName}님 베팅 차례`) + betButtons(false), false);
+            }
+            if (ph === 'HIT') {
+                const tot = sum((me && me.hand) || []), lim = Number(pub.limit);
+                if (r.folded) return show(title('🏳️ 이번 라운드는 포기했어요') + hitButtons(false), false);
+                if (myTurn) return show(title(`🔔 내 차례 · 합 ${tot} / 한계 ${lim}`, true) + hitButtons(true), true);
+                if (r.stayed) return show(title(`✋ 스테이 완료 · ${turnName ? turnName + '님 차례' : '기다리는 중'}`) + hitButtons(false), false);
+                return show(title(`⏳ ${turnName}님 차례 · 내 합 ${tot} / ${lim}`) + hitButtons(false), false);
+            }
+            // 라운드 결과
+            return show(title('🏁 라운드 결과 확인 중 · 곧 다음 라운드') + betButtons(false), false);
         }
         function stepRaise(d) {
             const max = Math.max(1, maxLevel(myPlayerId) - curMax());
