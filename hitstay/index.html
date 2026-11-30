@@ -192,6 +192,12 @@
         .seat .nm { font-weight: 900; font-size: 0.95rem; overflow-wrap: anywhere; }
         .seat .chips { text-align: right; font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
         .seat .chips b { font-size: 1rem; color: var(--ink); }
+        /* 포커 칩 아이콘 */
+        .chip-ico {
+            display: inline-block; width: 1.05rem; height: 1.05rem; border-radius: 50%; vertical-align: -0.2rem; margin-right: 0.25rem;
+            background: radial-gradient(circle, #dc2626 0 32%, #fff 33% 40%, #dc2626 41%);
+            border: 2.5px dashed #fff; box-shadow: 0 0 0 1.5px #b91c1c, 0 1px 2px rgba(0,0,0,0.35);
+        }
         .seat .row2 { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
         .seat .bet { font-size: 0.78rem; font-weight: bold; color: var(--gold-d); white-space: nowrap; }
         .seat .act { font-size: 0.72rem; color: #374151; background: #eef2ee; border-radius: 6px; padding: 0.05rem 0.35rem; }
@@ -1092,7 +1098,7 @@
                 return `
                 <div class="seat ${pid === myPlayerId ? 'me' : ''} ${pub.turn === pid && pub.state === 'PLAY' ? 'turn' : ''} ${r.folded ? 'folded' : ''} ${rcls}">
                     <div class="nm">${esc(pname(pid))}${pid === myPlayerId ? ' (나)' : ''}${tags.join('')}</div>
-                    <div class="chips">보유 <b>${chipsOf(pid)}</b></div>
+                    <div class="chips" title="보유 칩"><span class="chip-ico"></span><b>${chipsOf(pid)}</b></div>
                     <div class="row2">
                         <div class="cards">${cards}</div>
                         <div style="text-align:right;">
