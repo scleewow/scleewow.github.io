@@ -443,3 +443,25 @@ button:disabled { cursor: default; }
 .help b { color: var(--ink); }
 .help ul, .help ol { margin: 0; padding-left: 20px; }
 .help .lead { margin-top: 0; }
+
+/* ---------- 고발 / 투표 결과 ---------- */
+.cell.pending { outline: 2px solid var(--gold); outline-offset: -2px; animation: pend 1s ease-in-out infinite alternate; }
+@keyframes pend { from { box-shadow: 0 0 0 0 rgba(230, 182, 92, 0); } to { box-shadow: 0 0 10px 0 rgba(230, 182, 92, .45); } }
+.king-hero { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px; border-radius: 14px; background: var(--card-2); border: 1px solid var(--line); text-align: center; }
+.king-hero .kh-icon { color: var(--gold); display: inline-flex; transform: scale(1.6); margin: 4px 0 6px; }
+.king-hero .kh-k { font-size: 12px; color: var(--muted); }
+.king-hero b { font-family: var(--serif); font-size: 26px; color: var(--gold); }
+.king-hero .kh-how { font-size: 12px; color: var(--muted); }
+.accuse-target { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px; border-radius: 14px; background: var(--card-2); }
+.accuse-target .at-k { font-size: 13px; color: var(--muted); }
+.accuse-target b { font-size: 44px; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--gold); }
+.accuse-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.accuse-btns .btn { height: 54px; }
+.accuse-result { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px; border-radius: 14px; background: var(--card-2); border: 1px solid var(--line); }
+.accuse-result.ok { border-color: var(--accent); }
+.accuse-result.no { border-color: var(--gold); }
+.accuse-result .ar-k { font-size: 13px; color: var(--muted); }
+.accuse-result .ar-digits { display: flex; gap: 8px; }
+.accuse-result .ar-digits span { width: 46px; height: 56px; border-radius: 10px; background: var(--ink); color: var(--bg); font-size: 28px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.accuse-result .ar-min { font-size: 13px; color: #b4bccb; }
+.accuse-result .ar-min b { color: var(--ink); }

@@ -2,7 +2,7 @@
 // 충신과 역적 (/loyal)
 // 서버: loyal/schema.sql (Supabase RPC) · 채팅: shared/team-chat.js
 // =====================================================================
-import { mountTeamChat, mountLocalNotes } from '../shared/team-chat.js?v=20261111d';
+import { mountTeamChat, mountLocalNotes } from '../shared/team-chat.js?v=20261201a';
 
 const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
@@ -375,6 +375,7 @@ function phaseSeconds(room) {
   if (room.phase === 'turn') return s.turn_seconds || 0;
   if (room.phase === 'vote') return s.vote_seconds || 0;
   if (room.phase === 'jail') return s.jail_seconds || 0;
+  if (room.phase === 'accuse') return 10;
   return 0;
 }
 
@@ -558,13 +559,13 @@ function currentTurnUid(room) {
   return room.phase === 'turn' ? room.turn_order[room.turn_index] : null;
 }
 
-function cellsHtml(col, isNextCol) {
+function cellsHtml(col, isNextCol, pendingLast = false) {
   let html = '';
   for (let i = 0; i < CELLS; i++) {
     const e = col[i];
     if (e) {
       const n = Number(e.n);
-      const cls = isOver(n, i + 1) ? 'over' : n >= 100 ? 'big' : '';
+      const cls = (isOver(n, i + 1) ? 'over' : n >= 100 ? 'big' : '') + (pendingLast && i === col.length - 1 ? ' pending' : '');
       html += `<div class="cell filled ${cls}"><span class="i">${i + 1}</span><span class="n">${n}</span><span class="w">${esc(e.nick)}</span></div>`;
     } else if (i === col.length && isNextCol) {
       html += `<div class="cell next"><span class="i">${i + 1}</span><span class="w">다음</span></div>`;
@@ -590,6 +591,14 @@ function bannerHtml() {
       const nextUid = room.turn_order[room.turn_index + 1];
       return `<div class="banner"><span><b>${esc(nickOf(uid))}</b> 님이 숫자를 고르는 중</span>
         ${nextUid ? `<span class="sub">다음: ${esc(nickOf(nextUid))}</span>` : ''}</div>`;
+    }
+    case 'accuse': {
+      const pd = room.pending || {};
+      if (room.king === me) {
+        return `<div class="banner"><span><b>${esc(pd.nick)} 님이 ${pd.col}열에 ${pd.n}을(를) 냈어요</b><span class="sub">고발할지 정하세요 · 이번 라운드 고발권 1번</span></span>
+          <button class="btn" data-open="accuse">고발/넘기기</button></div>`;
+      }
+      return `<div class="banner calm"><span><b>${esc(pd.nick)} 님이 ${pd.col}열에 ${pd.n}을(를) 냈어요</b><span class="sub">왕 ${esc(nickOf(room.king))} 님이 고발할지 정하는 중 · 10초</span></span></div>`;
     }
     case 'discuss':
       return `<div class="banner calm"><span><b>${room.round}라운드 끝 · 토론 시간</b><span class="sub">누가 역적인지, 누구를 왕으로 뽑을지 이야기해 보세요</span></span>
@@ -618,10 +627,10 @@ function bannerHtml() {
         : lv?.method === 'tie_random' ? ' (재투표도 동률이라 랜덤)' : '';
       const title = room.is_final ? '마지막 왕' : '새로운 왕';
       if (room.king === me) {
-        return `<div class="banner"><span><b>당신이 ${title}이에요</b><span class="sub">역적으로 의심되는 2명을 감옥에 보내세요${how}</span></span>
+        return `<div class="banner"><span><b>당신이 ${title}이에요</b><span class="sub">역적으로 의심되는 ${room.jail_need}명을 감옥에 보내세요${how}</span></span>
           <button class="btn" data-open="jail">감옥 지정</button></div>`;
       }
-      return `<div class="banner calm"><span><b>${title}: ${esc(nickOf(room.king))}</b><span class="sub">감옥에 보낼 2명을 고르는 중${how}</span></span>
+      return `<div class="banner calm"><span><b>${title}: ${esc(nickOf(room.king))}</b><span class="sub">감옥에 보낼 ${room.jail_need}명을 고르는 중${how}</span></span>
         <button class="btn" data-open="voteResult">득표</button></div>`;
     }
     default:
@@ -683,11 +692,11 @@ function renderGame() {
     <div class="board">
       <div class="col">
         <div class="col-head"><span class="col-name">A열</span><span class="col-sum">최고 ${lastOf(A)} · ${A.length}/15</span></div>
-        <div class="cells">${cellsHtml(A, showNext)}</div>
+        <div class="cells">${cellsHtml(A, showNext, room.pending?.col === 'A')}</div>
       </div>
       <div class="col">
         <div class="col-head"><span class="col-name">B열</span><span class="col-sum">최고 ${lastOf(B)} · ${B.length}/15</span></div>
-        <div class="cells">${cellsHtml(B, showNext)}</div>
+        <div class="cells">${cellsHtml(B, showNext, room.pending?.col === 'B')}</div>
       </div>
     </div>
 
@@ -715,7 +724,8 @@ function nextStepLabel(room) {
     case 'discuss': return '왕 투표 시작';
     case 'final_discuss': return '마지막 왕 투표 시작';
     case 'vote': return '지금까지 들어온 표로 결정';
-    case 'jail': return '왕 대신 랜덤 2명을 감옥에';
+    case 'jail': return `왕 대신 랜덤 ${room.jail_need}명을 감옥에`;
+    case 'accuse': return '고발 없이 넘어가기';
     default: return '';
   }
 }
@@ -770,14 +780,15 @@ function closeSheet() {
 function autoSheets() {
   const { room, me, my } = S.data;
   if (room.status !== 'playing') {
-    if (S.sheet && ['turn', 'vote', 'jail', 'role', 'log', 'voteResult'].includes(S.sheet.type)) S.sheet = null;
+    if (S.sheet && ['turn', 'vote', 'jail', 'role', 'log', 'voteResult', 'accuse', 'accuseResult'].includes(S.sheet.type)) S.sheet = null;
     return;
   }
   // 더 이상 맞지 않는 창은 닫기
   if (S.sheet?.type === 'turn' && currentTurnUid(room) !== me) S.sheet = null;
   if (S.sheet?.type === 'vote' && room.phase !== 'vote') S.sheet = null;
   if (S.sheet?.type === 'jail' && !(room.phase === 'jail' && room.king === me)) S.sheet = null;
-  if (S.sheet?.type === 'voteResult' && room.phase !== 'jail') S.sheet = null;
+  if (S.sheet?.type === 'voteResult' && room.phase !== 'jail' && !(room.phase === 'vote' && room.last_vote?.tie)) S.sheet = null;
+  if (S.sheet?.type === 'accuse' && !(room.phase === 'accuse' && room.king === me)) S.sheet = null;
 
   const once = (key, type) => {
     if (S.autoOpened.has(key)) return false;
@@ -794,7 +805,20 @@ function autoSheets() {
   }
   if (S.sheet?.type === 'role' || S.sheet?.type === 'help') return;
 
-  if (room.phase === 'turn' && currentTurnUid(room) === me) {
+  // 고발 결과는 모두에게 한 번 (다른 창보다 먼저)
+  const la = room.last_accuse;
+  if (la && la.game_no === room.game_no && once(`accuseResult:${room.game_no}:${la.seq}`, 'accuseResult')) return;
+  if (S.sheet?.type === 'accuseResult') return;
+  // 투표 결과(새 왕 / 동률 재투표)는 모두에게 한 번
+  if (room.phase === 'jail' && room.last_vote && !room.last_vote.tie
+      && once(`voteResult:${room.game_no}:${room.vote_no}`, 'voteResult')) return;
+  if (room.phase === 'vote' && room.vote_retry && room.last_vote?.tie
+      && once(`voteTie:${room.game_no}:${room.vote_no}`, 'voteResult')) return;
+  if (S.sheet?.type === 'voteResult') return;
+
+  if (room.phase === 'accuse' && room.king === me) {
+    once(`accuse:${room.game_no}:${room.log.length}`, 'accuse');
+  } else if (room.phase === 'turn' && currentTurnUid(room) === me) {
     once(`turn:${room.game_no}:${room.log.length}`, 'turn');
   } else if (room.phase === 'vote' && room.vote_voters.includes(me) && !my.vote) {
     if (once(`vote:${room.game_no}:${room.vote_no}`, 'vote')) S.voteSel = null;
@@ -831,6 +855,8 @@ function renderSheet() {
   else if (t === 'vote') sheetRoot.innerHTML = sheetFrame(voteHtml());
   else if (t === 'jail') sheetRoot.innerHTML = sheetFrame(jailHtml(), { dark: true, full: true });
   else if (t === 'voteResult') sheetRoot.innerHTML = sheetFrame(voteResultHtml());
+  else if (t === 'accuse') sheetRoot.innerHTML = sheetFrame(accuseHtml(), { dark: true });
+  else if (t === 'accuseResult') sheetRoot.innerHTML = sheetFrame(accuseResultHtml());
   else sheetRoot.innerHTML = '';
 
   sheetRoot.dataset.type = t;
@@ -845,6 +871,11 @@ function renderSheet() {
   if (t === 'turn') bindTurn();
   if (t === 'vote') bindVote();
   if (t === 'jail') bindJail();
+  if (t === 'accuse') bindAccuse();
+  if (t === 'voteResult') {
+    const go = sheetRoot.querySelector('[data-gojail]');
+    if (go) go.onclick = () => { S.jailSel = []; S.sheet = { type: 'jail' }; renderSheet(); };
+  }
   tick();
 }
 
@@ -875,9 +906,21 @@ function helpHtml() {
       <h3>왕과 감옥</h3>
       <ol>
         <li>모두 한 번씩 내면 라운드가 끝나고 토론 시간이 돼요. 방장이 <b>투표 시작</b>을 누르면 왕 투표를 해요.</li>
-        <li>방장은 언제든 <b>다음 단계 진행</b>으로 넘길 수 있어요. 그때까지 제출된 것만으로 판단해요(숫자는 가장 작은 수 자동 제출, 투표는 들어온 표만으로 결정, 감옥은 랜덤 2명).</li>
+        <li>방장은 언제든 <b>다음 단계 진행</b>으로 넘길 수 있어요. 그때까지 제출된 것만으로 판단해요(숫자는 가장 작은 수 자동 제출, 투표는 들어온 표만으로 결정, 감옥은 랜덤, 고발 시간은 고발 없이 넘김).</li>
         <li>자기 자신에게는 투표할 수 없고, 누가 누구를 찍었는지는 공개되지 않아요. 동률이면 동률 후보끼리 한 번 더 투표하고, 그래도 동률이면 랜덤이에요.</li>
+        <li>투표가 끝나면 모두의 화면에 <b>새 왕과 후보별 득표 수</b>가 떠요.</li>
         <li>왕은 역적으로 의심되는 <b>2명을 감옥</b>에 보내요. 감옥에 간 사람은 다음 라운드에 숫자를 낼 수 없고, 왕 투표권과 피선거권도 없어요.</li>
+      </ol>
+      <h3>왕의 고발</h3>
+      <ol>
+        <li>2라운드부터, 왕은 <b>라운드마다 한 번</b> 고발할 수 있어요. 1라운드에는 왕이 없어서 고발도 없어요.</li>
+        <li>누가 숫자를 내면 <b>10초 동안</b> 왕이 그 숫자를 고발할지 정해요. 고발하지 않으면 그대로 진행해요.</li>
+        <li>고발하면 서버가 그 사람이 받은 숫자 4개를 확인해서, <b>그 열에 낼 수 있었던 가장 작은 수</b>와 비교해요.</li>
+        <li><b>고발 성공</b>(더 작은 수를 낼 수 있었음): 그 숫자는 취소되고 칸이 다시 비워져요. 받은 숫자가 모두에게 공개되고, 낸 사람은 바로 감옥에 가요.</li>
+        <li><b>고발 실패</b>(가장 작은 수였음): 숫자는 그대로 남고, 고발한 왕이 바로 감옥에 가요.</li>
+        <li>고발로 감옥에 간 사람은 다음 라운드 감옥 2명 중 1명으로 자동으로 들어가요. 그래서 다음 왕은 <b>나머지 1명만</b> 골라요.</li>
+        <li>예) B열 15 다음에 952가 나왔는데, 받은 숫자가 9·5·2·1이었다면 19를 낼 수 있었으니 고발 성공이에요. 받은 숫자가 9·0·0·0이라 90을 냈다면 그게 가장 작은 수라 고발 실패예요.</li>
+        <li>역적은 고발권이 없는 라운드나, 역적이 왕인 라운드를 노리게 돼요. 누구를 왕으로 뽑느냐가 중요해요.</li>
       </ol>
       <h3>승리 조건</h3>
       <ul>
@@ -914,12 +957,13 @@ function logHtml() {
   const rows = [...room.log].reverse().map((l) => `
     <div class="log-row">
       <span class="r">R${l.round}</span>
-      <span>${esc(l.nick)}${l.auto ? ' <span class="tag">자동</span>' : ''}</span>
-      <span class="c">${l.col}열</span>
-      <span class="v">${l.n}</span>
+      <span>${esc(l.nick)}${l.auto ? ' <span class="tag">자동</span>' : ''}${l.accused === 'success'
+        ? ' <span class="tag rebel">고발로 취소</span>' : l.accused === 'fail' ? ' <span class="tag">고발 실패</span>' : ''}</span>
+      <span class="c">${l.col}열${l.digits ? ` · ${l.digits.join(' ')}` : ''}</span>
+      <span class="v" ${l.accused === 'success' ? 'style="text-decoration:line-through;color:var(--muted)"' : ''}>${l.n}</span>
     </div>`).join('');
   return `
-    <div class="sheet-head"><div><h2>제출 기록</h2><p class="sub">최신순 · 자동은 시간 초과로 들어간 수</p></div>${closeBtn}</div>
+    <div class="sheet-head"><div><h2>제출 기록</h2><p class="sub">최신순 · 자동은 시간 초과로 들어간 수 · 고발된 수는 받은 숫자가 함께 공개돼요</p></div>${closeBtn}</div>
     <div class="log">${rows || '<div class="empty">아직 낸 숫자가 없어요</div>'}</div>`;
 }
 
@@ -1094,21 +1138,105 @@ function voteResultBars(lv) {
 }
 
 function voteResultHtml() {
-  const { room } = S.data;
+  const { room, me } = S.data;
   const lv = room.last_vote;
+  if (lv?.tie) {
+    return `
+      <div class="sheet-head"><div><h2>동률이에요</h2><p class="sub">${lv.tied.map(esc).join(', ')} 님끼리 다시 투표해요</p></div>${closeBtn}</div>
+      ${voteResultBars(lv)}
+      <p class="note">이번에도 동률이면 랜덤으로 정해요. 누가 누구를 찍었는지는 공개되지 않아요.</p>
+      <button class="btn dark block" data-close>확인</button>`;
+  }
+  const how = lv?.method === 'random' ? '아무도 투표하지 않아 랜덤으로 정했어요'
+    : lv?.method === 'tie_random' ? '재투표도 동률이라 랜덤으로 정했어요' : '';
+  const isKing = room.king === me;
   return `
-    <div class="sheet-head"><div><h2>투표 결과</h2><p class="sub">${room.is_final ? '마지막 왕' : '새로운 왕'}: ${esc(nickOf(room.king))}</p></div>${closeBtn}</div>
+    <div class="sheet-head"><div><h2>투표 결과</h2><p class="sub">${room.is_final ? '마지막 왕 투표' : `${room.round}라운드 왕 투표`}</p></div>${closeBtn}</div>
+    <div class="king-hero">
+      <span class="kh-icon">${ICON.crown}</span>
+      <span class="kh-k">${room.is_final ? '마지막 왕' : '새로운 왕'}</span>
+      <b>${esc(nickOf(room.king))}${isKing ? ' (나)' : ''}</b>
+      ${how ? `<span class="kh-how">${how}</span>` : ''}
+    </div>
     ${voteResultBars(lv)}
-    <p class="note">누가 누구를 찍었는지는 공개되지 않아요.</p>`;
+    <p class="note">누가 누구를 찍었는지는 공개되지 않아요.</p>
+    ${isKing && room.phase === 'jail'
+      ? `<button class="btn primary block" data-gojail>감옥 ${room.jail_need}명 지정하기</button>`
+      : '<button class="btn dark block" data-close>확인</button>'}`;
+}
+
+// ----- 고발 (왕) -----
+function accuseHtml() {
+  const { room } = S.data;
+  const pd = room.pending || {};
+  return `
+    <div class="sheet-head">
+      <div><h2>고발할까요?</h2><p class="sub">이번 라운드 고발권은 1번이에요</p></div>
+      <div class="g-head-right">${timerPill(room)}</div>
+    </div>
+    <div class="timebar" data-timebar><i></i></div>
+    <div class="accuse-target">
+      <span class="at-k">${esc(pd.nick)} 님이 ${pd.col}열에 낸 수</span>
+      <b>${pd.n}</b>
+    </div>
+    <div class="infobox">
+      서버가 이 사람이 받은 숫자 4개를 확인해요.<br/>
+      <b>더 작은 수를 낼 수 있었다면</b> 고발 성공: 숫자는 취소되고, 받은 숫자가 공개되고, 그 사람이 바로 감옥에 가요.<br/>
+      <b>가장 작은 수였다면</b> 고발 실패: 숫자는 그대로 남고, 내가 바로 감옥에 가요.
+    </div>
+    <div class="accuse-btns">
+      <button class="btn quiet" data-accuse="pass">넘기기</button>
+      <button class="btn primary" data-accuse="go">고발하기</button>
+    </div>
+    <p class="note" style="text-align:center">10초 안에 고르지 않으면 넘긴 것으로 처리돼요</p>`;
+}
+
+function bindAccuse() {
+  sheetRoot.querySelector('[data-accuse="pass"]').onclick = guard(async () => {
+    await rpc('lr_accuse_pass', { p_room: S.roomId });
+    S.sheet = null; renderSheet();
+    await refresh();
+  });
+  sheetRoot.querySelector('[data-accuse="go"]').onclick = guard(async () => {
+    await rpc('lr_accuse', { p_room: S.roomId });
+    S.sheet = null; renderSheet();
+    await refresh();
+  });
+}
+
+// ----- 고발 결과 (모두에게 자동으로) -----
+function accuseResultHtml() {
+  const { room, me } = S.data;
+  const la = room.last_accuse || {};
+  const ok = la.result === 'success';
+  const digits = (la.digits || []).map((d) => `<span>${d}</span>`).join('');
+  return `
+    <div class="sheet-head"><div><h2>${ok ? '고발 성공' : '고발 실패'}</h2>
+      <p class="sub">왕 ${esc(la.king_nick)} 님이 ${esc(la.nick)} 님의 ${la.col}열 ${la.n}을(를) 고발했어요</p></div>${closeBtn}</div>
+    <div class="accuse-result ${ok ? 'ok' : 'no'}">
+      <span class="ar-k">${esc(la.nick)} 님이 받은 숫자</span>
+      <div class="ar-digits">${digits}</div>
+      <span class="ar-min">낼 수 있었던 가장 작은 수: <b>${la.min}</b> · 실제로 낸 수: <b>${la.n}</b></span>
+    </div>
+    <div class="infobox">${ok
+      ? `<b>${la.n}</b>은(는) 취소되고 칸이 다시 비워졌어요. <b>${esc(la.nick)}</b> 님은 바로 감옥에 가서 다음 라운드까지 숫자 제출, 왕 투표, 왕 후보에서 빠져요.`
+      : `<b>${la.n}</b>은(는) 가장 작은 수였어요. 숫자는 그대로 남고, 고발한 왕 <b>${esc(la.king_nick)}</b> 님이 바로 감옥에 가서 다음 라운드까지 숫자 제출, 왕 투표, 왕 후보에서 빠져요.`}
+      ${la.by === me && ok || la.king === me && !ok ? '<br/>나는 감옥에 갇혔어요.' : ''}</div>
+    <button class="btn dark block" data-close>확인</button>`;
 }
 
 // ----- 감옥 지정 (왕) -----
 function jailHtml() {
   const { room, players, me } = S.data;
+  const need = room.jail_need;
+  const fixed = room.is_final ? [] : (room.auto_jail || []);
   const others = players.filter((p) => p.user_id !== me);
-  const sel = S.jailSel;
+  const sel = S.jailSel = S.jailSel.filter((u) => !fixed.includes(u)).slice(0, need);
   const lv = room.last_vote;
-  const list = others.map((p) => `
+  const list = others.map((p) => fixed.includes(p.user_id) ? `
+    <button class="choice" disabled>
+      <span class="dot box"></span><span>${esc(p.nickname)}</span><span class="t">확정</span>
+    </button>` : `
     <button class="choice ${sel.includes(p.user_id) ? 'sel' : ''}" data-jail="${p.user_id}">
       <span class="dot box"></span><span>${esc(p.nickname)}</span>
       ${room.jailed.includes(p.user_id) ? '<span class="t">지난 감옥</span>' : ''}
@@ -1117,19 +1245,20 @@ function jailHtml() {
   return `
     <div class="sheet-head">
       <div><h2>당신은 ${room.is_final ? '마지막 왕' : '왕'}이에요</h2>
-        <p class="sub">${room.is_final ? '2명이 모두 역적이면 충신 역전승이에요' : '역적으로 의심되는 2명을 감옥에 보내세요'}</p></div>
+        <p class="sub">${room.is_final ? '2명이 모두 역적이면 충신 역전승이에요' : `역적으로 의심되는 ${need}명을 감옥에 보내세요`}</p></div>
       <div class="g-head-right">${timerPill(room)}<button class="icon-btn" data-close aria-label="닫기">${ICON.close}</button></div>
     </div>
     ${room.deadline ? '<div class="timebar" data-timebar><i></i></div>' : ''}
     <div class="infobox">${room.is_final
       ? '마지막 감옥이에요. 고른 2명이 모두 역적이어야 충신이 이겨요.'
-      : '감옥에 간 2명은 다음 라운드에 숫자를 낼 수 없고, 다음 왕 투표의 투표권과 피선거권도 없어요. 지난 감옥 인원을 다시 보낼 수도 있어요.'}
-      ${room.deadline ? '<br/>시간이 지나면 랜덤 2명이 지정돼요.' : ''}</div>
-    <div class="row-between"><b style="color:inherit">플레이어 ${others.length}명</b><span style="color:#e0a493;font-weight:700">${sel.length} / 2 선택</span></div>
+      : `감옥에 간 사람은 다음 라운드에 숫자를 낼 수 없고, 다음 왕 투표의 투표권과 피선거권도 없어요. 지난 감옥 인원을 다시 보낼 수도 있어요.${fixed.length
+        ? `<br/><b>${fixed.map(nickOf).map(esc).join(', ')}</b> 님은 고발로 이미 감옥에 가기로 정해져서, ${need}명만 고르면 돼요.` : ''}`}
+      ${room.deadline ? `<br/>시간이 지나면 랜덤 ${need}명이 지정돼요.` : ''}</div>
+    <div class="row-between"><b style="color:inherit">플레이어 ${others.length}명</b><span style="color:#e0a493;font-weight:700">${sel.length} / ${need} 선택</span></div>
     <div class="choice-grid">${list}</div>
     ${lv?.counts ? `<details class="infobox"><summary>득표 수 보기</summary>${voteResultBars(lv)}</details>` : ''}
-    <button class="btn primary block" data-jailgo ${sel.length === 2 ? '' : 'disabled'}>
-      ${sel.length === 2 ? `${names} 감옥 보내기` : '2명을 골라 주세요'}
+    <button class="btn primary block" data-jailgo ${sel.length === need ? '' : 'disabled'}>
+      ${sel.length === need ? `${names} 감옥 보내기` : `${need}명을 골라 주세요`}
     </button>`;
 }
 
@@ -1137,14 +1266,15 @@ function bindJail() {
   sheetRoot.querySelectorAll('[data-jail]').forEach((b) => {
     b.onclick = () => {
       const u = b.dataset.jail;
+      const need = S.data.room.jail_need;
       if (S.jailSel.includes(u)) S.jailSel = S.jailSel.filter((x) => x !== u);
-      else if (S.jailSel.length < 2) S.jailSel = [...S.jailSel, u];
-      else S.jailSel = [S.jailSel[1], u];
+      else if (S.jailSel.length < need) S.jailSel = [...S.jailSel, u];
+      else S.jailSel = [...S.jailSel.slice(1), u];
       renderSheet();
     };
   });
   sheetRoot.querySelector('[data-jailgo]').onclick = guard(async () => {
-    if (S.jailSel.length !== 2) return;
+    if (S.jailSel.length !== S.data.room.jail_need) return;
     const names = S.jailSel.map(nickOf).join(', ');
     if (!confirm(`${names} 님을 감옥에 보낼까요?`)) return;
     await rpc('lr_jail', { p_room: S.roomId, p_targets: S.jailSel });
