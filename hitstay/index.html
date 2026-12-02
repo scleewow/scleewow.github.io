@@ -417,6 +417,10 @@
                         </select>
                     </div>
                     <div>
+                        <label class="small" for="opt-baseBet">기본 베팅</label>
+                        <select id="opt-baseBet" onchange="setOption('baseBet', this.value)"></select>
+                    </div>
+                    <div>
                         <label class="small" for="opt-showSec">결과 공개 시간</label>
                         <select id="opt-showSec" onchange="setOption('showSec', this.value)"></select>
                     </div>
@@ -536,7 +540,7 @@
                     <tr><th>장수</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>7</td></tr>
                 </table>
                 <h4>🔁 라운드 진행</h4>
-                <p>1) 모두 <b>기본 베팅</b>으로 칩을 냅니다. (1개, 10라운드마다 1개씩 증가)<br>
+                <p>1) 모두 <b>기본 베팅</b>으로 칩을 냅니다. (방장이 정한 개수, 기본 1개 · 10라운드마다 1개씩 증가)<br>
                 2) 5~12 주사위로 이번 라운드 <b>한계 숫자</b>를 정합니다.<br>
                 3) 카드 3장을 비공개로 받고, 그중 <b>1장을 골라 공개</b>합니다. (모두 고르면 한꺼번에 공개)<br>
                 4) 🚩 선 플레이어부터 <b>1차 베팅</b><br>
@@ -574,7 +578,7 @@
             </div>
             <div id="tab-play" class="tab-body hidden">
                 <h4>🏠 대기실</h4>
-                <p>• 방장이 시작 칩, 차례 제한 시간, 최대 라운드, 베팅 방식, 결과 공개 시간을 정하고 시작합니다. (2~7명)<br>
+                <p>• 방장이 시작 칩, 차례 제한 시간, 최대 라운드, 기본 베팅, 베팅 방식, 결과 공개 시간을 정하고 시작합니다. (2~7명)<br>
                 • 자리 순서는 랜덤으로 정해집니다.</p>
                 <h4>🤖 AI 봇</h4>
                 <p>• 인원이 모자라면 방장이 대기실에서 봇을 추가할 수 있습니다. (쉬움 · 보통 · 어려움)<br>
@@ -766,6 +770,7 @@
         const TIME_OPTIONS = [0, 10, 15, 20, 30, 45, 60, 90, 120];
         const ROUND_OPTIONS = [0, 10, 15, 20, 30, 40, 50];
         const SHOW_OPTIONS = [5, 10, 15, 20, 30, 45, 60, 0];
+        const BASE_OPTIONS = [1, 2, 3, 4, 5, 10];
         const fmtShow = s => Number(s) > 0 ? `${s}초` : '방장이 넘길 때까지';
         const PHASE_NAME = { OPEN: '카드 공개', BET1: '1차 베팅', HIT: '힛 / 스테이', BET2: '2차 베팅', SHOW: '라운드 결과' };
 
@@ -825,6 +830,7 @@
 
             document.getElementById('opt-startChips').innerHTML = CHIP_OPTIONS.map(s => `<option value="${s}">${s}개</option>`).join('');
             document.getElementById('opt-turnSec').innerHTML = TIME_OPTIONS.map(s => `<option value="${s}">${fmtSec(s)}</option>`).join('');
+            document.getElementById('opt-baseBet').innerHTML = BASE_OPTIONS.map(s => `<option value="${s}">${s}개</option>`).join('');
             document.getElementById('opt-showSec').innerHTML = SHOW_OPTIONS.map(s => `<option value="${s}">${fmtShow(s)}</option>`).join('');
             document.getElementById('opt-maxRounds').innerHTML = ROUND_OPTIONS.map(s => `<option value="${s}">${s ? s + '라운드' : '무제한'}</option>`).join('');
 
@@ -931,10 +937,10 @@
             const keys = Object.keys(players);
             document.getElementById('player-count').innerText = keys.length;
 
-            const st = Object.assign({ startChips: 30, turnSec: 30, maxRounds: 20, sidePot: 0, showSec: 15 }, pub.settings || {});
+            const st = Object.assign({ startChips: 30, turnSec: 30, maxRounds: 20, sidePot: 0, showSec: 15, baseBet: 1 }, pub.settings || {});
             document.getElementById('host-setting-card').classList.toggle('hidden', !isHost);
             document.getElementById('guest-setting-card').classList.toggle('hidden', isHost);
-            ['startChips', 'turnSec', 'maxRounds', 'sidePot', 'showSec'].forEach(k => {
+            ['startChips', 'turnSec', 'maxRounds', 'sidePot', 'showSec', 'baseBet'].forEach(k => {
                 const el = document.getElementById('opt-' + k);
                 if (el && document.activeElement !== el) el.value = String(st[k]);
             });
@@ -943,7 +949,7 @@
                 : '원작 룰: 포기하지 않은 사람 중 칩이 가장 적은 사람이 낼 수 있는 만큼까지만 베팅할 수 있습니다.';
             document.getElementById('side-desc').innerText = sideText;
             document.getElementById('guest-setting-text').innerHTML =
-                `⚙️ 시작 칩 <b>${st.startChips}개</b> · 차례 제한 <b>${fmtSec(st.turnSec)}</b> · 최대 <b>${st.maxRounds ? st.maxRounds + '라운드' : '무제한'}</b> · 결과 공개 <b>${fmtShow(st.showSec)}</b><br>💰 ${esc(sideText)}`;
+                ` ⚙️ 시작 칩 <b>${st.startChips}개</b> · 기본 베팅 <b>${st.baseBet}개</b> · 차례 제한 <b>${fmtSec(st.turnSec)}</b> · 최대 <b>${st.maxRounds ? st.maxRounds + '라운드' : '무제한'}</b> · 결과 공개 <b>${fmtShow(st.showSec)}</b><br>💰 ${esc(sideText)}`;
 
             const listEl = document.getElementById('lobby-player-list');
             listEl.innerHTML = keys.map(pid => {
