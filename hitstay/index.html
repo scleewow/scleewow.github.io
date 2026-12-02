@@ -160,20 +160,27 @@
             position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; z-index: 900;
             width: 100%; max-width: 760px; background: #fffbeb; border-top: 3px solid #f59e0b;
             border-radius: 14px 14px 0 0; box-shadow: 0 -6px 18px rgba(0,0,0,0.3);
-            padding: 0.55rem 0.7rem calc(0.6rem + env(safe-area-inset-bottom));
+            padding: 0.4rem 0.7rem calc(0.5rem + env(safe-area-inset-bottom));
             animation: slideUp 0.25s ease-out;
         }
         @keyframes slideUp { from { transform: translate(-50%, 100%); } to { transform: translate(-50%, 0); } }
         .action-bar .ab-title { font-size: 0.82rem; font-weight: bold; color: #b45309; margin-bottom: 0.3rem; text-align: center; }
-        .action-bar button { margin-top: 0; padding: 0.7rem 0.4rem; }
+        .action-bar button { margin-top: 0; padding: 0.5rem 0.4rem; font-size: 0.95rem; min-height: 2.5rem; }
+        .action-bar .ab-info {
+            display: flex; justify-content: space-between; align-items: center; gap: 0.4rem;
+            font-size: 0.74rem; color: #57534e; border-bottom: 1px dashed #d6d3d1; padding-bottom: 0.25rem; margin-bottom: 0.3rem;
+        }
+        .action-bar .ab-info span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .action-bar .ab-info .timer { font-weight: 900; font-size: 0.9rem; color: var(--ink); white-space: nowrap; }
+        .action-bar .ab-info .timer.timer-warning { color: #dc2626 !important; animation: pulse 1s infinite; }
         .action-bar .btn-row { display: flex; gap: 0.4rem; }
-        .action-bar .raise-row { display: flex; gap: 0.3rem; margin-top: 0.4rem; align-items: center; }
-        .action-bar .raise-row .stp { width: 2.6rem; flex: 0 0 auto; background: #6b7068; padding: 0.6rem 0; }
+        .action-bar .raise-row { display: flex; gap: 0.3rem; margin-top: 0.35rem; align-items: center; }
+        .action-bar .raise-row .stp { width: 2.5rem; flex: 0 0 auto; background: #6b7068; padding: 0.45rem 0; }
         .action-bar .raise-row .amt { min-width: 2.6rem; text-align: center; font-weight: 900; font-size: 1.15rem; }
-        .action-bar .raise-row .mx { width: auto; flex: 0 0 auto; background: #e7e5dc; color: var(--ink); padding: 0.6rem 0.55rem; font-size: 0.8rem; }
+        .action-bar .raise-row .mx { width: auto; flex: 0 0 auto; background: #e7e5dc; color: var(--ink); padding: 0.45rem 0.55rem; font-size: 0.8rem; }
         .action-bar .raise-row .go { flex: 1; }
-        body.has-bar { padding-bottom: 10rem; }
-        .action-bar { min-height: 8.6rem; transition: background 0.2s, border-color 0.2s; animation: none; }
+        body.has-bar { padding-bottom: 10.5rem; }
+        .action-bar { min-height: 9.8rem; transition: background 0.2s, border-color 0.2s; animation: none; }
         .action-bar.idle { background: #f5f5f0; border-top-color: #a8a29e; box-shadow: 0 -4px 12px rgba(0,0,0,0.18); }
         .action-bar .ab-title { color: #57534e; }
         .action-bar .ab-title.hot { color: #b45309; font-size: 0.9rem; }
@@ -456,10 +463,6 @@
 
         <!-- 3. 게임 화면 -->
         <div id="screen-game" class="hidden">
-            <div class="status-bar">
-                <span id="round-badge"></span>
-                <span class="timer" id="timer-display">⏱ --:--</span>
-            </div>
 
             <div class="table">
                 <div class="pot-head">
@@ -998,8 +1001,6 @@
             if (!pub) return;
             const ended = pub.state === 'ENDED';
             const st = pub.settings || {};
-            document.getElementById('round-badge').innerText =
-                `R${pub.round || '-'}${st.maxRounds ? '/' + st.maxRounds : ''} · 기본 ${pub.baseBet || 1} · 덱 ${pub.deckLeft ?? '-'}`;
             const lb = document.getElementById('limit-badge');
             const lbHtml = `<small>🎲 한계 숫자</small><b>${diceRolling ? '?' : (pub.limit ?? '-')}</b>`;
             if (lb.innerHTML !== lbHtml) {
@@ -1137,13 +1138,17 @@
         // 하단 고정 행동 바: 게임 중에는 항상 같은 자리에 있고, 내 차례가 아니면 버튼이 비활성화된다
         function renderMyArea(ph) {
             const el = document.getElementById('my-area');
+            const st = pub.settings || {};
+            const info = `<div class="ab-info"><span>${pub.round || '-'}${st.maxRounds ? '/' + st.maxRounds : ''} 라운드 · 기본 베팅 ${pub.baseBet || 1}개 · 남은 카드 ${pub.deckLeft ?? '-'}장</span><span class="timer" id="timer-display"></span></div>`;
             const show = (html, active) => {
+                if (html) html = info + html;
                 el.innerHTML = html;
                 el.classList.toggle('hidden', !html);
                 el.classList.toggle('idle', !!html && !active);
                 document.body.classList.toggle('has-bar', !!html);
             };
-            if (pub.state !== 'PLAY' || !inGame()) return show('');
+            if (pub.state !== 'PLAY') return show('');
+            if (!inGame()) return show('<div class="ab-title">👀 구경 중 · 다음 게임부터 참여할 수 있어요</div>', false);
             const r = rp(myPlayerId);
             const myTurn = pub.turn === myPlayerId && !r.folded;
             const turnName = pub.turn ? esc(pname(pub.turn)) : '';
@@ -1324,6 +1329,7 @@
         // ===== 타이머 / 진행 루프 =====
         function updateTimer() {
             const el = document.getElementById('timer-display');
+            if (!el) return;
             const setT = (val, warn) => { el.innerText = val; el.classList.toggle('timer-warning', !!warn); };
             if (!pub || pub.state !== 'PLAY') { setT('⏱ --:--'); return; }
             if (pub.deadline == null) { setT(pub.phase === 'SHOW' ? '⏭ 방장 대기' : '⏱ 무제한'); return; }
