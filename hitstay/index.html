@@ -179,8 +179,8 @@
         .action-bar .raise-row .amt { min-width: 2.6rem; text-align: center; font-weight: 900; font-size: 1.15rem; }
         .action-bar .raise-row .mx { width: auto; flex: 0 0 auto; background: #e7e5dc; color: var(--ink); padding: 0.45rem 0.55rem; font-size: 0.8rem; }
         .action-bar .raise-row .go { flex: 1; }
-        body.has-bar { padding-bottom: 10.5rem; }
-        .action-bar { min-height: 9.8rem; transition: background 0.2s, border-color 0.2s; animation: none; }
+        body.has-bar { padding-bottom: 9rem; }
+        .action-bar { min-height: 8.3rem; transition: background 0.2s, border-color 0.2s; animation: none; }
         .action-bar.idle { background: #f5f5f0; border-top-color: #a8a29e; box-shadow: 0 -4px 12px rgba(0,0,0,0.18); }
         .action-bar .ab-title { color: #57534e; }
         .action-bar .ab-title.hot { color: #b45309; font-size: 0.9rem; }
@@ -1266,7 +1266,7 @@
                         <button class="secondary" ${!on || busy ? D : ''} onclick="doHit('stay')">✋ 스테이</button>
                     </div>
                     <div class="small hit-note">남은 카드 ${pub.deckLeft}장 · 스테이하면 이번 라운드에는 다시 힛할 수 없어요</div>`;
-            const title = (txt, hot) => `<div class="ab-title ${hot ? 'hot' : ''}">${txt}</div>`;
+            const title = () => '';   // 버튼 위 안내 줄은 현황판 머리(오른쪽 칸)와 중복이라 표시하지 않음
 
             if (ph === 'OPEN') {
                 if (!r.opened) {
