@@ -1133,7 +1133,8 @@
                 if (isBot(pid)) tags.push(botTag(pid));
                 if (pid === dealerPid) tags.push('<span class="tag dealer">🚩 선</span>');
                 if (r.folded) tags.push('<span class="tag fold">포기</span>');
-                else if (r.allin) tags.push('<span class="tag allin">올인</span>');
+                // 올인: 행동 태그에 '올인 (5개)'가 이미 있으면 상태 태그는 생략
+                else if (r.allin && !(r.act && /올인/.test(r.act) && ph !== 'SHOW')) tags.push('<span class="tag allin">올인</span>');
                 if (!r.folded && r.stayed) tags.push('<span class="tag stay">스테이</span>');
                 if (ph === 'OPEN') tags.push(r.opened ? '<span class="tag ok">선택 완료</span>' : '<span class="tag wait">고르는 중</span>');
                 // 콜·체크·레이즈·올인 (포기는 이미 '포기' 태그가 있음)
