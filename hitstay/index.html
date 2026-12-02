@@ -216,6 +216,33 @@
         .seat-top .meta .chips { display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.8rem; }
         .seat-top .meta .chips b { font-size: 1.05rem; color: var(--ink); }
         .seat .open-sum, .seat .my-sum { margin-left: 0; }
+        /* 윗줄 오른쪽 항목들 높이·정렬 통일 */
+        .seat-top .meta > * { display: inline-flex; align-items: center; height: 1.6rem; line-height: 1; white-space: nowrap; }
+        .seat .open-sum { gap: 0.2rem; }
+        .seat .open-sum b { display: inline-flex; align-items: center; height: 1.45rem; }
+        .seat .open-sum i { font-style: normal; font-size: 0.72rem; color: #6b7280; }
+        .seat .open-sum.bust b { background: #fecaca; color: #b91c1c; }
+        .seat .open-sum.bust i:first-of-type { color: #dc2626; }
+        .seat-top .meta .act { height: 1.35rem; padding: 0 0.4rem; border-radius: 6px; font-weight: bold; }
+        .seat-top .meta .net-badge { height: 1.35rem; padding: 0 0.45rem; }
+        .act-pop {
+            position: fixed; z-index: 1500; transform: translate(-50%, -50%); pointer-events: none;
+            display: flex; flex-direction: column; align-items: center; gap: 0.1rem;
+            padding: 0.4rem 0.9rem; border-radius: 12px; color: #fff; font-weight: 900; white-space: nowrap;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.35); animation: actPop 1.4s ease-out forwards;
+        }
+        .act-pop .who { font-size: 0.72rem; opacity: 0.9; }
+        .act-pop .what { font-size: 1.25rem; }
+        .act-pop.call { background: #2563eb; } .act-pop.check { background: #6b7280; }
+        .act-pop.raise { background: #b45309; border: 2px solid #fde68a; } .act-pop.allin { background: #dc2626; border: 2px solid #fecaca; }
+        .act-pop.fold { background: #374151; }
+        @keyframes actPop {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            15% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+            25% { transform: translate(-50%, -50%) scale(1); }
+            75% { opacity: 1; transform: translate(-50%, -60%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -85%) scale(0.95); }
+        }
         .res-sum { font-size: 0.8rem; font-weight: bold; color: #374151; white-space: nowrap; }
         .res-sum b { font-size: 1.1rem; color: var(--ink); }
         .res-sum.bust, .res-sum.bust b { color: #dc2626; }
@@ -1116,11 +1143,11 @@
                     seenCards[key] = hand.length;
                     ncards = hand.length;
                     const tot = sum(hand), lim = Number(pub.limit);
-                    sumHtml = `<span class="my-sum ${tot > lim ? 'bust' : 'ok'}">합 ${tot}${tot > lim ? ' 초과!' : (tot === lim ? ' 🎯' : '')}</span>`;
+                    sumHtml = `<span class="open-sum ${tot > lim ? 'bust' : ''}">합 <b>${tot}</b>${tot > lim ? '<i>초과</i>' : (tot === lim ? '<i>🎯</i>' : '')}</span>`;
                 } else if (shown) {
                     cards = res.hands[pid].cards.map(v => cardHtml(v)).join('');
                     ncards = res.hands[pid].cards.length;
-                    sumHtml = `<span class="res-sum ${res.hands[pid].bust ? 'bust' : ''}">합 <b>${res.hands[pid].sum}</b>${res.hands[pid].bust ? ' 초과' : ''} · ${res.hands[pid].cnt}장</span>`;
+                    sumHtml = `<span class="open-sum ${res.hands[pid].bust ? 'bust' : ''}">합 <b>${res.hands[pid].sum}</b>${res.hands[pid].bust ? '<i>초과</i>' : ''}<i>${res.hands[pid].cnt}장</i></span>`;
                 } else {
                     const open = r.open || [];
                     const hidden = Math.max(0, Number(r.cnt || 0) - open.length);
@@ -1140,13 +1167,13 @@
                     netHtml = n !== 0 ? `<span class="net-badge ${n > 0 ? 'plus' : 'minus'}">${n > 0 ? '+' : ''}${n}</span>` : '';
                 }
                 return `
-                <div class="seat ${pid === myPlayerId ? 'me' : ''} ${pub.turn === pid && pub.state === 'PLAY' ? 'turn' : ''} ${r.folded ? 'folded' : ''} ${rcls}">
+                <div data-pid="${esc(pid)}" class="seat ${pid === myPlayerId ? 'me' : ''} ${pub.turn === pid && pub.state === 'PLAY' ? 'turn' : ''} ${r.folded ? 'folded' : ''} ${rcls}">
                     <div class="seat-top">
                         <div class="nm">${esc(pname(pid))}${pid === myPlayerId ? ' (나)' : ''}${tags.join('')}</div>
                         <div class="meta">
+                            ${r.act && ph !== 'SHOW' && r.act !== '힛' && r.act !== '스테이' ? `<span class="act">${esc(r.act)}</span>` : ''}
                             ${sumHtml}
                             <span class="bet">베팅 ${contrib}</span>
-                            ${r.act && ph !== 'SHOW' && r.act !== '힛' && r.act !== '스테이' ? `<span class="act">${esc(r.act)}</span>` : ''}
                             ${netHtml}
                             <span class="chips" title="보유 칩"><span class="chip-ico"></span><b>${chipsOf(pid)}</b></span>
                         </div>
@@ -1155,6 +1182,37 @@
                 </div>`;
             }).join('');
             document.getElementById('seats').innerHTML = html;
+            detectActPops();
+        }
+
+        // ===== 콜·체크·레이즈·포기 알림 애니메이션 =====
+        let prevActKey = {};
+        function detectActPops() {
+            if (!pub || pub.state !== 'PLAY') { prevActKey = {}; return; }
+            seats().forEach(pid => {
+                const r = rp(pid);
+                const key = `${pub.round}|${r.act || ''}|${r.contrib}|${r.folded ? 1 : 0}`;
+                const had = pid in prevActKey;
+                const changed = prevActKey[pid] !== key;
+                prevActKey[pid] = key;
+                if (!had || !changed || !r.act || r.act === '힛' || r.act === '스테이') return;
+                if (!['BET1', 'BET2', 'HIT', 'SHOW'].includes(pub.phase)) return;
+                popAct(pid, r.act);
+            });
+        }
+        function popAct(pid, text) {
+            const seat = document.querySelector(`.seat[data-pid="${CSS.escape(pid)}"]`);
+            if (!seat) return;
+            const rect = seat.getBoundingClientRect();
+            const kind = /포기/.test(text) ? 'fold' : /올인/.test(text) ? 'allin' : /레이즈/.test(text) ? 'raise' : /체크/.test(text) ? 'check' : 'call';
+            const icon = { fold: '🏳️', allin: '🔥', raise: '⬆️', check: '✋', call: '📞' }[kind];
+            const el = document.createElement('div');
+            el.className = `act-pop ${kind}`;
+            el.innerHTML = `<span class="who">${esc(pname(pid))}</span><span class="what">${icon} ${esc(text)}</span>`;
+            el.style.left = `${rect.left + rect.width / 2}px`;
+            el.style.top = `${rect.top + rect.height / 2}px`;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1400);
         }
 
         // 하단 고정 행동 바: 게임 중에는 항상 같은 자리에 있고, 내 차례가 아니면 버튼이 비활성화된다
