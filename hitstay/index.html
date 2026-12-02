@@ -197,6 +197,8 @@
         .ph-left .pot .chip-stack { margin: 0; vertical-align: 0; }
         .seat .chips { display: flex; align-items: center; justify-content: flex-end; gap: 0.25rem; line-height: 1; }
         .seat .chips .chip-ico { margin: 0; vertical-align: 0; flex: 0 0 auto; }
+        .open-sum { margin-left: 0.3rem; font-size: 0.8rem; color: #374151; font-weight: bold; white-space: nowrap; }
+        .open-sum b { font-size: 1.15rem; color: #111827; font-weight: 900; background: #fde68a; border-radius: 6px; padding: 0 0.3rem; }
         /* 판돈: 칩 더미 */
         .chip-stack { display: inline-flex; flex-direction: column-reverse; vertical-align: -0.1rem; margin-right: 0.3rem; }
         .chip-stack .chip-ico { width: 1.15rem; height: 0.55rem; border-radius: 50%; margin: -0.12rem 0 0; border-width: 2px; vertical-align: 0;
@@ -223,8 +225,9 @@
         /* 숫자 카드 */
         .cards { display: flex; gap: 0.22rem; flex-wrap: wrap; align-items: center; }
         .pc {
-            display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 2.4rem;
-            border-radius: 5px; background: #fff; border: 2px solid #1f2937; font-weight: 900; font-size: 1rem; color: #1f2937;
+            display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2.65rem;
+            border-radius: 5px; background: #fff; border: 2px solid #1f2937; font-weight: 900; font-size: 1.35rem; color: #1f2937;
+            letter-spacing: -0.04em;
             box-shadow: 0 1px 2px rgba(0,0,0,0.3);
         }
         .pc.neg { color: #2563eb; border-color: #2563eb; }
@@ -992,7 +995,7 @@
             document.getElementById('round-badge').innerText =
                 `R${pub.round || '-'}${st.maxRounds ? '/' + st.maxRounds : ''} · 기본 ${pub.baseBet || 1} · 덱 ${pub.deckLeft ?? '-'}`;
             const lb = document.getElementById('limit-badge');
-            const lbHtml = `<small>🎲 한계 숫자</small><b>${pub.limit ?? '-'}</b>`;
+            const lbHtml = `<small>🎲 한계 숫자</small><b>${diceRolling ? '?' : (pub.limit ?? '-')}</b>`;
             if (lb.innerHTML !== lbHtml) {
                 lb.innerHTML = lbHtml;
                 lb.classList.remove('pop'); void lb.offsetWidth; lb.classList.add('pop');
@@ -1058,7 +1061,9 @@
             const dealerPid = seats()[pub.dealerIdx];
             const res = pub.result || {};
             const oc = ph === 'SHOW' && pub.result ? roundOutcome() : null;
-            const html = seats().map(pid => {
+            // 포기한 플레이어는 맨 아래로 (나머지는 자리 순서 유지)
+            const order = seats().filter(pid => !rp(pid).folded).concat(seats().filter(pid => rp(pid).folded));
+            const html = order.map(pid => {
                 const r = rp(pid);
                 const tags = [];
                 if (isBot(pid)) tags.push(botTag(pid));
@@ -1097,7 +1102,7 @@
                     cards = Array.from({ length: hidden }, backHtml).join('') +
                         open.map((v, i) => cardHtml(v, i >= before && before > 0 ? 'new' : '')).join('');
                     seenCards[key] = open.length;
-                    if (open.length) cards += `<span class="small" style="margin-left:0.25rem;">공개 합 ${sum(open)}</span>`;
+                    if (open.length) cards += `<span class="open-sum">공개 합 <b>${sum(open)}</b></span>`;
                 }
                 const contrib = ph === 'SHOW' ? Number((res.contrib || {})[pid] || 0) : Number(r.contrib || 0);
                 let rcls = '', netHtml = '';
@@ -1295,6 +1300,7 @@
         function doHit(kind) { act(kind, null); }
 
         function forceProceed() {
+            if (pub.phase === 'SHOW') { gameRpc('hs_tick', { p_force: true }).then(refreshRoom); return; }
             let who;
             if (pub.phase === 'SHOW') who = '결과 화면을 넘기고 다음 라운드를 시작합니다.';
             else if (pub.phase === 'OPEN') who = '아직 고르지 않은 사람의 공개 카드를 랜덤으로 정합니다.';
@@ -1338,7 +1344,9 @@
 
         // ===== 주사위 연출 =====
         let diceTimer = null;
+        let diceRolling = false;
         function showDice(limit, round, base) {
+            diceRolling = true;
             const b = document.getElementById('dice-banner');
             const face = document.getElementById('dice-face');
             document.getElementById('dice-title').innerText = `라운드 ${round}`;
@@ -1354,6 +1362,8 @@
                     clearInterval(diceTimer); diceTimer = null;
                     face.innerText = limit;
                     face.className = 'dice done';
+                    diceRolling = false;
+                    if (pub) renderGame();
                     document.getElementById('dice-text').innerText = `한계 숫자 ${limit} · 기본 베팅 ${base}개`;
                     setTimeout(() => b.classList.add('hidden'), 1500);
                 }
