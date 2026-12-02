@@ -408,6 +408,8 @@
         .res-row.win { box-shadow: 0 0 0 2px rgba(212,169,55,0.5); }
         .res-row.win .nm { font-size: 1.05rem; }
         .tag.bot { background: #7c3aed; }
+        .tag.act-call { background: #2563eb; } .tag.act-check { background: #6b7280; }
+        .tag.act-raise { background: #b45309; } .tag.act-allin { background: #dc2626; }
         .bot-add { margin-top: 0.7rem; padding-top: 0.6rem; border-top: 1px dashed var(--line); }
         .bot-row { display: flex; gap: 0.4rem; }
         .bot-row select { flex: 1; margin-top: 0; }
@@ -1134,6 +1136,11 @@
                 else if (r.allin) tags.push('<span class="tag allin">올인</span>');
                 if (!r.folded && r.stayed) tags.push('<span class="tag stay">스테이</span>');
                 if (ph === 'OPEN') tags.push(r.opened ? '<span class="tag ok">선택 완료</span>' : '<span class="tag wait">고르는 중</span>');
+                // 콜·체크·레이즈·올인 (포기는 이미 '포기' 태그가 있음)
+                if (r.act && ph !== 'SHOW' && !r.folded && r.act !== '힛' && r.act !== '스테이') {
+                    const k = /올인/.test(r.act) ? 'allin' : /레이즈/.test(r.act) ? 'raise' : /체크/.test(r.act) ? 'check' : 'call';
+                    tags.push(`<span class="tag act-${k}">${esc(r.act)}</span>`);
+                }
 
                 let cards, sumHtml = '', ncards = 0;
                 const shown = ph === 'SHOW' && res.hands && res.hands[pid];
@@ -1184,7 +1191,7 @@
                     </div>
                     <div class="seat-side">
                         <span class="chips" title="보유 칩"><span class="chip-ico"></span><b>${chipsOf(pid)}</b></span>
-                        ${netHtml || (r.act && ph !== 'SHOW' && r.act !== '힛' && r.act !== '스테이' ? `<span class="act">${esc(r.act)}</span>` : '')}
+                        ${netHtml}
                         ${sumHtml}
                         <span class="bet">베팅 ${contrib}</span>
                     </div>
