@@ -1133,8 +1133,18 @@
             const dealerPid = seats()[pub.dealerIdx];
             const res = pub.result || {};
             const oc = ph === 'SHOW' && pub.result ? roundOutcome() : null;
-            // 포기한 플레이어는 맨 아래로 (나머지는 자리 순서 유지)
-            const order = seats().filter(pid => !rp(pid).folded).concat(seats().filter(pid => rp(pid).folded));
+            // 정렬: 진행 중인 플레이어(자리 순서) → 포기한 플레이어(포기한 순서) → 탈락한 플레이어(탈락한 순서)
+            const seatIdx = pid => seats().indexOf(pid);
+            const logLines = pub.log || [];
+            const foldAt = pid => { const i = logLines.indexOf(`${pname(pid)} 포기`); return i < 0 ? 1e9 : i; };
+            const elimAt = pid => Number((pub.elim || {})[pid] || 1e9);
+            const isOut = pid => !!rp(pid).out || (pub.elim && pub.elim[pid] != null && chipsOf(pid) <= 0);
+            const live = seats().filter(pid => !rp(pid).folded && !isOut(pid));
+            const folded = seats().filter(pid => rp(pid).folded && !isOut(pid))
+                .sort((a, b) => foldAt(a) - foldAt(b) || seatIdx(a) - seatIdx(b));
+            const outs = seats().filter(isOut)
+                .sort((a, b) => elimAt(a) - elimAt(b) || seatIdx(a) - seatIdx(b));
+            const order = live.concat(folded, outs);
             const html = order.map(pid => {
                 const r = rp(pid);
                 const tags = [];
