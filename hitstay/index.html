@@ -544,7 +544,7 @@
 
             <div id="host-controls" class="hidden">
                 <button id="force-btn" class="gold" onclick="forceProceed()">⏩ 강제 진행 (멈춘 사람 자동 처리)</button>
-                <button class="danger" style="margin-top:0.5rem;" onclick="forceRestart()">🔄 게임 강제 재시작 (대기실 이동)</button>
+                <button class="danger" id="restart-btn" style="margin-top:0.5rem;" onclick="forceRestart()">🔄 게임 강제 재시작 (대기실 이동)</button>
             </div>
         </div>
     </div>
@@ -650,6 +650,7 @@
                 <p>• 게임 중에는 진행 기록을 보여주지 않고, 게임이 끝나면 최종 순위와 함께 라운드별 기록을 볼 수 있습니다.</p>
                 <h4>🏁 게임 종료</h4>
                 <p>• <b>최대 라운드 무제한 (최후의 1인)</b>: 칩이 0개가 된 사람은 탈락해서 구경만 하고, 남은 사람끼리 계속 진행합니다. 마지막 한 명이 남으면 우승! 순위는 늦게 탈락한 순서이고, 같은 라운드에 탈락하면 공동 순위입니다.<br>
+                • 무제한 게임 중에 방장이 <b>게임 강제 종료</b>를 누르면, 진행 중인 라운드에 낸 칩을 돌려받고 그 시점의 칩 순서로 최종 순위를 보여줍니다.<br>
                 • <b>최대 라운드 지정</b>: 누군가의 칩이 0개가 되거나 정한 라운드가 끝나면 게임이 끝나고, 남은 칩이 많은 순서로 순위를 정합니다.</p>
                 <h4>⏱️ 시간 초과</h4>
                 <p>• 공개 카드를 고르지 않으면 랜덤으로 공개, 베팅 차례는 <b>자동 콜(체크)</b>, 힛/스테이 차례는 <b>자동 스테이</b>입니다.<br>
@@ -1085,6 +1086,8 @@
                 showWinBanner();
             }
             document.getElementById('host-controls').classList.toggle('hidden', !isHost || ended);
+            document.getElementById('restart-btn').innerText = isUnlimited()
+                ? '🏁 게임 강제 종료 (지금 순위 확인)' : '🔄 게임 강제 재시작 (대기실 이동)';
             document.getElementById('force-btn').innerText = ph === 'SHOW' ? '⏭️ 다음 라운드 바로 시작' : '⏩ 강제 진행 (멈춘 사람 자동 처리)';
         }
 
@@ -1120,6 +1123,10 @@
             if (ph === 'HIT') return { mine: me_, html: `${who}<br>힛 또는 스테이` };
             if (ph === 'SHOW') return { mine: false, html: resultSummary() };
             if (ph === 'END') {
+                if (pub.endReason === 'stopped') {
+                    const w = (pub.ranking || []).filter(x => x.rank === 1).map(x => esc(x.name)).join(', ');
+                    return { mine: false, html: `🏆 <b>${w}</b> 1위<br>방장이 게임을 종료했어요` };
+                }
                 if (pub.endReason === 'last') {
                     const w = (pub.ranking || []).find(x => x.rank === 1);
                     return { mine: false, html: `🏆 <b>${esc(w ? w.name : '')}</b> 최종 우승!<br>최후의 1인` };
@@ -1438,7 +1445,14 @@
             gameRpc('hs_tick', { p_force: true }).then(refreshRoom);
         }
 
+        const isUnlimited = () => !Number((pub && pub.settings || {}).maxRounds);
         function forceRestart() {
+            // 무제한(최후의 1인) 게임은 지금 상태로 종료하고 순위를 보여준다
+            if (pub && pub.state === 'PLAY' && isUnlimited()) {
+                if (!confirm('지금 상태로 게임을 종료하고 최종 순위를 볼까요?\n(진행 중인 라운드에 낸 칩은 돌려받고, 남은 칩이 많은 순서로 순위를 정합니다)')) return;
+                gameRpc('hs_end').then(refreshRoom);
+                return;
+            }
             if (!confirm('게임 진행 상태를 모두 초기화하고 대기실로 이동하시겠습니까?')) return;
             gameRpc('hs_restart').then(refreshRoom);
         }
@@ -1525,7 +1539,7 @@
                     <span class="chip-badge">${r.elimRound ? `${r.elimRound}라운드 탈락` : `칩 ${r.chips}`}</span>
                 </div>`).join('') +
                 (isRecord ? `<p class="small" style="margin-top:0.4rem;">진행 중인 라운드에 낸 칩도 포함한 개수입니다.</p>`
-                    : `<p class="small" style="margin-top:0.4rem;">${pub.endReason === 'last' ? '최후의 1인이 남아 게임이 끝났습니다. 늦게 탈락한 순서로 순위를 정하고, 같은 라운드에 탈락하면 공동 순위입니다.' : (pub.endReason === 'bust' ? '칩이 0개가 된 플레이어가 나와 게임이 끝났습니다.' : '최대 라운드가 끝나 게임이 끝났습니다.') + ' 칩이 같으면 공동 순위입니다.'}</p>`);
+                    : `<p class="small" style="margin-top:0.4rem;">${pub.endReason === 'stopped' ? '방장이 게임을 종료했습니다. 진행 중이던 라운드의 칩은 돌려받고, 남은 칩이 많은 순서로 순위를 정했습니다. 탈락자는 늦게 탈락한 순서로 그 아래 순위이고, 같으면 공동 순위입니다.' : pub.endReason === 'last' ? '최후의 1인이 남아 게임이 끝났습니다. 늦게 탈락한 순서로 순위를 정하고, 같은 라운드에 탈락하면 공동 순위입니다.' : (pub.endReason === 'bust' ? '칩이 0개가 된 플레이어가 나와 게임이 끝났습니다.' : '최대 라운드가 끝나 게임이 끝났습니다.') + ' 칩이 같으면 공동 순위입니다.'}</p>`);
 
             const hist = (pub.history || []).slice().reverse();
             document.getElementById('result-tab-hist').innerHTML = hist.length ? hist.map(h => `
