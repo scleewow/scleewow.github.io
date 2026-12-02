@@ -1146,7 +1146,7 @@
                         <div class="meta">
                             ${sumHtml}
                             <span class="bet">베팅 ${contrib}</span>
-                            ${r.act && ph !== 'SHOW' ? `<span class="act">${esc(r.act)}</span>` : ''}
+                            ${r.act && ph !== 'SHOW' && r.act !== '힛' && r.act !== '스테이' ? `<span class="act">${esc(r.act)}</span>` : ''}
                             ${netHtml}
                             <span class="chips" title="보유 칩"><span class="chip-ico"></span><b>${chipsOf(pid)}</b></span>
                         </div>
