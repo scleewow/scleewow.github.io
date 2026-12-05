@@ -81,7 +81,20 @@ var JanggiCore = (function () {
         };
         place(setW, 9, [1, 2, 6, 7], true);   // 초: 자기 왼쪽 = a줄 쪽
         place(setB, 0, [7, 6, 2, 1], false);  // 한: 자기 왼쪽 = i줄 쪽 (마주 보므로)
-        return { b: b, turn: 'w', kw: idx(8, 4), kb: idx(1, 4), hist: [], sans: [], setup: { w: setW, b: setB } };
+        var st = { b: b, turn: 'w', kw: idx(8, 4), kb: idx(1, 4), hist: [], sans: [], keys: [], setup: { w: setW, b: setB } };
+        st.keys.push(posKey(st));
+        return st;
+    }
+
+    // ---- 반복수 ----
+    // 같은 모양(말 배치 + 둘 차례)이 이미 두 번 나왔으면, 세 번째로 만드는 수는 둘 수 없다.
+    function posKey(st) { return st.b.join(',') + st.turn; }
+    function isRepeat(st, m) {
+        if (!st.keys) return false;
+        var u = make(st, m), k = posKey(st), c = 0;
+        unmake(st, m, u);
+        for (var i = 0; i < st.keys.length; i++) if (st.keys[i] === k) c++;
+        return c >= 2;
     }
 
     function mv(f, t, p, c) { return { f: f, t: t, p: p, c: c, s: 0 }; }
@@ -289,6 +302,7 @@ var JanggiCore = (function () {
             make(st, m);
             st.hist.push(m);
             st.sans.push(ucis[i]);
+            st.keys.push(posKey(st));
         }
         return st;
     }
@@ -304,7 +318,12 @@ var JanggiCore = (function () {
         if (chk && !lg.length) return { over: true, reason: 'checkmate', winner: st.turn === 'w' ? 'b' : 'w', check: true, moves: [] };
         var moves = opts.free ? gen(st, false) : lg;
         var canPass = opts.free || !chk;
-        return { over: false, check: chk, moves: moves, canPass: canPass };
+        // 반복수: 둘 수는 있지만 막아 둘 수 목록 (uci). 둘 곳이 반복수뿐이면 막지 않는다.
+        var banned = {}, nBanned = 0;
+        for (var i = 0; i < moves.length; i++) if (isRepeat(st, moves[i])) { banned[uci(moves[i])] = true; nBanned++; }
+        if (canPass && isRepeat(st, PASS)) { banned['0000'] = true; nBanned++; }
+        if (nBanned && nBanned >= moves.length + (canPass ? 1 : 0)) banned = {};
+        return { over: false, check: chk, moves: moves, canPass: canPass, banned: banned };
     }
 
     // ---- AI ----
@@ -342,6 +361,7 @@ var JanggiCore = (function () {
 
     function cloneSt(o) { return { b: o.b.slice(), turn: o.turn, kw: o.kw, kb: o.kb }; }
 
+
     // opts: { depth, time, noise, free, missKing }
     function think(orig, opts) {
         opts = opts || {};
@@ -356,6 +376,9 @@ var JanggiCore = (function () {
         }
         var st = cloneSt(orig);
         var root = legal(st);
+        // 반복수는 두지 않는다 (둘 곳이 반복수뿐이면 그대로)
+        var noRep = root.filter(function (m) { return !isRepeat(orig, m); });
+        if (noRep.length) root = noRep;
         if (!root.length) return PASS;
         if (root.length === 1) return root[0];
         var maxDepth = opts.depth || 3, timeMs = opts.time || 1000, noise = opts.noise || 0;
@@ -444,7 +467,7 @@ var JanggiCore = (function () {
     return {
         SETUPS: SETUPS, VAL: VAL, initial: initial, replay: replay, status: status, legal: legal, gen: gen,
         candidates: candidates, uci: uci, sqName: sqName, think: think, colorOf: colorOf, inCheck: inCheck,
-        make: make, unmake: unmake, attacked: attacked, inPalace: inPalace, bikjang: bikjang
+        make: make, unmake: unmake, attacked: attacked, inPalace: inPalace, bikjang: bikjang, isRepeat: isRepeat
     };
 })();
 
