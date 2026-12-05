@@ -325,7 +325,7 @@
     <p>라이어는 분야만 알고 제시어는 몰라요. 다른 사람 설명을 듣고 들키지 않게 따라가야 해요.</p>
     <h4>🤪 바보 모드 (4명 이상)</h4>
     <p>라이어(바보)는 자기가 라이어인 줄 모르고, 비슷하지만 다른 제시어를 받아요. 화면은 시민과 똑같아서 본인도 눈치채기 어려워요.</p>
-    <p>단어 차이는 세 가지 중에서 골라요.<br>· <b>가까움</b>: 떡볶이 ↔ 라볶이처럼 거의 같은 단어<br>· <b>보통</b>: 떡볶이 ↔ 김밥처럼 상황은 겹치지만 다른 단어<br>· <b>멀게</b>: 같은 분야에서 아무 단어</p>
+    <p>단어 차이는 세 가지 중에서 골라요.<br>· <b>가까움</b>: 떡볶이 ↔ 라볶이처럼 거의 같은 단어<br>· <b>보통</b>: 떡볶이 ↔ 순대처럼 같은 묶음(분식)의 다른 단어<br>· <b>멀게</b>: 떡볶이 ↔ 마카롱처럼 다른 묶음의 단어</p>
     <h4>🕶️ 스파이 모드 (6명 이상)</h4>
     <p>스파이는 제시어를 알지만 라이어 편이에요. 누가 라이어인지는 모르니, 모두에게 들리게 몰래 힌트를 흘려야 해요. 시민이 스파이를 지목하면 라이어 팀이 이겨요.</p>
     <h4>승리 조건</h4>
@@ -458,8 +458,8 @@
 
   const DIST_HINT = {
     close: "예) 떡볶이 ↔ 라볶이 · 거의 같아서 바보 본인도 잘 몰라요. 대신 작은 차이 하나로 들킬 수 있어요.",
-    mid: "예) 떡볶이 ↔ 김밥 · 상황은 겹치지만 다른 단어라 바보가 숨기 좋아요. (추천)",
-    far: "예) 떡볶이 ↔ 스테이크 · 같은 분야의 아무 단어라 차이가 커요. 아이들과 할 때 좋아요."
+    mid: "예) 떡볶이 ↔ 순대 · 같은 묶음(분식)의 다른 단어라 바보가 숨기 좋아요. (추천)",
+    far: "예) 떡볶이 ↔ 마카롱 · 다른 묶음의 단어라 차이가 커요. 아이들과 할 때 좋아요."
   };
   function renderOptions() {
     $("distBox").style.display = S.mode === "fool" ? "" : "none";
@@ -502,38 +502,53 @@
     const w = pick(pool); markUsed(cat, w); return w;
   }
   // 이 단어와 짝(가까움·보통)으로 묶인 단어들
+  // 단어가 들어 있는 묶음의 단어들 (WORD_GROUPS)
+  function groupOf(cat, w) {
+    for (const ws of Object.values(WORD_GROUPS[cat] || {})) if (ws.includes(w)) return ws;
+    return [w];
+  }
+  // 이 단어와 비슷한 단어들: 가까움 짝 + 같은 묶음
   function pairedWith(cat, w) {
-    const out = new Set();
-    [FOOL_PAIRS, FOOL_PAIRS_MID].forEach(src => (src[cat] || []).forEach(([a, b]) => {
-      if (a === w) out.add(b); if (b === w) out.add(a);
-    }));
+    const out = new Set(groupOf(cat, w));
+    (FOOL_PAIRS[cat] || []).forEach(([a, b]) => { if (a === w) out.add(b); if (b === w) out.add(a); });
+    out.delete(w);
     return out;
   }
-  function drawPair(cat, dist) {
+  // 아직 시민 제시어로 안 나온 단어 중에서 고름 (다 쓰면 그 분야만 초기화)
+  function freshPick(cat, filter) {
     const u = usedSet(cat);
+    let pool = WORDS[cat].filter(w => !u.has(w) && filter(w));
+    if (!pool.length) { used[cat] = []; pool = WORDS[cat].filter(filter); }
+    const w = pick(pool); markUsed(cat, w); return w;
+  }
+  function drawPair(cat, dist) {
+    if (dist === "close") {
+      // 가까움: 미리 정해둔 거의 같은 단어 짝
+      const u = usedSet(cat);
+      let cands = [];
+      (FOOL_PAIRS[cat] || []).forEach(([a, b]) => { cands.push([a, b], [b, a]); });
+      let fresh = cands.filter(([real]) => !u.has(real));
+      if (!fresh.length) { used[cat] = []; fresh = cands; }
+      const [real, fool] = pick(fresh); markUsed(cat, real); return { real, fool };
+    }
     if (dist === "far") {
-      // 멀게: 같은 분야에서 짝으로 묶이지 않은 아무 단어
-      let pool = WORDS[cat].filter(w => !u.has(w));
-      if (!pool.length) { used[cat] = []; pool = WORDS[cat].slice(); }
-      const real = pick(pool); markUsed(cat, real);
+      // 멀게: 다른 묶음의 단어 (가까움 짝도 제외)
+      const real = freshPick(cat, () => true);
       const near = pairedWith(cat, real);
       const fool = pick(WORDS[cat].filter(w => w !== real && !near.has(w)));
       return { real, fool };
     }
-    const src = dist === "close" ? FOOL_PAIRS : FOOL_PAIRS_MID;
-    // 양쪽 방향 후보 [진짜, 바보]
-    let cands = [];
-    (src[cat] || []).forEach(([a, b]) => { cands.push([a, b], [b, a]); });
-    let fresh = cands.filter(([real]) => !u.has(real));
-    if (!fresh.length) { used[cat] = []; fresh = cands; }
-    const [real, fool] = pick(fresh); markUsed(cat, real); return { real, fool };
+    // 보통: 같은 묶음 안의 다른 단어 (묶음에 단어가 2개 이상인 경우만)
+    const real = freshPick(cat, w => groupOf(cat, w).length >= 2);
+    const fool = pick(groupOf(cat, real).filter(w => w !== real));
+    return { real, fool };
   }
 
   // ---------- 새 판 ----------
   function newGame() {
     const n = S.players;
     let cats = [...S.cats];
-    if (S.mode === "fool" && S.dist !== "far") cats = cats.filter(c => ((S.dist === "close" ? FOOL_PAIRS : FOOL_PAIRS_MID)[c] || []).length);
+    if (S.mode === "fool" && S.dist === "close") cats = cats.filter(c => (FOOL_PAIRS[c] || []).length);
     const cat = pick(cats);
     let word, foolWord = null;
     if (S.mode === "fool") { const p = drawPair(cat, S.dist); word = p.real; foolWord = p.fool; }
