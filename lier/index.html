@@ -34,6 +34,14 @@
   .mode .nm{font-weight:800;font-size:16px;margin-top:4px}
   .mode .mn{font-size:12px;color:var(--sub);margin-top:2px}
   .mode.sel{border-color:var(--accent);background:var(--panel2)}
+  .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;background:var(--panel);border-radius:12px;padding:5px}
+  .seg button{border:none;background:transparent;color:var(--sub);font-family:inherit;font-weight:800;font-size:15px;padding:10px 4px;border-radius:9px;cursor:pointer}
+  .seg button.sel{background:var(--panel2);color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+  .opt-box{margin-top:10px}
+  .opt-label{font-size:13px;color:var(--sub);font-weight:700;margin:0 0 6px 4px}
+  .opt-hint{font-size:13px;color:var(--sub);margin:6px 4px 0;line-height:1.5}
+  .ggrid.three{grid-template-columns:repeat(3,1fr);gap:8px}
+  .ggrid.three .gbtn{font-size:15px;min-height:54px;padding:6px 4px}
   .mode-desc{background:var(--panel);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px;color:var(--sub);line-height:1.55}
 
   .stepper{display:flex;align-items:center;justify-content:center;gap:22px;background:var(--panel);border-radius:var(--radius);padding:12px}
@@ -174,6 +182,15 @@
     <h2>모드</h2>
     <div class="modes" id="modes"></div>
     <div class="mode-desc" id="modeDesc"></div>
+    <div class="opt-box" id="distBox">
+      <div class="opt-label">바보 모드 · 단어 차이</div>
+      <div class="seg" id="distSeg">
+        <button data-dist="close">가까움</button>
+        <button data-dist="mid">보통</button>
+        <button data-dist="far">멀게</button>
+      </div>
+      <div class="opt-hint" id="distHint"></div>
+    </div>
 
     <h2>인원</h2>
     <div class="stepper">
@@ -185,6 +202,13 @@
       <span id="recordInfo">라이어 기록 없음</span>
       <button class="mini" id="resetRecord">라이어 기록 초기화</button>
     </div>
+
+    <h2>라이어 정답 보기 수</h2>
+    <div class="seg" id="choiceSeg">
+      <button data-n="10">10개</button>
+      <button data-n="15">15개</button>
+    </div>
+    <div class="opt-hint">라이어가 잡혔을 때 제시어를 고르는 보기 개수예요. 많을수록 맞히기 어려워요.</div>
 
     <h2>분야 <button class="mini" id="toggleAll">전체 선택</button></h2>
     <div class="cats" id="cats"></div>
@@ -295,12 +319,13 @@
       <li>1번부터 차례로 폰을 넘겨받아 자기 제시어를 몰래 확인해요.</li>
       <li>화면에 나온 사람부터 번호 순서대로 제시어를 한 마디씩 설명해요.</li>
       <li>토론한 뒤 동시에 라이어를 지목하고, 가장 많이 지목된 사람을 앱에서 골라요.</li>
-      <li>라이어를 잡으면 라이어에게 마지막 기회! 보기 10개 중에서 제시어를 맞히면 라이어가 역전승해요.</li>
+      <li>라이어를 잡으면 라이어에게 마지막 기회! 보기(10개 또는 15개) 중에서 제시어를 맞히면 라이어가 역전승해요.</li>
     </ol>
     <h4>🕵️ 기본 모드 (3명 이상)</h4>
     <p>라이어는 분야만 알고 제시어는 몰라요. 다른 사람 설명을 듣고 들키지 않게 따라가야 해요.</p>
     <h4>🤪 바보 모드 (4명 이상)</h4>
     <p>라이어(바보)는 자기가 라이어인 줄 모르고, 비슷하지만 다른 제시어를 받아요. 화면은 시민과 똑같아서 본인도 눈치채기 어려워요.</p>
+    <p>단어 차이는 세 가지 중에서 골라요.<br>· <b>가까움</b>: 떡볶이 ↔ 라볶이처럼 거의 같은 단어<br>· <b>보통</b>: 떡볶이 ↔ 김밥처럼 상황은 겹치지만 다른 단어<br>· <b>멀게</b>: 같은 분야에서 아무 단어</p>
     <h4>🕶️ 스파이 모드 (6명 이상)</h4>
     <p>스파이는 제시어를 알지만 라이어 편이에요. 누가 라이어인지는 모르니, 모두에게 들리게 몰래 힌트를 흘려야 해요. 시민이 스파이를 지목하면 라이어 팀이 이겨요.</p>
     <h4>승리 조건</h4>
@@ -360,6 +385,8 @@
   const S = {
     mode: saved && MODES[saved.mode] ? saved.mode : "basic",
     players: saved && saved.players ? saved.players : 5,
+    dist: saved && ["close", "mid", "far"].includes(saved.dist) ? saved.dist : "mid",   // 바보 모드 단어 차이
+    choices: saved && saved.choices === 15 ? 15 : 10,                                   // 정답 보기 수
     cats: new Set(saved && Array.isArray(saved.cats) ? saved.cats.filter(c => WORDS[c]) : CATS.filter(c => !DEFAULT_OFF.includes(c)))
   };
   if (!S.cats.size) CATS.forEach(c => S.cats.add(c));
@@ -427,11 +454,31 @@
     $("setupWarn").textContent = S.cats.size ? "" : "분야를 하나 이상 골라주세요.";
     $("startBtn").disabled = !S.cats.size;
   }
-  function saveSettings() { store.set("settings", { mode: S.mode, players: S.players, cats: [...S.cats] }); }
+  function saveSettings() { store.set("settings", { mode: S.mode, players: S.players, cats: [...S.cats], dist: S.dist, choices: S.choices }); }
+
+  const DIST_HINT = {
+    close: "예) 떡볶이 ↔ 라볶이 · 거의 같아서 바보 본인도 잘 몰라요. 대신 작은 차이 하나로 들킬 수 있어요.",
+    mid: "예) 떡볶이 ↔ 김밥 · 상황은 겹치지만 다른 단어라 바보가 숨기 좋아요. (추천)",
+    far: "예) 떡볶이 ↔ 스테이크 · 같은 분야의 아무 단어라 차이가 커요. 아이들과 할 때 좋아요."
+  };
+  function renderOptions() {
+    $("distBox").style.display = S.mode === "fool" ? "" : "none";
+    document.querySelectorAll("#distSeg button").forEach(b => b.classList.toggle("sel", b.dataset.dist === S.dist));
+    $("distHint").textContent = DIST_HINT[S.dist];
+    document.querySelectorAll("#choiceSeg button").forEach(b => b.classList.toggle("sel", +b.dataset.n === S.choices));
+  }
+  $("distSeg").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    S.dist = b.dataset.dist; renderOptions(); saveSettings();
+  });
+  $("choiceSeg").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    S.choices = +b.dataset.n; renderOptions(); saveSettings();
+  });
 
   $("modes").addEventListener("click", e => {
     const el = e.target.closest(".mode"); if (!el) return;
-    S.mode = el.dataset.mode; renderModes(); renderCount(); saveSettings();
+    S.mode = el.dataset.mode; renderModes(); renderCount(); renderOptions(); saveSettings();
   });
   $("minus").onclick = () => { S.players--; renderCount(); saveSettings(); };
   $("plus").onclick = () => { S.players++; renderCount(); saveSettings(); };
@@ -454,11 +501,29 @@
     if (!pool.length) { used[cat] = []; pool = WORDS[cat].slice(); }
     const w = pick(pool); markUsed(cat, w); return w;
   }
-  function drawPair(cat) {
+  // 이 단어와 짝(가까움·보통)으로 묶인 단어들
+  function pairedWith(cat, w) {
+    const out = new Set();
+    [FOOL_PAIRS, FOOL_PAIRS_MID].forEach(src => (src[cat] || []).forEach(([a, b]) => {
+      if (a === w) out.add(b); if (b === w) out.add(a);
+    }));
+    return out;
+  }
+  function drawPair(cat, dist) {
     const u = usedSet(cat);
+    if (dist === "far") {
+      // 멀게: 같은 분야에서 짝으로 묶이지 않은 아무 단어
+      let pool = WORDS[cat].filter(w => !u.has(w));
+      if (!pool.length) { used[cat] = []; pool = WORDS[cat].slice(); }
+      const real = pick(pool); markUsed(cat, real);
+      const near = pairedWith(cat, real);
+      const fool = pick(WORDS[cat].filter(w => w !== real && !near.has(w)));
+      return { real, fool };
+    }
+    const src = dist === "close" ? FOOL_PAIRS : FOOL_PAIRS_MID;
     // 양쪽 방향 후보 [진짜, 바보]
     let cands = [];
-    (FOOL_PAIRS[cat] || []).forEach(([a, b]) => { cands.push([a, b], [b, a]); });
+    (src[cat] || []).forEach(([a, b]) => { cands.push([a, b], [b, a]); });
     let fresh = cands.filter(([real]) => !u.has(real));
     if (!fresh.length) { used[cat] = []; fresh = cands; }
     const [real, fool] = pick(fresh); markUsed(cat, real); return { real, fool };
@@ -468,17 +533,18 @@
   function newGame() {
     const n = S.players;
     let cats = [...S.cats];
-    if (S.mode === "fool") cats = cats.filter(c => (FOOL_PAIRS[c] || []).length);
+    if (S.mode === "fool" && S.dist !== "far") cats = cats.filter(c => ((S.dist === "close" ? FOOL_PAIRS : FOOL_PAIRS_MID)[c] || []).length);
     const cat = pick(cats);
     let word, foolWord = null;
-    if (S.mode === "fool") { const p = drawPair(cat); word = p.real; foolWord = p.fool; }
+    if (S.mode === "fool") { const p = drawPair(cat, S.dist); word = p.real; foolWord = p.fool; }
     else word = drawWord(cat);
 
     const liar = pickLiar(n);
     let spy = null;
     if (S.mode === "spy") { const others = []; for (let i = 1; i <= n; i++) if (i !== liar) others.push(i); spy = pick(others); }
 
-    G = { mode: S.mode, n, cat, word, foolWord, liar, spy, start: rand(n) + 1, cur: 1, voted: null, guess: null, options: [] };
+    G = { mode: S.mode, n, cat, word, foolWord, liar, spy, start: rand(n) + 1, cur: 1, voted: null, guess: null, options: [],
+          dist: S.mode === "fool" ? S.dist : null, optCount: S.choices };
     showPass();
   }
 
@@ -607,22 +673,19 @@
     };
   }
 
-  // ---------- 라이어 정답 맞히기 (보기 10개) ----------
+  // ---------- 라이어 정답 맞히기 (보기 10개 또는 15개) ----------
   function buildOptions() {
     const ans = G.word, exclude = new Set([ans]);
     if (G.foolWord) exclude.add(G.foolWord);
     const opts = [ans];
+    const count = G.optCount === 15 ? 15 : 10;
     if (G.mode === "fool") {
-      // 정답과 비슷한 단어를 몇 개 섞어 헷갈리게 (바보가 받은 단어는 제외)
-      const near = [];
-      (FOOL_PAIRS[G.cat] || []).forEach(([a, b]) => {
-        if (a === ans && !exclude.has(b)) near.push(b);
-        if (b === ans && !exclude.has(a)) near.push(a);
-      });
-      shuffle([...new Set(near)]).slice(0, 3).forEach(w => { opts.push(w); exclude.add(w); });
+      // 정답과 짝으로 묶인 비슷한 단어를 몇 개 섞어 헷갈리게 (바보가 받은 단어는 제외)
+      const near = [...pairedWith(G.cat, ans)].filter(w => !exclude.has(w));
+      shuffle(near).slice(0, count === 15 ? 4 : 3).forEach(w => { opts.push(w); exclude.add(w); });
     }
     const rest = shuffle(WORDS[G.cat].filter(w => !exclude.has(w)));
-    while (opts.length < 10 && rest.length) opts.push(rest.pop());
+    while (opts.length < count && rest.length) opts.push(rest.pop());
     return shuffle(opts);
   }
   function showGuess() {
@@ -630,6 +693,7 @@
     G.guess = null;
     $("guessTitle").textContent = `${G.liar}번, 제시어를 맞혀보세요`;
     $("guessSub").textContent = `분야: ${G.cat} · 기회는 한 번뿐이에요`;
+    $("guessGrid").className = "ggrid" + (G.options.length > 10 ? " three" : "");
     $("guessGrid").innerHTML = G.options.map((w, k) => `<button class="gbtn rise" style="animation-delay:${k * 45}ms" data-w="${w}">${w}</button>`).join("");
     $("guessBtn").disabled = true;
     show("s-guess"); saveGame("guess");
@@ -659,6 +723,7 @@
     banner.innerHTML = `<div class="w">${reason}</div><div class="t">${winner === "citizen" ? "시민 승리" : liarTeam + " 승리"}</div>`;
 
     if (how === "guess") {
+      $("resultGuess").className = "ggrid" + (G.options.length > 10 ? " three" : "");
       $("resultGuess").innerHTML = G.options.map(w => {
         const cls = w === G.word ? "right anim-pulse" : (w === G.guess ? "wrong anim-shake" : "");
         return `<button class="gbtn ${cls}" style="min-height:48px;font-size:15px" disabled>${w}</button>`;
@@ -684,7 +749,7 @@
   $("setupBtn").onclick = goSetup;
 
   // ---------- 공통 ----------
-  function goSetup() { G = null; clearGame(); renderModes(); renderCount(); renderCats(); show("s-setup"); }
+  function goSetup() { G = null; clearGame(); renderModes(); renderCount(); renderOptions(); renderCats(); show("s-setup"); }
   $("startBtn").onclick = () => { if (S.cats.size) newGame(); };
   $("quitBtn").onclick = () => confirmBox("게임을 그만할까요?", "지금 판은 사라지고 설정 화면으로 돌아가요.", goSetup);
 
