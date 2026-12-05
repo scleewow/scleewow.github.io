@@ -103,7 +103,7 @@
             touch-action: none; user-select: none; -webkit-user-select: none; --cell: 40px;
         }
         .sq { position: relative; min-width: 0; min-height: 0; }
-        /* 방금 둔 수: 떠난 자리(점선 원) + 화살표 + 움직인 말(파란 테두리 빛) */
+        /* 방금 둔 수: 떠난 자리(점선 원) + 움직인 말(파란 테두리 빛) */
         .sq.last-from::before { content: ''; position: absolute; left: 50%; top: 50%; width: 64%; height: 64%; transform: translate(-50%, -50%); border-radius: 50%;
             border: 3px dashed rgba(30, 110, 255, 0.9); background: rgba(30, 110, 255, 0.14); pointer-events: none; z-index: 1; }
         .sq.last-to .pc { filter: drop-shadow(0 0 2px #1e6eff) drop-shadow(0 0 4px #1e6eff) drop-shadow(0 0 7px rgba(30, 110, 255, 0.8)); }
@@ -351,7 +351,7 @@
         </div>
         <div class="status" id="status"></div>
         <div class="pbar" id="bar-top"></div>
-        <div class="board-frame"><div class="board-wrap"><svg class="lines" id="board-lines" viewBox="0 0 900 1000" preserveAspectRatio="none"></svg><svg class="lines" id="board-arrow" viewBox="0 0 900 1000"></svg><div id="board"></div></div></div>
+        <div class="board-frame"><div class="board-wrap"><svg class="lines" id="board-lines" viewBox="0 0 900 1000" preserveAspectRatio="none"></svg><div id="board"></div></div></div>
         <div class="pbar" id="bar-bottom"></div>
         <div id="banner-area"></div>
         <div class="ctrls" id="ctrls"></div>
@@ -555,20 +555,6 @@
                 if (cell._html !== html || anim) { cell.innerHTML = html; cell._html = html; }
             }
             if (anim) animateMove(anim);
-            drawLastArrow(last);
-        }
-
-        // 방금 둔 수를 화살표로 표시
-        function drawLastArrow(last) {
-            const el = $('board-arrow');
-            if (!last || last.pass) { el.innerHTML = ''; return; }
-            const vi = s => G.flip ? 89 - s : s;
-            const a = vi(last.f), b = vi(last.t);
-            const x1 = 50 + (a % 9) * 100, y1 = 50 + ((a / 9) | 0) * 100, x2 = 50 + (b % 9) * 100, y2 = 50 + ((b / 9) | 0) * 100;
-            const len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len;
-            const sx = x1 + ux * 30, sy = y1 + uy * 30, ex = x2 - ux * 46, ey = y2 - uy * 46; // 말에 가리지 않게 양 끝을 조금 줄임
-            el.innerHTML = `<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="rgba(30,110,255,0.8)"/></marker></defs>
-                <line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="rgba(30,110,255,0.6)" stroke-width="13" stroke-linecap="round" marker-end="url(#ah)"/>`;
         }
 
         // 말이 미끄러지듯 움직이는 애니메이션
@@ -1146,7 +1132,7 @@
             renderStatus(); renderCtrls();
             const id = ++aiReq, t0 = Date.now();
             G.aiStarted = t0;
-            G.aiDelay = 1000 + Math.random() * 400; // 생각하는 척: 최소 1~1.4초
+            G.aiDelay = 1500 + Math.random() * 1000; // 생각하는 척: 최소 1.5~2.5초
             const opts = Object.assign({}, AI_LEVELS[G.aiLevel].opts);
             if (G.aiLevel === 'hard' && G.moves.length < 6) opts.noise = 12; // 매번 같은 오프닝이 되지 않게
             const w = forceLocal ? false : getWorker();
