@@ -2,7 +2,7 @@
 importScripts('engine.js');
 onmessage = function (e) {
     var d = e.data || {};
-    var st = ChessCore.replay(d.moves || []);
+    var st = ChessCore.replay(d.moves || [], true);
     var m = ChessCore.think(st, d.opts || {});
     postMessage({ id: d.id, uci: m ? ChessCore.uci(m) : null });
 };

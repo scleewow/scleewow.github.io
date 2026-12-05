@@ -98,7 +98,8 @@ var ChessCore = (function () {
     function inCheck(st, c) { return attacked(st.b, c === 'w' ? st.kw : st.kb, c === 'w' ? 'b' : 'w'); }
 
     // 의사 합법수 생성 (자기 킹이 체크에 걸리는 수 포함). capsOnly = 잡기·승격만
-    function gen(st, capsOnly) {
+    // free = 실전 모드: 캐슬링도 지나가는 칸이 공격받는지 따지지 않는다 (반칙이면 상대가 킹을 잡으면 됨)
+    function gen(st, capsOnly, free) {
         var b = st.b, us = st.turn, white = us === 'w', out = [], s, p, t, q, i, j, k, T, ray;
         var them = white ? 'b' : 'w';
         for (s = 0; s < 64; s++) {
@@ -136,12 +137,13 @@ var ChessCore = (function () {
                     else if (colorOf(q) === them) out.push(mv(s, t, p, q, '', ''));
                 }
                 if (lp === 'k' && !capsOnly) {
+                    var sa = function (sq, by) { return !free && attacked(b, sq, by); };
                     if (white && s === 60) {
-                        if ((st.castle & 1) && b[61] === '' && b[62] === '' && b[63] === 'R' && !attacked(b, 60, 'b') && !attacked(b, 61, 'b') && !attacked(b, 62, 'b')) out.push(mv(60, 62, 'K', '', '', 'k'));
-                        if ((st.castle & 2) && b[59] === '' && b[58] === '' && b[57] === '' && b[56] === 'R' && !attacked(b, 60, 'b') && !attacked(b, 59, 'b') && !attacked(b, 58, 'b')) out.push(mv(60, 58, 'K', '', '', 'q'));
+                        if ((st.castle & 1) && b[61] === '' && b[62] === '' && b[63] === 'R' && !sa(60, 'b') && !sa(61, 'b') && !sa(62, 'b')) out.push(mv(60, 62, 'K', '', '', 'k'));
+                        if ((st.castle & 2) && b[59] === '' && b[58] === '' && b[57] === '' && b[56] === 'R' && !sa(60, 'b') && !sa(59, 'b') && !sa(58, 'b')) out.push(mv(60, 58, 'K', '', '', 'q'));
                     } else if (!white && s === 4) {
-                        if ((st.castle & 4) && b[5] === '' && b[6] === '' && b[7] === 'r' && !attacked(b, 4, 'w') && !attacked(b, 5, 'w') && !attacked(b, 6, 'w')) out.push(mv(4, 6, 'k', '', '', 'k'));
-                        if ((st.castle & 8) && b[3] === '' && b[2] === '' && b[1] === '' && b[0] === 'r' && !attacked(b, 4, 'w') && !attacked(b, 3, 'w') && !attacked(b, 2, 'w')) out.push(mv(4, 2, 'k', '', '', 'q'));
+                        if ((st.castle & 4) && b[5] === '' && b[6] === '' && b[7] === 'r' && !sa(4, 'w') && !sa(5, 'w') && !sa(6, 'w')) out.push(mv(4, 6, 'k', '', '', 'k'));
+                        if ((st.castle & 8) && b[3] === '' && b[2] === '' && b[1] === '' && b[0] === 'r' && !sa(4, 'w') && !sa(3, 'w') && !sa(2, 'w')) out.push(mv(4, 2, 'k', '', '', 'q'));
                     }
                 }
             } else {
@@ -231,12 +233,16 @@ var ChessCore = (function () {
         return s + (mate ? '#' : chk ? '+' : '');
     }
 
+    function kingGone(st) { return st.b.indexOf('K') < 0 ? 'w' : st.b.indexOf('k') < 0 ? 'b' : ''; }
+
     // 수 목록(UCI 문자열 배열)을 처음부터 다시 둬서 현재 국면을 만든다.
-    function replay(ucis) {
+    // free = 실전 모드 (자기 킹을 위험하게 두는 수도 허용)
+    function replay(ucis, free) {
         var st = fromFen(START);
         ucis = ucis || [];
         for (var i = 0; i < ucis.length; i++) {
-            var lm = legal(st), m = null;
+            if (kingGone(st)) { st.bad = i; break; }
+            var lm = free ? gen(st, false, true) : legal(st), m = null;
             for (var j = 0; j < lm.length; j++) if (uci(lm[j]) === ucis[i]) { m = lm[j]; break; }
             if (!m) { st.bad = i; break; }
             st.sans.push(san(st, m, lm));
@@ -263,7 +269,9 @@ var ChessCore = (function () {
         return false;
     }
 
-    function status(st) {
+    function status(st, free) {
+        var gone = kingGone(st);
+        if (gone) return { over: true, reason: 'kingcapture', winner: gone === 'w' ? 'b' : 'w', check: false, moves: [] };
         var lm = legal(st), chk = inCheck(st, st.turn);
         if (!lm.length) {
             if (chk) return { over: true, reason: 'checkmate', winner: st.turn === 'w' ? 'b' : 'w', check: true, moves: [] };
@@ -274,7 +282,7 @@ var ChessCore = (function () {
         var k = st.keys[st.keys.length - 1], c = 0;
         for (var i = 0; i < st.keys.length; i++) if (st.keys[i] === k) c++;
         if (c >= 3) return { over: true, reason: 'repetition', winner: null, check: chk, moves: [] };
-        return { over: false, check: chk, moves: lm };
+        return { over: false, check: chk, moves: free ? gen(st, false, true) : lm };
     }
 
     // ---- AI: 평가 함수 ----
@@ -337,6 +345,16 @@ var ChessCore = (function () {
     // opts: { depth: 최대 깊이, time: 제한(ms), noise: 무작위성(점수, 100 = 폰 1개) }
     function think(orig, opts) {
         opts = opts || {};
+        // 실전 모드: 상대가 킹을 잡히는 곳에 두었으면 바로 잡는다 (쉬움은 가끔 못 보고 지나감)
+        if (opts.free) {
+            var pm = gen(orig, false, true);
+            for (var pi = 0; pi < pm.length; pi++) {
+                if (pm[pi].c === 'K' || pm[pi].c === 'k') {
+                    if (!(opts.missKing && Math.random() < opts.missKing)) return pm[pi];
+                    break;
+                }
+            }
+        }
         // 시간 초과로 탐색이 중간에 끊기면 판이 어긋나므로 복사본에서 탐색한다.
         var st = { b: orig.b.slice(), turn: orig.turn, castle: orig.castle, ep: orig.ep, half: orig.half, full: orig.full, kw: orig.kw, kb: orig.kb, keys: orig.keys };
         var root = legal(st);
