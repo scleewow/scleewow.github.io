@@ -242,6 +242,7 @@
         </div>
         <button id="btn-start" onclick="startOnline()" class="hidden">게임 시작</button>
         <p class="small" id="lobby-wait" style="text-align:center; margin-top:10px;"></p>
+        <button id="btn-delete-room" class="danger hidden" style="margin-top:18px;" onclick="deleteRoom()">🗑 방 삭제 (기록 모두 지우기)</button>
     </div>
 
     <!-- 5. 게임 화면 -->
@@ -801,6 +802,7 @@
                 }
                 btns.push(`<button class="secondary" onclick="toggleFlip()">🔄 판 뒤집기</button>`);
                 if (isHost) btns.push(`<button class="${playing ? 'secondary' : ''}" onclick="toLobby()">${playing ? '⏹ 중단' : '대기실로'}</button>`);
+                if (isHost) btns.push(`<button class="danger" onclick="deleteRoom()">🗑 방 삭제</button>`);
                 if (!playing && V.result) btns.push(`<button class="secondary" onclick="onlineShowResult(true)">결과 보기</button>`);
             }
             c.innerHTML = btns.join('');
@@ -1200,6 +1202,7 @@
             }).join('');
             const ready = !!(V.challenger && V.players[V.challenger]);
             $('btn-start').classList.toggle('hidden', !isHost);
+            $('btn-delete-room').classList.toggle('hidden', !isHost);
             $('btn-start').disabled = !ready;
             $('lobby-wait').textContent = !ready ? '상대가 들어오기를 기다리는 중…' : (isHost ? '' : '방장이 게임을 시작하기를 기다리는 중…');
         }
@@ -1219,8 +1222,18 @@
             await gameRpc('ws_start');
             refreshRoom();
         }
+        // 방장 전용: 방과 그 안의 모든 기록(참가자, 수 기록, 인증키)을 서버에서 완전히 지운다
+        async function deleteRoom() {
+            if (!isHost) return;
+            if (!confirm('방을 삭제할까요?\n참가자 목록, 대국 기록 등 이 방의 모든 데이터가 서버에서 완전히 지워지고, 들어와 있던 사람들도 모두 나가게 됩니다.')) return;
+            const r = await gameRpc('ws_leave');
+            if (r === FAIL) return;
+            alert('방을 삭제했습니다.');
+            goHome();
+        }
+
         async function leaveRoom() {
-            const msg = isHost ? '방장이 나가면 방이 없어집니다. 나가시겠습니까?'
+            const msg = isHost ? '방장이 나가면 방과 모든 기록이 삭제됩니다. 나가시겠습니까?'
                 : (V && V.status === 'playing' && (V.white === myPlayerId || V.black === myPlayerId)) ? '대국 중에 나가면 기권 처리됩니다. 나가시겠습니까?' : '방에서 나가시겠습니까?';
             if (!confirm(msg)) return;
             await gameRpc('ws_leave');
