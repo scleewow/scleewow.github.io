@@ -141,6 +141,8 @@
         #ghost .pc { position: static; display: block; }
         .cap-ic { display: inline-block; width: 19px; height: 19px; background-size: 100% 100%; margin-right: -6px; vertical-align: middle; }
         .navrow { display: flex; gap: 6px; margin: 4px 0 6px; }
+        .topicons { display: flex; gap: 4px; }
+        .iconbtn { width: 36px; height: 34px; padding: 0; font-size: 17px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; color: var(--text); }
         .navrow button { flex: 1; padding: 8px 0; font-size: 15px; }
         .review-note { text-align: center; font-size: 12.5px; color: var(--gold); margin-bottom: 4px; }
         #movelist .mvi { cursor: pointer; padding: 1px 3px; border-radius: 4px; }
@@ -286,7 +288,11 @@
         <div class="topnav" style="margin-bottom:4px;">
             <button class="linkbtn" onclick="exitGame()">← 나가기</button>
             <span id="game-title" class="small"></span>
-            <button class="linkbtn" onclick="openGuide()">📖 설명</button>
+            <span class="topicons">
+                <button class="iconbtn" id="btn-sound" onclick="toggleSound()" title="소리 켜기/끄기">🔊</button>
+                <button class="iconbtn" id="btn-pieces" onclick="cyclePieceSet()" title="말 모양 바꾸기">♞</button>
+                <button class="iconbtn" onclick="openGuide()" title="게임 설명">📖</button>
+            </span>
         </div>
         <div class="status" id="status"></div>
         <div class="pbar" id="bar-top"></div>
@@ -295,15 +301,14 @@
         <div id="banner-area"></div>
         <div class="ctrls" id="ctrls"></div>
         <div class="review-note hidden" id="review-note"></div>
-        <div class="navrow">
-            <button class="secondary" onclick="navTo(0)" title="처음">⏮</button>
-            <button class="secondary" onclick="navStep(-1)" title="이전 수">◀</button>
-            <button class="secondary" onclick="navStep(1)" title="다음 수">▶</button>
-            <button class="secondary" onclick="navTo(null)" title="현재">⏭</button>
-            <button class="secondary" id="btn-sound" onclick="toggleSound()" title="소리">🔊</button>
-            <button class="secondary" id="btn-pieces" onclick="cyclePieceSet()" title="말 모양 바꾸기">♞</button>
+        <!-- 다시 보기 (게임이 끝난 뒤 '다시 보기'를 누르면 나옴) -->
+        <div class="navrow hidden" id="navrow">
+            <button class="secondary" onclick="navTo(0)" title="처음">⏮ 처음</button>
+            <button class="secondary" onclick="navStep(-1)" title="이전 수">◀ 이전</button>
+            <button class="secondary" onclick="navStep(1)" title="다음 수">다음 ▶</button>
+            <button class="secondary" onclick="navTo(null)" title="마지막">마지막 ⏭</button>
         </div>
-        <div id="movelist"></div>
+        <div id="movelist" class="hidden"></div>
     </div>
 
     <!-- 승격 선택 -->
@@ -444,6 +449,7 @@
             G.status = ChessCore.status(G.st, FREE);
             G.legal = G.status.over ? [] : G.status.moves;
             G.viewPly = null; G.viewSt = null;
+            G.reviewOpen = false;
             clearBoardCache();
         }
         // 쓰러진 킹 같은 연출 흔적을 지우고 다음 그리기 때 모든 칸을 새로 그린다
@@ -577,8 +583,10 @@
             if (isLive()) el.scrollTop = el.scrollHeight;
             else { const c = el.querySelector('.cur'); if (c) c.scrollIntoView({ block: 'nearest' }); }
             const note = $('review-note');
-            note.classList.toggle('hidden', isLive());
-            if (!isLive()) note.textContent = `지난 수를 보는 중 (${G.viewPly}/${sans.length}) — ⏭ 를 누르면 현재 국면으로 돌아갑니다`;
+            if (!isLive()) note.textContent = `🎬 다시 보기 중 · ${G.viewPly} / ${sans.length}수`;
+            else if (G.reviewOpen) note.textContent = `🎬 다시 보기 · 마지막 장면 (${sans.length}수) — ◀ 이전 을 눌러 보세요`;
+            note.classList.toggle('hidden', !G.reviewOpen);
+            $('navrow').classList.toggle('hidden', !G.reviewOpen);
         }
 
         function renderStatus() {
@@ -741,7 +749,7 @@
         }
         function navStep(d) { navTo((isLive() ? G.moves.length : G.viewPly) + d); }
         document.addEventListener('keydown', e => {
-            if ($('scr-game').classList.contains('hidden') || /input|select|textarea/i.test((e.target || {}).tagName || '')) return;
+            if ($('scr-game').classList.contains('hidden') || !G.reviewOpen || /input|select|textarea/i.test((e.target || {}).tagName || '')) return;
             if (e.key === 'ArrowLeft') { navStep(-1); e.preventDefault(); }
             else if (e.key === 'ArrowRight') { navStep(1); e.preventDefault(); }
             else if (e.key === 'ArrowUp') { navTo(0); e.preventDefault(); }
@@ -987,7 +995,7 @@
             if (G.mode === 'ai') {
                 btns.push(`<button class="secondary" onclick="aiUndo()" ${G.moves.length ? '' : 'disabled'}>↩️ 무르기</button>`);
                 btns.push(`<button class="secondary" onclick="toggleFlip()">🔄 판 뒤집기</button>`);
-                if (G.status.over) btns.push(`<button onclick="aiShowResult(false)">결과 보기</button>`);
+                if (isGameOver()) btns.push(`<button onclick="aiShowResult(false)">결과 보기</button>`);
                 else btns.push(`<button class="danger" onclick="aiResign()">🏳️ 기권</button>`);
             } else if (G.mode === 'online' && V) {
                 const playing = V.status === 'playing';
@@ -1001,7 +1009,17 @@
                 if (isHost) btns.push(`<button class="danger" onclick="deleteRoom()">🗑 방 삭제</button>`);
                 if (!playing && V.result) btns.push(`<button class="secondary" onclick="onlineShowResult(true)">결과 보기</button>`);
             }
+            if (isGameOver() && G.moves.length) btns.push(`<button class="secondary" onclick="toggleReview()">${G.reviewOpen ? '✖ 닫기' : '🎬 다시 보기'}</button>`);
             c.innerHTML = btns.join('');
+        }
+        function isGameOver() {
+            if (G.mode === 'ai') return !!(G.status && (G.status.over || G.aiResigned));
+            if (G.mode === 'online') return !!(V && V.status === 'ended');
+            return false;
+        }
+        function toggleReview() {
+            G.reviewOpen = !G.reviewOpen;
+            if (G.reviewOpen) navTo(0); else navTo(null);
         }
 
         function toggleFlip() {
