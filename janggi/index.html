@@ -103,6 +103,19 @@
             touch-action: none; user-select: none; -webkit-user-select: none; --cell: 40px;
         }
         .sq { position: relative; min-width: 0; min-height: 0; }
+        /* 장군 / 멍군 연출 */
+        #check-pop { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 30; }
+        #check-pop .stamp { font-family: 'Noto Serif KR', 'Nanum Myeongjo', 'Batang', serif; font-weight: 900; font-size: calc(var(--cell, 40px) * 2.1); line-height: 1;
+            padding: .12em .38em .18em; border-radius: .18em; border: .07em solid currentColor; background: rgba(255, 250, 235, 0.88);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); animation: stamp 1.25s cubic-bezier(.2, 1.4, .4, 1) both; white-space: nowrap; }
+        #check-pop .stamp.jang { color: #c0111f; }
+        #check-pop .stamp.mung { color: #1d5fd0; font-size: calc(var(--cell, 40px) * 1.7); }
+        #check-pop .stamp small { display: block; font-family: 'Noto Sans KR', sans-serif; font-size: .28em; font-weight: 900; letter-spacing: .1em; text-align: center; margin-top: .25em; }
+        @keyframes stamp { 0% { transform: scale(2.6) rotate(-14deg); opacity: 0; } 18% { transform: scale(1) rotate(-8deg); opacity: 1; } 75% { transform: scale(1) rotate(-8deg); opacity: 1; } 100% { transform: scale(.92) rotate(-8deg); opacity: 0; } }
+        .board-wrap.chkflash::after { content: ''; position: absolute; inset: 0; border-radius: 4px; pointer-events: none; z-index: 25;
+            background: radial-gradient(ellipse at center, transparent 45%, rgba(220, 0, 0, 0.45)); animation: chkflash 1s ease-out both; }
+        @keyframes chkflash { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 0; } }
+        .board-frame.jolt { animation: shake .4s ease-out; }
         /* 방금 둔 수: 떠난 자리(옅은 파란 원) + 움직인 말(파란 테두리 빛) */
         .sq.last-from::before { content: ''; position: absolute; left: 50%; top: 50%; width: 64%; height: 64%; transform: translate(-50%, -50%); border-radius: 50%;
             background: rgba(30, 110, 255, 0.22); pointer-events: none; z-index: 1; }
@@ -351,7 +364,7 @@
         </div>
         <div class="status" id="status"></div>
         <div class="pbar" id="bar-top"></div>
-        <div class="board-frame"><div class="board-wrap"><svg class="lines" id="board-lines" viewBox="0 0 900 1000" preserveAspectRatio="none"></svg><div id="board"></div></div></div>
+        <div class="board-frame"><div class="board-wrap"><svg class="lines" id="board-lines" viewBox="0 0 900 1000" preserveAspectRatio="none"></svg><div id="board"></div><div id="check-pop"></div></div></div>
         <div class="pbar" id="bar-bottom"></div>
         <div id="banner-area"></div>
         <div class="ctrls" id="ctrls"></div>
@@ -393,6 +406,8 @@
                 • <b>졸(卒)·병(兵)</b>: 앞이나 옆으로 한 칸 (뒤로는 못 감), 상대 궁성 안에서는 앞 대각선으로도</p>
             <h4>🧩 상차림</h4>
             <p>시작할 때 양쪽 마·상의 자리를 각자 고릅니다: 마상마상, 상마상마, 마상상마, 상마마상 (내 쪽에서 봤을 때 왼쪽부터).</p>
+            <h4>📢 장군 · 멍군</h4>
+            <p>상대 궁을 잡을 수 있게 겨누면 <b style="color:#fca5a5">장군!</b>, 장군을 받은 쪽이 피하거나 막아서 풀어내면 <b style="color:#93c5fd">멍군!</b> 도장이 쾅 찍혀요. 내 궁이 장군을 받으면 판 테두리가 붉게 번쩍이고 휴대폰이 진동해요.</p>
             <h4>⏸ 한수 쉼</h4>
             <p>둘 곳이 마땅치 않으면 <b>한수 쉼</b> 버튼으로 내 차례를 넘길 수 있어요.</p>
             <h4>🚫 반복수 금지</h4>
@@ -565,6 +580,41 @@
             if (anim) animateMove(anim);
         }
 
+        // ---- 장군 / 멍군 연출 ----
+        // 장군: 방금 수로 상대 궁이 공격받게 됨 → 빨간 "장군!" 도장 + 판 흔들림 + 붉은 테두리 + 북소리
+        // 멍군: 장군을 받고 있던 쪽이 그 장군을 풀어냄 → 파란 "멍군!" 도장
+        function checkEffect(ds, m) {
+            const mover = ds.turn === 'w' ? 'b' : 'w';
+            const nowCheck = JanggiCore.inCheck(ds, ds.turn); // 이번 수가 장군인가
+            // 이 수를 두기 전에 둔 쪽이 장군을 받고 있었는지 (판을 한 수 되돌려 확인)
+            let wasChecked = false;
+            if (!m.pass) {
+                const b = ds.b.slice(); b[m.f] = m.p; b[m.t] = m.c;
+                wasChecked = JanggiCore.inCheck({ b, turn: mover }, mover);
+            } else {
+                wasChecked = JanggiCore.inCheck({ b: ds.b, turn: mover }, mover); // 한수 쉼으로는 장군이 풀리지 않음
+            }
+            const escaped = wasChecked && !JanggiCore.inCheck(ds, mover);
+            if (nowCheck) {
+                const mine = G.myColor && ds.turn === G.myColor; // 내 궁이 장군 받음
+                showStamp('jang', '장군!', mine ? '내 궁이 위험해요' : (G.myColor ? '상대 궁을 겨눴어요' : ''));
+                const frame = document.querySelector('.board-frame'), wrap = document.querySelector('.board-wrap');
+                frame.classList.remove('jolt'); void frame.offsetWidth; frame.classList.add('jolt');
+                if (mine) { wrap.classList.remove('chkflash'); void wrap.offsetWidth; wrap.classList.add('chkflash'); }
+                playSound('janggun');
+                if (mine && navigator.vibrate) { try { navigator.vibrate([90, 50, 90]); } catch (e) {} }
+            } else if (escaped) {
+                showStamp('mung', '멍군!', '');
+                playSound('munggun');
+            }
+        }
+        function showStamp(cls, text, sub) {
+            const el = $('check-pop');
+            el.innerHTML = `<div class="stamp ${cls}">${esc(text)}${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
+            clearTimeout(showStamp.tm);
+            showStamp.tm = setTimeout(() => { el.innerHTML = ''; }, 1300);
+        }
+
         // 말이 미끄러지듯 움직이는 애니메이션
         function animateMove(m) {
             if (m.pass) return;
@@ -663,6 +713,7 @@
                 const m = ds.hist[ply - 1];
                 if (!G.skipAnim) anim = m;
                 playMoveSound(ds, m);
+                if (isLive() && !G.status.over) checkEffect(ds, m);
                 if (G.mode === 'online' && isLive() && G.myColor && ds.turn === G.myColor && !G.status.over && navigator.vibrate) { try { navigator.vibrate(60); } catch (e) {} }
             }
             G.prevPly = ply;
@@ -830,6 +881,8 @@
             else if (kind === 'draw') { tone(t, 587, 0.12, 0.3); tone(t + 0.2, 587, 0.12, 0.4); }
             else if (kind === 'boom') boom(t);
             else if (kind === 'pass') tone(t, 440, 0.07, 0.2);
+            else if (kind === 'janggun') { boom(t); knock(t, 1700, 1.8, 0.06); tone(t + 0.05, 880, 0.13, 0.18); tone(t + 0.2, 1175, 0.13, 0.3); }
+            else if (kind === 'munggun') { knock(t, 1500, 1.4, 0.05); tone(t + 0.04, 660, 0.1, 0.18); tone(t + 0.16, 523, 0.1, 0.28); }
             else if (kind === 'fanfare') fanfare(t);
         }
         // 쿵! (낮은 북소리)
@@ -861,8 +914,8 @@
 
         function playMoveSound(ds, m) {
             if (m.pass) { playSound('pass'); return; }
-            if (JanggiCore.inCheck(ds, ds.turn)) playSound('check');
-            else if (m.c) playSound('capture');
+            if (JanggiCore.inCheck(ds, ds.turn)) return; // 장군 소리는 checkEffect 에서
+            if (m.c) playSound('capture');
             else playSound('move');
         }
         function endSoundKind() {
