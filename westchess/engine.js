@@ -342,7 +342,7 @@ var ChessCore = (function () {
 
     var TIMEOUT = { timeout: true };
 
-    // opts: { depth: 최대 깊이, time: 제한(ms), noise: 무작위성(점수, 100 = 폰 1개) }
+    // opts: { depth: 최대 깊이, time: 제한(ms), noise: 무작위성(점수, 100 = 폰 1개), noQs: 잡기 계산 생략, randomMove: 아무 수나 둘 확률, free, missKing }
     function think(orig, opts) {
         opts = opts || {};
         // 실전 모드: 상대가 킹을 잡히는 곳에 두었으면 바로 잡는다 (쉬움은 가끔 못 보고 지나감)
@@ -396,7 +396,7 @@ var ChessCore = (function () {
         function ab(depth, alpha, beta, ply) {
             var side = st.turn, chk = inCheck(st, side);
             if (chk && ply < maxDepth * 2 + 2) depth++;
-            if (depth <= 0) return qs(alpha, beta, ply);
+            if (depth <= 0) return opts.noQs ? evaluate(st) : qs(alpha, beta, ply);
             tick();
             if (st.half >= 100) return 0;
             var list = gen(st, false);
@@ -417,6 +417,8 @@ var ChessCore = (function () {
         }
 
         var order = root.slice(), bestMove = null;
+        // 낮은 단계: 가끔 아무 수나 둔다 (사람처럼 실수)
+        if (opts.randomMove && Math.random() < opts.randomMove) { bestMove = root[(Math.random() * root.length) | 0]; maxDepth = 0; }
         orderMoves(order, null, null);
         for (var d = 1; d <= maxDepth; d++) {
             timed = d > 1;

@@ -362,7 +362,7 @@ var JanggiCore = (function () {
     function cloneSt(o) { return { b: o.b.slice(), turn: o.turn, kw: o.kw, kb: o.kb }; }
 
 
-    // opts: { depth, time, noise, free, missKing }
+    // opts: { depth, time, noise, free, missKing, noQs: 잡기 계산 생략, randomMove: 아무 수나 둘 확률 }
     function think(orig, opts) {
         opts = opts || {};
         if (opts.free) {
@@ -412,7 +412,7 @@ var JanggiCore = (function () {
         function ab(depth, alpha, beta, ply) {
             var side = st.turn, chk = inCheck(st, side);
             if (chk && ply < maxDepth * 2 + 2) depth++;
-            if (depth <= 0) return qs(alpha, beta, ply);
+            if (depth <= 0) return opts.noQs ? evaluate(st) : qs(alpha, beta, ply);
             tick();
             var list = gen(st, false);
             orderMoves(list, killers[ply]);
@@ -432,6 +432,8 @@ var JanggiCore = (function () {
         }
 
         var order = root.slice(), bestMove = null;
+        // 낮은 단계: 가끔 아무 수나 둔다 (사람처럼 실수)
+        if (opts.randomMove && Math.random() < opts.randomMove) { bestMove = root[(Math.random() * root.length) | 0]; maxDepth = 0; }
         orderMoves(order, null);
         for (var d = 1; d <= maxDepth; d++) {
             timed = d > 1;
