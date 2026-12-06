@@ -424,7 +424,7 @@
             <h4>🕹️ 조작</h4>
             <p>내 말을 누르면 갈 수 있는 자리가 초록 점(잡을 수 있으면 빨간 원)으로 표시됩니다. 그 자리를 누르거나 끌어다 놓으면 이동합니다.</p>
             <h4>🤖 컴퓨터와 대전</h4>
-            <p>난이도·진영·상차림을 고르고 시작하세요. 컴퓨터의 상차림은 무작위입니다. <b>무르기</b>로 내 수를 되돌릴 수 있고, 중간에 나가도 '이어 하기'로 계속 둘 수 있어요.</p>
+            <p>난이도·진영·상차림을 고르고 시작하세요. 컴퓨터의 상차림은 무작위입니다. <b>무르기</b>로 내 수를 되돌릴 수 있어요. 왼쪽 위 '← 나가기'로 잠시 나가면 '이어 하기'로 계속 둘 수 있고, <b>⏹ 그만하기</b>를 누르면 이 판을 끝내고 첫 화면으로 돌아가요.</p>
             <h4>🎚️ 난이도 5단계</h4>
             <p>• <b>입문</b>: 한 수 앞만 보고, 잡고 잡히는 계산을 안 해서 말을 공짜로 내주는 실수를 자주 해요. 가끔 아무 수나 두고, 내가 궁을 위험하게 둬도 자주 못 보고 지나가요. 아이들이나 장기를 처음 배우는 사람에게 좋아요.<br>
                 • <b>쉬움</b>: 공짜 말은 잘 잡고 자기 말도 웬만큼 지키지만, 가끔 엉뚱한 수를 둬요. 규칙을 막 익힌 사람에게 좋아요.<br>
@@ -1085,6 +1085,7 @@
                 btns.push(`<button class="secondary" onclick="toggleFlip()">🔄 판 뒤집기</button>`);
                 if (isGameOver()) btns.push(`<button onclick="aiShowResult(false)">결과 보기</button>`);
                 else btns.push(`<button class="danger" onclick="aiResign()">🏳️ 기권</button>`);
+                btns.push(`<button class="secondary" onclick="quitGame()">⏹ 그만하기</button>`);
             } else if (G.mode === 'online' && V) {
                 const playing = V.status === 'playing';
                 if (playing && G.myColor) {
@@ -1094,11 +1095,23 @@
                 btns.push(`<button class="secondary" onclick="toggleFlip()">🔄 판 뒤집기</button>`);
                 if (isHost) btns.push(`<button class="${playing ? 'secondary' : ''}" onclick="toLobby()">${playing ? '⏹ 중단' : '대기실로'}</button>`);
                 if (isHost) btns.push(`<button class="danger" onclick="deleteRoom()">🗑 방 삭제</button>`);
+                else btns.push(`<button class="secondary" onclick="quitGame()">⏹ 그만하기</button>`);
                 if (!playing && V.result) btns.push(`<button class="secondary" onclick="onlineShowResult(true)">결과 보기</button>`);
             }
             if (isGameOver() && G.moves.length) btns.push(`<button class="secondary" onclick="toggleReview()">${G.reviewOpen ? '✖ 닫기' : '🎬 다시 보기'}</button>`);
             c.innerHTML = btns.join('');
         }
+        // 그만하기: 이 판을 끝내고 첫 화면으로 (컴퓨터 대전은 '이어 하기' 기록도 지움, 온라인은 방에서 나감)
+        async function quitGame() {
+            if (G.mode === 'online') { await leaveRoom(); return; }
+            if (!isGameOver() && G.moves.length && !confirm('게임을 그만둘까요?\n이 판은 저장되지 않아 이어 할 수 없어요.')) return;
+            aiCancel();
+            try { localStorage.removeItem(AI_SAVE); } catch (e) {}
+            closeResult();
+            G.mode = null;
+            show('home');
+        }
+
         function isGameOver() {
             if (G.mode === 'ai') return !!(G.status && (G.status.over || G.aiResigned));
             if (G.mode === 'online') return !!(V && V.status === 'ended');
@@ -1267,7 +1280,8 @@
                     beginAi([], nc, G.aiLevel, nc === 'w' ? { w: mine, b: ai } : { w: ai, b: mine }, G.bikjang);
                 } },
                 { label: '⚙️ 난이도·진영 다시 고르기', cls: 'secondary', fn: () => { G.mode = null; show('ai'); } },
-                { label: '판 보기', cls: 'secondary', fn: () => {} }
+                { label: '판 보기', cls: 'secondary', fn: () => {} },
+                { label: '🏠 그만하기', cls: 'secondary', fn: () => quitGame() }
             ];
         }
 
