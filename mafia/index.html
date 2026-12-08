@@ -485,7 +485,7 @@
         .timeline-item.death, .timeline-item.execute { border-left-color: #ef4444; }
         .timeline-item.revive { border-left-color: #16a34a; }
         .timeline-item.reject { border-left-color: #0284c7; }
-        .timeline-item.swap { border-left-color: #9333ea; }
+        .timeline-item.swap, .timeline-item.succession { border-left-color: #9333ea; }
         .timeline-cause { display: block; font-size: 0.75rem; color: #64748b; margin-top: 0.1rem; overflow-wrap: anywhere; }
         body.night-mode .timeline-item { background: #020617; }
         body.night-mode .timeline-cause { color: #94a3b8; }
@@ -698,7 +698,7 @@
                 <button class="tab-btn" id="tab-btn-rules" onclick="switchTab('rules')">🎮 게임 진행</button>
             </div>
             <div id="tab-roles" class="tab-body">
-                <h4 style="color:#f43f5e;">🔴 마피아팀 캐릭터 (6종)</h4>
+                <h4 style="color:#f43f5e;">🔴 마피아팀 캐릭터 (7종)</h4>
                 <div id="mafia-roles-guide"></div>
 
                 <h4 style="color:#38bdf8; margin-top:1rem;">🔵 시민팀 캐릭터 (19종)</h4>
@@ -706,7 +706,7 @@
             </div>
             <div id="tab-rules" class="tab-body hidden">
                 <h4>🏆 팀별 승리 조건</h4>
-                <p><b>• 시민팀 승리:</b> 대부를 죽이면 승리합니다.<br>
+                <p><b>• 시민팀 승리:</b> 대부를 죽이면 승리합니다. (언더보스가 살아 있으면 대부가 죽어도 한 번은 승계되어 게임이 계속됩니다.)<br>
                 <b>• 마피아팀 승리:</b> 대부가 최후 2인까지 살아남거나, 대통령을 투표로 죽일 경우 또는 시민을 모두 죽이면 승리합니다.(선택옵션: 생존 마피아 수 &gt; 생존 시민 수)</p>
 				
 				<h4>🕵️ 필독사항</h4>
@@ -954,7 +954,8 @@
             { id: 'LAWYER', name: '변호사', team: 'mafia', limitType: 'nightly', desc: '밤마다 생존자 1명의 직업을 조사한다. 변호사는 조사 결과에서만 시민으로 판정되며, 공격·처치 등 다른 능력에서는 실제 마피아팀으로 취급된다. 본인은 조사할 수 없고, 환각 상태에서는 엉뚱한 직업으로 확인된다.' },
             { id: 'HITMAN', name: '청부업자', team: 'mafia', limitType: 'once_game', desc: '게임 중 1회, 밤에 생존자 1명을 암살한다. 자신은 지목할 수 없다. 환각 상태이거나 폭력배에게 능력을 빼앗기면 암살이 무효가 된다.' },
             { id: 'THUG', name: '폭력배', team: 'mafia', limitType: 'once_game', desc: '게임 중 1회, 밤에 1명을 지목해 그 밤의 능력을 사용할 수 없게 만든다. 패시브 역할의 고유 능력은 제거하지 않는다. 환각 상태에서는 무효가 된다.' },
-            { id: 'SPIRITIST', name: '심령술사', team: 'mafia', limitType: 'once_game', desc: '게임 중 1회, 밤에 사망한 플레이어 1명을 즉시 부활시킨다. 부활한 플레이어는 그 밤에는 능력을 사용할 수 없고 다음 밤부터 사용할 수 있다. 본인이 환각되거나 폭력배에게 능력을 빼앗기면 부활은 무효가 된다.' }
+            { id: 'SPIRITIST', name: '심령술사', team: 'mafia', limitType: 'once_game', desc: '게임 중 1회, 밤에 사망한 플레이어 1명을 즉시 부활시킨다. 부활한 플레이어는 그 밤에는 능력을 사용할 수 없고 다음 밤부터 사용할 수 있다. 본인이 환각되거나 폭력배에게 능력을 빼앗기면 부활은 무효가 된다.' },
+            { id: 'UNDERBOSS', name: '언더보스', team: 'mafia', limitType: 'passive', desc: '대부가 사망하면 대부의 자리를 이어받아 새로운 대부가 되고 게임이 계속된다. 승계는 게임 중 1회뿐이며, 원래 대부가 부활해도 직업은 되돌아가지 않는다. 언더보스가 먼저 죽었다면 승계는 일어나지 않는다. 밤에 사용하는 능력은 없다.' }
         ];
 
         const ALL_CITIZEN_ROLES = [
@@ -1474,7 +1475,7 @@
                 return;
             }
 
-            const icons = { death: '💀', execute: '⚖️', reject: '🛡️', revive: '✨', swap: '🎭' };
+            const icons = { death: '💀', execute: '⚖️', reject: '🛡️', revive: '✨', swap: '🎭', succession: '👑' };
             let lastLabel = null;
             events.forEach(ev => {
                 const label = `${ev.phase === 'NIGHT' ? '🌙' : '☀️'} 제 ${ev.day}일 ${ev.phase === 'NIGHT' ? '밤' : '낮'}`;
@@ -1925,7 +1926,7 @@
         }
 
         // ===== 사건 기록(사건의 전말) 보조 함수 =====
-        // eventLog 항목: { day, phase: 'DAY'|'NIGHT', kind: 'death'|'revive'|'execute'|'reject'|'swap',
+        // eventLog 항목: { day, phase: 'DAY'|'NIGHT', kind: 'death'|'revive'|'execute'|'reject'|'swap'|'succession',
         //                 name, roleName, roleId, team, text, cause }
         function normalizeEventLog(raw) {
             if (!raw) return [];
