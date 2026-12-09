@@ -355,6 +355,7 @@ var ChessCore = (function () {
                 }
             }
         }
+        if (opts.advanced) return thinkAdv(orig, opts);
         // 시간 초과로 탐색이 중간에 끊기면 판이 어긋나므로 복사본에서 탐색한다.
         var st = { b: orig.b.slice(), turn: orig.turn, castle: orig.castle, ep: orig.ep, half: orig.half, full: orig.full, kw: orig.kw, kb: orig.kb, keys: orig.keys };
         var root = legal(st);
@@ -446,6 +447,7 @@ var ChessCore = (function () {
                 break;
             }
             bestMove = curBest;
+            opts._depth = d;
             order.sort(function (x, y) { return y.v - x.v; });
             if (curScore > MATE - 1000) break;
             if (Date.now() > deadline) break;
@@ -454,6 +456,178 @@ var ChessCore = (function () {
         // 원래 판의 수 객체로 돌려준다.
         var olm = legal(orig);
         for (var k = 0; k < olm.length; k++) if (olm[k].f === res.f && olm[k].t === res.t && olm[k].pr === res.pr) return olm[k];
+        return olm[0] || null;
+    }
+
+
+    // ===== 초고수: 강화된 탐색 =====
+    // 같은 시간에 더 깊이 읽도록: 변환표(이미 계산한 국면 기억), 널무브(가망 없는 가지 빨리 버리기),
+    // 늦은 수 줄여 읽기(LMR), PVS, 히스토리 수 정렬
+    var ZH = [], ZL = [], ZSIDE_H = 0x5bd1e995 | 0, ZSIDE_L = 0x1b873593 | 0, ZC_H = [], ZC_L = [], ZE_H = [], ZE_L = [];
+    var PIDX = { P: 0, N: 1, B: 2, R: 3, Q: 4, K: 5, p: 6, n: 7, b: 8, r: 9, q: 10, k: 11 };
+    (function () {
+        var x = 0x9e3779b9 | 0;
+        function rnd() { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return x | 0; }
+        for (var i = 0; i < 12 * 64; i++) { ZH.push(rnd()); ZL.push(rnd()); }
+        for (i = 0; i < 16; i++) { ZC_H.push(rnd()); ZC_L.push(rnd()); }
+        for (i = 0; i < 8; i++) { ZE_H.push(rnd()); ZE_L.push(rnd()); }
+    })();
+    var TBITS = 19, TSIZE = 1 << TBITS, TMASK = TSIZE - 1;
+    var ttHi = null, ttLo, ttD, ttS, ttF, ttM;
+    function hashOf(st, out) {
+        var hi = 0, lo = 0, b = st.b;
+        for (var s = 0; s < 64; s++) { var p = b[s]; if (p) { var k = PIDX[p] * 64 + s; hi ^= ZH[k]; lo ^= ZL[k]; } }
+        if (st.turn === 'b') { hi ^= ZSIDE_H; lo ^= ZSIDE_L; }
+        hi ^= ZC_H[st.castle]; lo ^= ZC_L[st.castle];
+        if (st.ep >= 0) { hi ^= ZE_H[st.ep & 7]; lo ^= ZE_L[st.ep & 7]; }
+        out[0] = hi; out[1] = lo;
+    }
+    var PRCODE = { '': 0, q: 1, r: 2, b: 3, n: 4 };
+    function mcode(m) { return m.f | (m.t << 6) | (PRCODE[m.pr || ''] << 12); }
+
+    function thinkAdv(orig, opts) {
+        var st = { b: orig.b.slice(), turn: orig.turn, castle: orig.castle, ep: orig.ep, half: orig.half, full: orig.full, kw: orig.kw, kb: orig.kb };
+        var root = legal(st);
+        if (!root.length) return null;
+        if (root.length === 1) return root[0];
+        if (!ttHi) { ttHi = new Int32Array(TSIZE); ttLo = new Int32Array(TSIZE); ttD = new Int8Array(TSIZE); ttS = new Int32Array(TSIZE); ttF = new Int8Array(TSIZE); ttM = new Int32Array(TSIZE); }
+        ttD.fill(-1);
+        var deadline = Date.now() + (opts.time || 3000), maxDepth = opts.depth || 30, nodes = 0, timed = false;
+        var hist = new Int32Array(64 * 64), killers = [], pathH = [], pathL = [];
+        var INF = 1e9, MATE = 100000, hb = [0, 0];
+        function tick() { nodes++; if (timed && (nodes & 1023) === 0 && Date.now() > deadline) throw TIMEOUT; }
+        function hasPieces(side) {
+            var b = st.b, w = side === 'w';
+            for (var s = 0; s < 64; s++) { var p = b[s]; if (p && (p < 'a') === w && p !== 'P' && p !== 'p' && p !== 'K' && p !== 'k') return true; }
+            return false;
+        }
+        function qs(alpha, beta, ply) {
+            tick();
+            var stand = evaluate(st);
+            if (stand >= beta) return stand;
+            if (stand > alpha) alpha = stand;
+            if (ply > 40) return stand;
+            var list = gen(st, true), side = st.turn;
+            orderMoves(list, null, null);
+            for (var i = 0; i < list.length; i++) {
+                var m = list[i], u = make(st, m);
+                if (inCheck(st, side)) { unmake(st, m, u); continue; }
+                var sc = -qs(-beta, -alpha, ply + 1);
+                unmake(st, m, u);
+                if (sc >= beta) return sc;
+                if (sc > alpha) alpha = sc;
+            }
+            return alpha;
+        }
+        function ab(depth, alpha, beta, ply, allowNull) {
+            var side = st.turn, chk = inCheck(st, side);
+            if (chk && ply < 40) depth++;
+            if (depth <= 0) return qs(alpha, beta, ply);
+            tick();
+            if (st.half >= 100) return 0;
+            hashOf(st, hb);
+            var hi = hb[0], lo = hb[1];
+            for (var j = ply - 2; j >= 0; j -= 2) if (pathH[j] === hi && pathL[j] === lo) return 0; // 탐색 중 같은 국면 반복 = 무승부
+            pathH[ply] = hi; pathL[ply] = lo;
+            var ix = lo & TMASK, ttMove = -1;
+            if (ttHi[ix] === hi && ttLo[ix] === lo && ttD[ix] >= 0) {
+                ttMove = ttM[ix];
+                if (ttD[ix] >= depth) {
+                    var ts = ttS[ix], tf = ttF[ix];
+                    if (tf === 0) return ts;
+                    if (tf === 1 && ts >= beta) return ts;
+                    if (tf === 2 && ts <= alpha) return ts;
+                }
+            }
+            // 널무브: 한 수 쉬어도 여전히 충분히 좋으면 이 가지는 더 볼 필요 없음
+            if (allowNull && !chk && depth >= 3 && beta < MATE - 1000 && hasPieces(side) && evaluate(st) >= beta) {
+                var oep = st.ep;
+                st.ep = -1; st.turn = side === 'w' ? 'b' : 'w';
+                var ns = -ab(depth - 3, -beta, -beta + 1, ply + 1, false);
+                st.turn = side; st.ep = oep;
+                if (ns >= beta) return beta;
+            }
+            var list = gen(st, false), k = killers[ply], i, m;
+            for (i = 0; i < list.length; i++) {
+                m = list[i];
+                var c = mcode(m), sc0 = 0;
+                if (c === ttMove) sc0 = 1e7;
+                else if (m.c) sc0 = 1e6 + VAL[m.c.toLowerCase()] * 10 - (m.p === 'K' || m.p === 'k' ? 50 : VAL[m.p.toLowerCase()] / 10);
+                else if (m.pr) sc0 = 9e5;
+                else if (k === c) sc0 = 8e5;
+                else sc0 = hist[m.f * 64 + m.t];
+                m.s = sc0;
+            }
+            list.sort(function (a, b) { return b.s - a.s; });
+            var a0 = alpha, best = -INF, bestCode = -1, cnt = 0;
+            for (i = 0; i < list.length; i++) {
+                m = list[i];
+                var u = make(st, m);
+                if (inCheck(st, side)) { unmake(st, m, u); continue; }
+                cnt++;
+                var sc;
+                if (cnt === 1) sc = -ab(depth - 1, -beta, -alpha, ply + 1, true);
+                else {
+                    var r = 0;
+                    if (depth >= 3 && cnt > 3 && !m.c && !m.pr && !chk) r = cnt > 8 ? 2 : 1;
+                    sc = -ab(depth - 1 - r, -alpha - 1, -alpha, ply + 1, true);
+                    if (sc > alpha && r > 0) sc = -ab(depth - 1, -alpha - 1, -alpha, ply + 1, true);
+                    if (sc > alpha && sc < beta) sc = -ab(depth - 1, -beta, -alpha, ply + 1, true);
+                }
+                unmake(st, m, u);
+                if (sc > best) { best = sc; bestCode = mcode(m); }
+                if (sc > alpha) alpha = sc;
+                if (alpha >= beta) {
+                    if (!m.c) { killers[ply] = mcode(m); hist[m.f * 64 + m.t] += depth * depth; }
+                    break;
+                }
+            }
+            if (!cnt) return chk ? -MATE + ply : 0;
+            ttHi[ix] = hi; ttLo[ix] = lo; ttD[ix] = Math.min(depth, 120); ttS[ix] = best; ttM[ix] = bestCode;
+            ttF[ix] = best <= a0 ? 2 : (best >= beta ? 1 : 0);
+            return best;
+        }
+        // 게임 기록상 반복(3회)이 되는 수는 무승부로 본다
+        var repArr = root.map(function (m) {
+            if (!orig.keys) return 0;
+            var u = make(st, m), key = posKey(st), c = 0;
+            unmake(st, m, u);
+            for (var i = 0; i < orig.keys.length; i++) if (orig.keys[i] === key) c++;
+            return c;
+        });
+        var order = root.slice(), bestMove = null;
+        orderMoves(order, null, null);
+        for (var d = 1; d <= maxDepth; d++) {
+            timed = d > 1;
+            var alpha = -INF, curBest = null, done = true;
+            try {
+                for (var i = 0; i < order.length; i++) {
+                    var m = order[i], ix = root.indexOf(m), u = make(st, m), sc;
+                    pathH.length = 0; pathL.length = 0;
+                    if (i === 0) sc = -ab(d - 1, -INF, INF, 1, true);
+                    else {
+                        sc = -ab(d - 1, -alpha - 1, -alpha, 1, true);
+                        if (sc > alpha) sc = -ab(d - 1, -INF, -alpha, 1, true);
+                    }
+                    unmake(st, m, u);
+                    if (repArr[ix] >= 2) sc = 0; else if (repArr[ix] === 1 && sc > 0) sc -= 40;
+                    m.v = sc;
+                    if (sc > alpha || !curBest) { alpha = sc; curBest = m; }
+                }
+            } catch (e) {
+                if (e !== TIMEOUT) throw e;
+                done = false;
+                st = { b: orig.b.slice(), turn: orig.turn, castle: orig.castle, ep: orig.ep, half: orig.half, full: orig.full, kw: orig.kw, kb: orig.kb };
+            }
+            if (!done) { if (curBest && bestMove && curBest !== bestMove) bestMove = curBest; break; }
+            bestMove = curBest;
+            opts._depth = d;
+            order.sort(function (x, y) { return (y === bestMove) - (x === bestMove) || y.v - x.v; });
+            if (alpha > MATE - 1000) break;
+            if (Date.now() > deadline) break;
+        }
+        var res = bestMove || root[0], olm = legal(orig);
+        for (var k2 = 0; k2 < olm.length; k2++) if (olm[k2].f === res.f && olm[k2].t === res.t && olm[k2].pr === res.pr) return olm[k2];
         return olm[0] || null;
     }
 
