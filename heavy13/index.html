@@ -362,6 +362,15 @@
             <div class="card">
                 <h4>현재 접속자 (<span id="player-count">0</span>명) <span class="small">· 3~10명</span></h4>
                 <div id="lobby-player-list" class="player-list"></div>
+                <div id="bot-add-box" class="hidden" style="display:flex; gap:0.4rem; margin-top:0.6rem;">
+                    <select id="bot-level-select" style="flex:1; margin:0;">
+                        <option value="easy">🤖 쉬움</option>
+                        <option value="normal" selected>🤖 보통</option>
+                        <option value="hard">🤖 어려움</option>
+                    </select>
+                    <button style="flex:1; margin:0;" onclick="addBot()">🤖 봇 추가</button>
+                </div>
+                <p id="bot-add-hint" class="small hidden" style="margin-top:0.35rem;">사람이 부족하면 봇으로 채워서 시작할 수 있어요. 혼자서 봇과 연습해도 됩니다.</p>
             </div>
 
             <div id="host-lobby-controls" class="hidden">
@@ -467,6 +476,10 @@
                 • 방장은 언제든 '강제 진행'으로 멈춘 사람을 자동 처리할 수 있습니다.</p>
                 <h4>🤖 자동 제출</h4>
                 <p>• 7라운드와 14라운드는 남은 카드·칩이 1개씩이라 자동으로 제출됩니다.</p>
+                <h4>🤖 AI 봇</h4>
+                <p>• 방장이 대기실에서 난이도(쉬움·보통·어려움)를 골라 봇을 추가하거나 뺄 수 있습니다.<br>
+                • 사람이 부족할 때 봇으로 채우거나, 혼자서 봇과 연습할 수 있습니다.<br>
+                • 봇은 라운드가 시작되면 바로 제출하고, 자기 차례에는 잠깐 생각한 뒤 놓거나 패스합니다. 봇도 공개 전 남의 제출은 볼 수 없습니다.</p>
                 <h4>🔄 새로고침 / 재접속</h4>
                 <p>• 같은 기기·같은 브라우저라면 새로고침해도 자리가 그대로 유지됩니다.<br>
                 • 게임 중에 들어온 사람은 구경만 하고, 다음 게임부터 참여합니다.</p>
@@ -483,7 +496,7 @@
         const CONFIG_PATH = '/minus/config.js';
         const FALLBACK_URL = 'https://efjndencakarbucwxfie.supabase.co';
         const FALLBACK_KEY = 'sb_publishable_Lt3gzMPGZTIi4n4GuQZn2g_T3gzTT8c';
-        const GAME_BUILD = 'heavy13-v1.8';
+        const GAME_BUILD = 'heavy13-v1.9';
         let H13_URL = '', H13_KEY = '', H13_CONFIG_SOURCE = '';
         let sb = null;
 
@@ -830,9 +843,14 @@
             const listEl = document.getElementById('lobby-player-list');
             listEl.innerHTML = keys.map(pid => {
                 const p = players[pid];
-                const kick = (isHost && pid !== myPlayerId) ? `<button class="kick-btn" onclick="kickPlayer('${esc(pid)}')">강퇴</button>` : '';
-                return `<div class="player-item ${pid === myPlayerId ? 'me' : ''}"><span>${esc(p.name)} ${p.isHost ? '👑' : ''}</span><div>${kick}</div></div>`;
+                const kick = (isHost && pid !== myPlayerId)
+                    ? `<button class="kick-btn" onclick="kickPlayer('${esc(pid)}', ${p.isBot ? 'true' : 'false'})">${p.isBot ? '빼기' : '강퇴'}</button>` : '';
+                return `<div class="player-item ${pid === myPlayerId ? 'me' : ''}"><span>${esc(p.name)} ${p.isHost ? '👑' : ''}${botTag(p)}</span><div>${kick}</div></div>`;
             }).join('');
+            const full = keys.length >= 10;
+            document.getElementById('bot-add-box').classList.toggle('hidden', !isHost);
+            document.getElementById('bot-add-hint').classList.toggle('hidden', !isHost);
+            document.querySelector('#bot-add-box button').disabled = full;
 
             document.getElementById('host-lobby-controls').classList.toggle('hidden', !isHost);
             const startBtn = document.getElementById('host-start-btn');
@@ -842,7 +860,14 @@
         }
 
         function setOption(opt, val) { gameRpc('h13_set_option', { p_opt: opt, p_val: Number(val) }).then(refreshRoom); }
-        function kickPlayer(pid) { if (confirm('해당 플레이어를 강퇴하시겠습니까?')) gameRpc('h13_kick', { p_target: pid }).then(refreshRoom); }
+        function kickPlayer(pid, isBot) {
+            if (isBot || confirm('해당 플레이어를 강퇴하시겠습니까?')) gameRpc('h13_kick', { p_target: pid }).then(refreshRoom);
+        }
+        function addBot() {
+            gameRpc('h13_add_bot', { p_level: document.getElementById('bot-level-select').value }).then(refreshRoom);
+        }
+        const BOT_LEVEL = { easy: '쉬움', normal: '보통', hard: '어려움' };
+        const botTag = p => p && p.isBot ? ` <span class="tag no" style="background:#8b5e34;">${BOT_LEVEL[p.level] || '봇'}</span>` : '';
         function startGame() { gameRpc('h13_start').then(refreshRoom); }
         function deleteRoomByHost() {
             if (!confirm('현재 방을 정말 삭제하시겠습니까? (접속 중인 모든 플레이어가 처음 화면으로 이동합니다)')) return;
@@ -1143,7 +1168,7 @@
                 const isActor = pub.state === 'PLACE' && stage === 3 && pid === pub.actor;
                 return `<div class="player-item ${pid === myPlayerId ? 'me' : ''} ${isActor ? 'actor' : ''}">
                     <span>
-                        <b>${i + 1}. ${esc(p ? p.name : '(나간 플레이어)')}</b>${pid === pub.firstPid ? ' 🚩' : ''}${p && p.isHost ? ' 👑' : ''}${tag}
+                        <b>${i + 1}. ${esc(p ? p.name : '(나간 플레이어)')}</b>${pid === pub.firstPid ? ' 🚩' : ''}${p && p.isHost ? ' 👑' : ''}${botTag(p)}${tag}
                     </span>
                     <span class="pen-badge">벌점 ${pen}</span>
                 </div>`;
@@ -1198,6 +1223,9 @@
             if (pub.state === 'PLACE' && serverNow() < Number(pub.placeStartAt || 0)) {
                 el.innerText = '🎴 공개 중'; el.classList.remove('timer-warning'); return;
             }
+            if (pub.state === 'PLACE' && pub.actor && pub.players && pub.players[pub.actor] && pub.players[pub.actor].isBot) {
+                el.innerText = '🤖 생각 중…'; el.classList.remove('timer-warning'); return;
+            }
             if (pub.deadline == null) {
                 el.innerText = '⏱️ 무제한'; el.classList.remove('timer-warning'); return;
             }
@@ -1217,7 +1245,7 @@
             }
             // 시간 초과 감지: 서버에 알리면 서버가 실제 시간을 확인한 뒤 자동 처리한다.
             if ((pub.state === 'SUBMIT' || pub.state === 'PLACE') && pub.deadline != null
-                && serverNow() > Number(pub.deadline) + 400 && Date.now() - lastTickAt > 2500) {
+                && serverNow() > Number(pub.deadline) + 200 && Date.now() - lastTickAt > 1200) {
                 lastTickAt = Date.now();
                 sbCall('h13_tick', { p_code: roomCode, p_pid: myPlayerId, p_key: myPlayerKey, p_force: false }).then(refreshRoom);
             }
