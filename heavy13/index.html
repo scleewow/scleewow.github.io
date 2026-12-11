@@ -820,7 +820,7 @@
                     document.getElementById('screen-lobby').classList.add('hidden');
                     document.getElementById('screen-game').classList.remove('hidden');
                     renderGame();
-                    if (p.state === 'ENDED' && !resultDismissed) showResultModal(false);
+                    if (p.state === 'ENDED' && !resultDismissed) openFinalResult(p);
                     else if (!document.getElementById('result-modal').classList.contains('hidden')) showResultModal(recordMode);
                 }
             });
@@ -1306,6 +1306,26 @@
             btn.innerText = (!isRecord && isHost) ? '🔄 대기실로 이동 (다시 하기)' : '닫기';
             modal.classList.remove('hidden');
             if (wasHidden) switchResultTab('rank');
+        }
+
+        // 최종 순위: 마지막 돌이 놓이는 모습(무너지면 무너짐과 벌점 안내까지)을 다 보여준 뒤에 연다.
+        let finalResultTimer = null;
+        function openFinalResult(p) {
+            const modalOpen = !document.getElementById('result-modal').classList.contains('hidden');
+            if (modalOpen && !recordMode) { showResultModal(false); return; }   // 이미 열려 있으면 내용만 갱신
+            if (finalResultTimer) return;
+            const ev = p.lastEvent;
+            const age = Date.now() - freshAt;
+            let wait = 0;
+            if (ev && ev.seq === freshSeq && age < 6000) {
+                wait = (ev.kind === 'place' && ev.removed > 0)
+                    ? COLLAPSE_MS + 2700 - age      // 무너짐 → 벌점 안내가 끝난 뒤
+                    : 1300 - age;                   // 마지막 돌이 내려앉은 뒤
+            }
+            finalResultTimer = setTimeout(() => {
+                finalResultTimer = null;
+                if (pub && pub.state === 'ENDED' && !resultDismissed) showResultModal(false);
+            }, Math.max(0, wait));
         }
 
         function openRecordModal() { showResultModal(pub && pub.state !== 'ENDED'); }
