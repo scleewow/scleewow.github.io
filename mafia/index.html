@@ -486,6 +486,7 @@
         .timeline-item.revive { border-left-color: #16a34a; }
         .timeline-item.reject { border-left-color: #0284c7; }
         .timeline-item.swap, .timeline-item.succession { border-left-color: #9333ea; }
+        .timeline-item.judge { border-left-color: #4f46e5; }
         .timeline-cause { display: block; font-size: 0.75rem; color: #64748b; margin-top: 0.1rem; overflow-wrap: anywhere; }
         body.night-mode .timeline-item { background: #020617; }
         body.night-mode .timeline-cause { color: #94a3b8; }
@@ -628,6 +629,25 @@
                         <button id="execute-reject-btn" class="execute-vote-btn" style="background:#16a34a;" onclick="submitExecuteVote(false)">🛡️ 반대 (살리기)</button>
                     </div>
                     <div id="execute-vote-current" style="text-align:center; margin-top:0.45rem; font-size:0.8rem; font-weight:bold; color:#64748b;">현재 선택: 없음</div>
+
+                    <!-- 판사 전용: 판결 개입 -->
+                    <div id="judge-box" class="hidden" style="margin-top:0.7rem; border:1px solid #c7d2fe; background:#eef2ff; border-radius:8px; padding:0.6rem;">
+                        <div style="font-weight:bold; color:#4338ca; font-size:0.9rem;">⚖️ 판사 — 판결 개입 (게임 중 1회)</div>
+                        <button id="judge-open-btn" style="margin-top:0.5rem; background:#4f46e5;" onclick="judgeOpen()">⚖️ 판결 개입 (표 수 확인)</button>
+                        <div id="judge-panel" class="hidden" style="margin-top:0.5rem;">
+                            <div id="judge-counts" style="text-align:center; font-weight:bold; font-size:0.95rem; color:#1e293b;"></div>
+                            <div id="judge-normal-btns" style="display:flex; gap:0.5rem; margin-top:0.5rem;">
+                                <button id="judge-flip-btn" style="background:#7c3aed;" onclick="judgeChoose('flip')">🔄 뒤집기</button>
+                                <button id="judge-keep-btn" style="background:#64748b;" onclick="judgeChoose('keep')">✋ 그대로 두기</button>
+                            </div>
+                            <div id="judge-tie-btns" class="hidden" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem;">
+                                <button id="judge-approve-btn" style="background:#dc2626;" onclick="judgeChoose('approve')">🔪 찬성으로 결정</button>
+                                <button id="judge-reject-btn" style="background:#16a34a;" onclick="judgeChoose('reject')">🛡️ 반대로 결정</button>
+                                <button id="judge-keep2-btn" style="background:#64748b;" onclick="judgeChoose('keep')">✋ 그대로 두기</button>
+                            </div>
+                        </div>
+                        <div id="judge-note" style="margin-top:0.45rem; font-size:0.78rem; color:#475569;"></div>
+                    </div>
                 </div>
             </div>
 
@@ -701,7 +721,7 @@
                 <h4 style="color:#f43f5e;">🔴 마피아팀 캐릭터 (7종)</h4>
                 <div id="mafia-roles-guide"></div>
 
-                <h4 style="color:#38bdf8; margin-top:1rem;">🔵 시민팀 캐릭터 (19종)</h4>
+                <h4 style="color:#38bdf8; margin-top:1rem;">🔵 시민팀 캐릭터 (20종)</h4>
                 <div id="citizen-roles-guide"></div>
             </div>
             <div id="tab-rules" class="tab-body hidden">
@@ -867,7 +887,7 @@
             });
             if (me && d.players[myPlayerId]) {
                 const mp = d.players[myPlayerId];
-                ['privateResult', 'investHistory', 'usedOnceAbility', 'magicianAbilityUsed', 'soldierDefenseUsed'].forEach(k => {
+                ['privateResult', 'investHistory', 'usedOnceAbility', 'magicianAbilityUsed', 'soldierDefenseUsed', 'judge'].forEach(k => {
                     if (me[k] !== undefined) mp[k] = me[k];
                 });
             }
@@ -977,7 +997,8 @@
             { id: 'COWARD', name: '겁쟁이', team: 'human', limitType: 'passive', desc: '밤에 다른 플레이어의 능력 대상으로 지목되면 사망한다. 능력의 성공 여부와 관계없이 지목 자체가 조건이다. 지목한 사람이 같은 밤에 사망하더라도 그 능력은 발동되므로 겁쟁이는 사망한다. 자기 자신의 선택은 대상 지정으로 보지 않는다.' },
             { id: 'FOOL', name: '광대', team: 'human', limitType: 'passive', desc: '환각에 면역이다. 자신은 양조사라고 믿고 있으며 게임 화면에서도 양조사처럼 보인다. 밤에는 양조사처럼 대상을 지정할 수 있지만 실제 환각 효과는 발생하지 않는다.' },
             { id: 'CONGRESSMAN', name: '국회의원', team: 'human', limitType: 'passive', desc: '낮 지목 투표에서 한 표를 두 표로 계산한다. 찬반 투표에서는 한 표로 계산한다. 밤에 사용하는 능력은 없다.' },
-            { id: 'SHAMAN', name: '무당', team: 'human', limitType: 'once_game', desc: '게임 중 1회, 밤에 생존자 1명을 지목해 그 사람의 직업을 "A 또는 B 중 하나"로 알려준다. 가짜 후보는 대상과 같은 팀의 다른 직업이라 팀은 확실히 알 수 있다. 변호사·불량배의 조사상 위장은 적용되지 않는다. 환각 상태에서는 반대 팀의 직업 두 개를 알려준다. 자신은 지목할 수 없다.' }
+            { id: 'SHAMAN', name: '무당', team: 'human', limitType: 'once_game', desc: '게임 중 1회, 밤에 생존자 1명을 지목해 그 사람의 직업을 "A 또는 B 중 하나"로 알려준다. 가짜 후보는 대상과 같은 팀의 다른 직업이라 팀은 확실히 알 수 있다. 변호사·불량배의 조사상 위장은 적용되지 않는다. 환각 상태에서는 반대 팀의 직업 두 개를 알려준다. 자신은 지목할 수 없다.' },
+            { id: 'JUDGE', name: '판사', team: 'human', limitType: 'passive', desc: '찬반 투표 중 \"판결 개입\"으로 표 수를 확인하고, 찬성과 반대를 맞바꿔 결과를 뒤집을 수 있다. 표 수가 동률이면 찬성 또는 반대로 결정할 수 있다. 게임 중 1회이며 개입은 공개되지 않는다. 밤에 사용하는 능력은 없다.' }
         ];
 
         let roomCode = '';
@@ -1475,7 +1496,7 @@
                 return;
             }
 
-            const icons = { death: '💀', execute: '⚖️', reject: '🛡️', revive: '✨', swap: '🎭', succession: '👑' };
+            const icons = { death: '💀', execute: '⚖️', reject: '🛡️', revive: '✨', swap: '🎭', succession: '👑', judge: '⚖️' };
             let lastLabel = null;
             events.forEach(ev => {
                 const label = `${ev.phase === 'NIGHT' ? '🌙' : '☀️'} 제 ${ev.day}일 ${ev.phase === 'NIGHT' ? '밤' : '낮'}`;
@@ -1801,6 +1822,7 @@
                 if (isObserver) executeBox.classList.add('hidden');
                 else executeBox.classList.remove('hidden');
                 renderExecuteVoteSelection(me ? me.executeVote : null);
+                renderJudgeBox(me, true);
             } else {
                 document.body.classList.remove('night-mode');
                 document.getElementById('game-title').innerText = '☀️ 언데드 마피아 (낮)';
@@ -1890,6 +1912,87 @@
             gameRpc('game_execute_vote', { p_approve: !!isApprove }).then(refreshRoom);
         }
 
+        // ===== 판사: 판결 개입 =====
+        function judgeOpen() {
+            if (!confirm('판결에 개입하면 능력이 소모됩니다. 계속할까요?')) return;
+            gameRpc('game_judge', { p_action: 'open' }).then(msg => {
+                if (msg !== GAME_FAIL && msg) alert(msg);
+                refreshRoom();
+            });
+        }
+
+        function judgeChoose(action) {
+            if (action === 'flip' && !confirm('뒤집기를 선택하면 취소할 수 없습니다.\n방장이 결과를 넘길 때의 최종 표 수에서 찬성과 반대가 맞바뀝니다. 계속할까요?')) return;
+            if ((action === 'approve' || action === 'reject') && !confirm((action === 'approve' ? '찬성' : '반대') + '으로 결정하면 취소할 수 없습니다.\n방장이 결과를 넘길 때의 최종 표 수가 동률이면 그 쪽이 한 표 더해집니다. 계속할까요?')) return;
+            gameRpc('game_judge', { p_action: action }).then(msg => {
+                if (msg !== GAME_FAIL && msg) alert(msg);
+                refreshRoom();
+            });
+        }
+
+        function renderJudgeBox(me, inExecutePhase) {
+            const box = document.getElementById('judge-box');
+            if (!box) return;
+            const isJudge = !!(inExecutePhase && me && me.role && me.role.id === 'JUDGE' && !me.isObserver && !me.isDead);
+            box.classList.toggle('hidden', !isJudge);
+            if (!isJudge) return;
+
+            const j = me.judge || {};
+            const openBtn = document.getElementById('judge-open-btn');
+            const panel = document.getElementById('judge-panel');
+            const counts = document.getElementById('judge-counts');
+            const flipBtn = document.getElementById('judge-flip-btn');
+            const keepBtn = document.getElementById('judge-keep-btn');
+            const normalBtns = document.getElementById('judge-normal-btns');
+            const tieBtns = document.getElementById('judge-tie-btns');
+            const approveBtn = document.getElementById('judge-approve-btn');
+            const rejectBtn = document.getElementById('judge-reject-btn');
+            const keep2Btn = document.getElementById('judge-keep2-btn');
+            const note = document.getElementById('judge-note');
+            const hasVoted = me.executeVote !== undefined && me.executeVote !== null;
+            const choiceText = { flip: '뒤집기', keep: '그대로 두기', approve: '찬성으로 결정', reject: '반대로 결정' };
+
+            if (j.open) {
+                openBtn.classList.add('hidden');
+                panel.classList.remove('hidden');
+                const c = j.counts || { approve: 0, reject: 0, none: 0 };
+                const isTie = c.approve === c.reject;
+                counts.innerText = `찬성 ${c.approve} / 반대 ${c.reject} / 미투표 ${c.none}` + (isTie ? '  (동률)' : '');
+                const decided = !!j.choice;
+                // 동률이면 찬성/반대 결정 버튼, 아니면 뒤집기 버튼을 보여 준다. 이미 선택했다면 선택한 종류의 버튼을 그대로 두고 모두 비활성화한다.
+                const showTie = decided ? (j.choice === 'approve' || j.choice === 'reject') : isTie;
+                normalBtns.classList.toggle('hidden', showTie);
+                tieBtns.classList.toggle('hidden', !showTie);
+                flipBtn.disabled = decided;
+                keepBtn.disabled = decided;
+                approveBtn.disabled = decided;
+                rejectBtn.disabled = decided;
+                keep2Btn.disabled = decided;
+                if (decided) {
+                    note.innerText = `✅ 선택 완료: ${choiceText[j.choice] || j.choice}. ` + (j.choice === 'flip'
+                        ? '방장이 결과를 넘기는 시점의 최종 표 수에서 찬성과 반대가 맞바뀝니다.'
+                        : (j.choice === 'approve' || j.choice === 'reject')
+                            ? '넘기는 시점의 최종 표 수가 동률일 때만 효과가 있습니다.'
+                            : '');
+                } else if (isTie) {
+                    note.innerText = '현재 동률입니다. 찬성 또는 반대로 결정하면, 방장이 결과를 넘기는 시점에도 동률일 때 그 쪽이 한 표 더해집니다. (동률이 아니게 되면 효과가 없습니다.) 선택하지 않으면 그대로 처리됩니다.';
+                } else {
+                    note.innerText = '표 수는 실시간으로 바뀝니다. 방장이 결과를 넘길 때까지 선택하지 않으면 그대로 처리됩니다. 뒤집기는 넘기는 시점의 최종 표 수에 적용됩니다.';
+                }
+            } else if (j.used) {
+                openBtn.classList.add('hidden');
+                panel.classList.add('hidden');
+                note.innerText = '판사 능력은 이미 사용했습니다.';
+            } else {
+                panel.classList.add('hidden');
+                openBtn.classList.remove('hidden');
+                openBtn.disabled = !hasVoted;
+                note.innerText = hasVoted
+                    ? '개입하면 현재 찬성/반대/미투표 수를 볼 수 있고 능력이 소모됩니다. 개입은 다른 사람에게 알려지지 않으며, 뒤집으면 공개 표 수도 맞바뀐 값으로 표시됩니다.'
+                    : '먼저 찬성 또는 반대에 투표하면 개입할 수 있습니다.';
+            }
+        }
+
         function renderExecuteVoteSelection(executeVote) {
             const approveBtn = document.getElementById('execute-approve-btn');
             const rejectBtn = document.getElementById('execute-reject-btn');
@@ -1926,7 +2029,7 @@
         }
 
         // ===== 사건 기록(사건의 전말) 보조 함수 =====
-        // eventLog 항목: { day, phase: 'DAY'|'NIGHT', kind: 'death'|'revive'|'execute'|'reject'|'swap'|'succession',
+        // eventLog 항목: { day, phase: 'DAY'|'NIGHT', kind: 'death'|'revive'|'execute'|'reject'|'swap'|'succession'|'judge',
         //                 name, roleName, roleId, team, text, cause }
         function normalizeEventLog(raw) {
             if (!raw) return [];
