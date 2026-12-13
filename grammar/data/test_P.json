@@ -1,0 +1,711 @@
+{
+  "area": "P",
+  "title": "동사의 방향 종합",
+  "count": 15,
+  "questions": [
+    {
+      "concepts": [
+        "P.concept",
+        "P.basic"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "This bridge ___ in 1990.",
+      "options": [
+        {
+          "id": "a",
+          "text": "was built",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "built",
+          "misconception": "P.basic.no_be"
+        },
+        {
+          "id": "c",
+          "text": "was build",
+          "misconception": "P.basic.base_form"
+        }
+      ],
+      "explanation": "다리는 스스로 짓지 않고 \"지어진\" 쪽이라 수동태예요. 과거라 was + p.p.(built)예요.",
+      "intent": "주어가 동작을 하는지 받는지 먼저 판단하고, 수동태에 be동사와 p.p.를 모두 쓰는지 확인해요.",
+      "id": "P.T01",
+      "concept": "P.concept"
+    },
+    {
+      "concepts": [
+        "P.concept",
+        "P.basic"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "My uncle ___ this house in 1990.",
+      "options": [
+        {
+          "id": "a",
+          "text": "built",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "was built",
+          "misconception": "P.concept.who_does"
+        },
+        {
+          "id": "c",
+          "text": "was building by"
+        }
+      ],
+      "explanation": "삼촌이 직접 집을 지은 쪽이라 능동태 과거 built예요.",
+      "intent": "바로 앞 문제와 짝이에요. 주어가 동작을 \"하는\" 쪽이면 능동태를 고르는지 확인해요.",
+      "id": "P.T02",
+      "concept": "P.concept"
+    },
+    {
+      "concepts": [
+        "P.concept"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "틀린 문장은?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The accident was happened last night.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The window was broken by Tom."
+        },
+        {
+          "id": "c",
+          "text": "English is spoken in Canada."
+        }
+      ],
+      "explanation": "happen(일어나다)은 목적어가 없는 동사라서 수동태로 만들 수 없어요. The accident happened last night.가 맞아요.",
+      "intent": "\"~되었다\"로 해석된다고 무조건 수동태로 쓰는 실수를 점검해요.",
+      "id": "P.T03",
+      "concept": "P.concept"
+    },
+    {
+      "concepts": [
+        "P.basic"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "These cookies ___ by my grandma.",
+      "options": [
+        {
+          "id": "a",
+          "text": "were made",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "was made",
+          "misconception": "P.basic.be_agree"
+        },
+        {
+          "id": "c",
+          "text": "made",
+          "misconception": "P.basic.no_be"
+        }
+      ],
+      "explanation": "주어 cookies가 복수라 were + p.p.예요.",
+      "intent": "수동태의 be동사도 주어의 수와 시제에 맞추는지 확인해요.",
+      "id": "P.T04",
+      "concept": "P.basic"
+    },
+    {
+      "concepts": [
+        "P.basic"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "___ the window broken by the ball?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Was",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Did",
+          "misconception": "P.basic.do_question"
+        },
+        {
+          "id": "c",
+          "text": "Does",
+          "misconception": "P.basic.do_question"
+        }
+      ],
+      "explanation": "수동태 의문문은 be동사를 주어 앞으로 보내요. do/did를 쓰지 않아요.",
+      "intent": "수동태 의문문을 일반동사 의문문처럼 만드는 실수를 점검해요.",
+      "id": "P.T05",
+      "concept": "P.basic"
+    },
+    {
+      "concepts": [
+        "P.tense"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "The road ___ now, so we have to go around.",
+      "options": [
+        {
+          "id": "a",
+          "text": "is being repaired",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "is been repaired",
+          "misconception": "P.tense.being_been"
+        },
+        {
+          "id": "c",
+          "text": "is repairing",
+          "misconception": "P.concept.who_does"
+        }
+      ],
+      "explanation": "도로는 \"수리되는\" 쪽이고 지금 진행 중이라 진행 수동태 be + being + p.p.예요.",
+      "intent": "진행형과 수동태가 합쳐진 모양을 만들 수 있는지, being과 been을 구분하는지 확인해요.",
+      "id": "P.T06",
+      "concept": "P.tense"
+    },
+    {
+      "concepts": [
+        "P.tense"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "The new library ___ next year.",
+      "options": [
+        {
+          "id": "a",
+          "text": "will be opened",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "will opened",
+          "misconception": "P.tense.modal_be"
+        },
+        {
+          "id": "c",
+          "text": "will be open",
+          "misconception": "P.tense.no_pp"
+        }
+      ],
+      "explanation": "미래 수동태는 will + be + p.p.예요. will 뒤 be를 빼면 안 돼요.",
+      "intent": "조동사(will) 뒤 수동태 모양을 바르게 만드는지 확인해요.",
+      "id": "P.T07",
+      "concept": "P.tense"
+    },
+    {
+      "concepts": [
+        "P.tense",
+        "P.basic"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "The letter ___ yet.",
+      "options": [
+        {
+          "id": "a",
+          "text": "hasn't been sent",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "hasn't sent",
+          "misconception": "P.concept.who_does"
+        },
+        {
+          "id": "c",
+          "text": "hasn't being sent",
+          "misconception": "P.tense.being_been"
+        }
+      ],
+      "explanation": "편지는 \"보내지는\" 쪽이고, yet(아직)이 있어 현재완료 수동태 has + been + p.p.의 부정이에요.",
+      "intent": "완료형과 수동태를 합친 모양(have been p.p.)을 고르는지 확인해요.",
+      "id": "P.T08",
+      "concept": "P.tense"
+    },
+    {
+      "concepts": [
+        "P.tense"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "This rule must ___ by everyone.",
+      "options": [
+        {
+          "id": "a",
+          "text": "be followed",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "follow",
+          "misconception": "P.concept.who_does"
+        },
+        {
+          "id": "c",
+          "text": "is followed",
+          "misconception": "P.tense.modal_be"
+        }
+      ],
+      "explanation": "규칙은 \"지켜지는\" 쪽이라 수동태이고, 조동사 must 뒤라 be + p.p.예요.",
+      "intent": "조동사 뒤에 is가 아니라 원형 be를 쓰는지 확인해요.",
+      "id": "P.T09",
+      "concept": "P.tense"
+    },
+    {
+      "concepts": [
+        "P.by"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I'm very interested ___ science.",
+      "options": [
+        {
+          "id": "a",
+          "text": "in",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "by",
+          "misconception": "P.by.always_by"
+        },
+        {
+          "id": "c",
+          "text": "with"
+        }
+      ],
+      "explanation": "be interested in은 by 대신 in과 짝을 이루는 표현이에요.",
+      "intent": "수동태 표현마다 정해진 전치사가 있다는 것을 아는지 확인해요.",
+      "id": "P.T10",
+      "concept": "P.by"
+    },
+    {
+      "concepts": [
+        "P.by"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "The top of the mountain is covered ___ snow.",
+      "options": [
+        {
+          "id": "a",
+          "text": "with",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "by",
+          "misconception": "P.by.always_by"
+        },
+        {
+          "id": "c",
+          "text": "of"
+        }
+      ],
+      "explanation": "be covered with = ~로 덮여 있다. by가 아니라 with와 짝이에요.",
+      "intent": "by 이외의 전치사를 쓰는 수동태 관용 표현을 아는지 확인해요.",
+      "id": "P.T11",
+      "concept": "P.by"
+    },
+    {
+      "concepts": [
+        "P.by"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "Cheese is made ___ milk.",
+      "options": [
+        {
+          "id": "a",
+          "text": "from",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "of",
+          "misconception": "P.by.of_from"
+        },
+        {
+          "id": "c",
+          "text": "by",
+          "misconception": "P.by.always_by"
+        }
+      ],
+      "explanation": "우유가 치즈로 변해서 원래 모습이 보이지 않으니 made from이에요. 나무 책상처럼 재료가 그대로 보이면 made of예요.",
+      "intent": "made of와 made from을 재료가 변했는지로 구분하는지 확인해요.",
+      "id": "P.T12",
+      "concept": "P.by"
+    },
+    {
+      "concepts": [
+        "P.emotion"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "The movie was so ___ that I fell asleep.",
+      "options": [
+        {
+          "id": "a",
+          "text": "boring",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "bored",
+          "misconception": "P.emotion.thing_ed"
+        },
+        {
+          "id": "c",
+          "text": "bore"
+        }
+      ],
+      "explanation": "영화가 지루함을 \"일으키는\" 쪽이라 -ing(boring)예요.",
+      "intent": "감정을 일으키는 쪽(-ing)과 느끼는 쪽(-ed)을 구분하는지 확인해요.",
+      "id": "P.T13",
+      "concept": "P.emotion"
+    },
+    {
+      "concepts": [
+        "P.emotion"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I was so ___ that I fell asleep during the movie.",
+      "options": [
+        {
+          "id": "a",
+          "text": "bored",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "boring",
+          "misconception": "P.emotion.person_ing"
+        },
+        {
+          "id": "c",
+          "text": "bore"
+        }
+      ],
+      "explanation": "나는 지루함을 \"느끼는\" 쪽이라 -ed(bored)예요. I was boring은 \"내가 (남을) 지루하게 했다\"는 뜻이 돼요.",
+      "intent": "바로 앞 문제와 짝이에요. 같은 상황에서 주어가 바뀌면 -ing/-ed도 바뀌는지 확인해요.",
+      "id": "P.T14",
+      "concept": "P.emotion"
+    },
+    {
+      "concepts": [
+        "P.emotion",
+        "P.by"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "She was surprised ___ the news.",
+      "options": [
+        {
+          "id": "a",
+          "text": "at",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "by surprising"
+        },
+        {
+          "id": "c",
+          "text": "to surprised"
+        }
+      ],
+      "explanation": "be surprised at = ~에 놀라다. 놀람을 느끼는 사람이라 surprised이고, 정해진 짝 전치사 at을 써요.",
+      "intent": "감정동사의 -ed형과 짝 전치사를 함께 쓸 수 있는지 확인해요.",
+      "id": "P.T15",
+      "concept": "P.emotion"
+    },
+    {
+      "concepts": [
+        "P.by",
+        "P.concept"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "가장 자연스러운 문장은?",
+      "options": [
+        {
+          "id": "a",
+          "text": "My bike was stolen last night.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "My bike was stolen by someone last night.",
+          "misconception": "P.by.keep_people"
+        },
+        {
+          "id": "c",
+          "text": "Someone was stolen my bike last night.",
+          "misconception": "P.concept.object_switch"
+        }
+      ],
+      "explanation": "누가 훔쳤는지 모르니 by someone은 빼는 게 자연스러워요. 하는 사람이 중요하지 않거나 모를 때 수동태를 쓰는 이유이기도 해요.",
+      "intent": "수동태를 \"왜\" 쓰는지(하는 사람을 모르거나 중요하지 않을 때)를 이해했는지 확인해요.",
+      "id": "P.T16",
+      "concept": "P.by"
+    },
+    {
+      "concepts": [
+        "P.basic",
+        "P.by"
+      ],
+      "level": "M",
+      "type": "order",
+      "question": "단어를 배열해 문장을 만드세요: 이 책은 유명한 작가에 의해 쓰였다.",
+      "tokens": [
+        "This book",
+        "was written",
+        "by",
+        "a famous writer."
+      ],
+      "answer": [
+        "This book",
+        "was written",
+        "by",
+        "a famous writer."
+      ],
+      "explanation": "책은 쓰인 쪽이라 was + written(p.p.), 쓴 사람은 by 뒤에 와요.",
+      "intent": "수동태 문장을 행위자(by ~)까지 넣어 직접 만들 수 있는지 확인해요.",
+      "id": "P.T17",
+      "concept": "P.basic"
+    },
+    {
+      "concepts": [
+        "P.tense"
+      ],
+      "level": "M",
+      "type": "order",
+      "question": "단어를 배열해 문장을 만드세요: 그 일은 이미 끝났다(끝내졌다).",
+      "tokens": [
+        "The work",
+        "has already been",
+        "finished."
+      ],
+      "answer": [
+        "The work",
+        "has already been",
+        "finished."
+      ],
+      "explanation": "현재완료 수동태 has been + p.p.이고, already는 has와 been 사이에 들어가요.",
+      "intent": "완료 수동태의 어순을 직접 배열해 보며 익혔는지 확인해요.",
+      "id": "P.T18",
+      "concept": "P.tense"
+    },
+    {
+      "concepts": [
+        "P.form4_5",
+        "P.basic"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "He gave me a watch. → I ___ a watch by him.",
+      "options": [
+        {
+          "id": "a",
+          "text": "was given",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "was given to",
+          "misconception": "P.form4_5.no_to"
+        },
+        {
+          "id": "c",
+          "text": "gave"
+        }
+      ],
+      "explanation": "사람(me)을 주어로 쓴 4형식 수동태예요. I was given 다음에 남은 목적어 a watch가 그대로 와요.",
+      "intent": "4형식을 수동태로 바꿀 때 남는 목적어를 그대로 두는지 확인해요.",
+      "id": "P.T19",
+      "concept": "P.form4_5"
+    },
+    {
+      "concepts": [
+        "P.form4_5"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "He gave me a watch. → A watch was given ___ me by him.",
+      "options": [
+        {
+          "id": "a",
+          "text": "to",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "for"
+        },
+        {
+          "id": "c",
+          "text": "(아무것도 쓰지 않음)",
+          "misconception": "P.form4_5.no_to"
+        }
+      ],
+      "explanation": "사물(a watch)을 주어로 쓰면 사람 앞에 전치사가 필요해요. give는 to를 써요.",
+      "intent": "바로 앞 문제와 짝이에요. 사물이 주어일 때 사람 앞 전치사를 넣는지 확인해요.",
+      "id": "P.T20",
+      "concept": "P.form4_5"
+    },
+    {
+      "concepts": [
+        "P.form4_5"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "They made me clean the room. → I was made ___ the room.",
+      "options": [
+        {
+          "id": "a",
+          "text": "to clean",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "clean",
+          "misconception": "P.form4_5.bare_inf"
+        },
+        {
+          "id": "c",
+          "text": "cleaning"
+        }
+      ],
+      "explanation": "사역동사 make의 수동태에서는 동사원형이 to부정사로 바뀌어요.",
+      "intent": "능동태에서는 원형이던 보어가 수동태에서 to부정사가 되는 규칙을 아는지 확인해요.",
+      "id": "P.T21",
+      "concept": "P.form4_5"
+    },
+    {
+      "concepts": [
+        "P.form4_5",
+        "P.emotion"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "Someone left the door open. → The door was left ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "open",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "opened to"
+        },
+        {
+          "id": "c",
+          "text": "to open",
+          "misconception": "P.form4_5.bare_inf"
+        }
+      ],
+      "explanation": "5형식의 형용사 보어 open은 수동태에서도 그대로 남아요.",
+      "intent": "5형식 수동태에서 목적격 보어의 모양이 그대로 유지되는 경우를 아는지 확인해요.",
+      "id": "P.T22",
+      "concept": "P.form4_5"
+    },
+    {
+      "concepts": [
+        "P.phrasal"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "The kids laughed at him. → He was laughed ___ by the kids.",
+      "options": [
+        {
+          "id": "a",
+          "text": "at",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "(아무것도 쓰지 않음)",
+          "misconception": "P.phrasal.drop_prep"
+        },
+        {
+          "id": "c",
+          "text": "to"
+        }
+      ],
+      "explanation": "laugh at은 한 덩어리 동사(구동사)라서 수동태에서도 at이 따라가요. 그래서 at by가 연달아 와요.",
+      "intent": "구동사를 수동태로 바꿀 때 전치사를 빼먹지 않는지 확인해요.",
+      "id": "P.T23",
+      "concept": "P.phrasal"
+    },
+    {
+      "concepts": [
+        "P.phrasal",
+        "P.tense"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "The baseball game ___ because of the rain.",
+      "options": [
+        {
+          "id": "a",
+          "text": "was put off",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "was put",
+          "misconception": "P.phrasal.drop_prep"
+        },
+        {
+          "id": "c",
+          "text": "put off",
+          "misconception": "P.concept.who_does"
+        }
+      ],
+      "explanation": "경기는 \"미뤄진\" 쪽이라 수동태이고, put off(미루다)를 통째로 써서 was put off예요.",
+      "intent": "구동사의 수동태를 문장 뜻에서 바로 고를 수 있는지 확인해요.",
+      "id": "P.T24",
+      "concept": "P.phrasal"
+    },
+    {
+      "concepts": [
+        "P.phrasal",
+        "P.form4_5"
+      ],
+      "level": "H",
+      "type": "order",
+      "question": "단어를 배열해 문장을 만드세요: 그 개는 톰이 돌봐 주었다.",
+      "tokens": [
+        "The dog",
+        "was taken care of",
+        "by",
+        "Tom."
+      ],
+      "answer": [
+        "The dog",
+        "was taken care of",
+        "by",
+        "Tom."
+      ],
+      "explanation": "take care of를 한 덩어리로 옮겨 was taken care of, 그 뒤에 by Tom이 와요.",
+      "intent": "긴 구동사 수동태를 덩어리째 옮기는지 직접 배열하며 확인해요.",
+      "id": "P.T25",
+      "concept": "P.phrasal"
+    }
+  ]
+}
