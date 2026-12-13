@@ -343,3 +343,7 @@ body.toc-open { overflow: hidden; }
 .concept-score li.weak .score { color: var(--bad); }
 .toc li.toc-test .toc-name { font-weight: 700; color: var(--primary); }
 .user-tools .level-select { padding: 5px 8px; font-size: 14px; border-radius: 8px; width: auto; margin: 0; }
+.area-tags { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
+.area-tags .qlink { margin-left: 0; }
+.map-area .area-head { align-items: flex-start; }
+.map-area .area-head h2 { white-space: nowrap; flex: 0 0 auto; }

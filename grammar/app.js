@@ -267,7 +267,8 @@
       const good = list.filter(c => isReadyConcept(c.id) && statusOf(c.id) === 'good').length;
       html += `<div class="card map-area ${ready ? '' : 'soon'}">
         <div class="area-head"><h2><a href="#/area/${a.code}">${esc(a.title)}</a></h2>
-          ${ready ? `<span class="badge good">이해함 ${good} / ${list.length}</span>${testBadge('test.' + a.code)}` : '<span class="badge">준비 중</span>'}</div>
+          <span class="area-tags">${ready ? `<span class="badge good">이해함 ${good} / ${list.length}</span>${testBadge('test.' + a.code)}` : '<span class="badge">준비 중</span>'}
+          ${testCache[a.code] && testCache[a.code].questions.some(q => levelOK(q.level)) ? `<a class="qlink" href="#/test/${a.code}">종합 문제</a>` : ''}</span></div>
         <p class="sub">${esc(a.desc)}</p>`;
       ['E', 'M', 'H'].forEach(band => {
         const items = list.filter(c => startBand(c.stages) === band);
