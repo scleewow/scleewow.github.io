@@ -342,3 +342,4 @@ body.toc-open { overflow: hidden; }
 .concept-score .score { font-weight: 700; color: var(--good); }
 .concept-score li.weak .score { color: var(--bad); }
 .toc li.toc-test .toc-name { font-weight: 700; color: var(--primary); }
+.user-tools .level-select { padding: 5px 8px; font-size: 14px; border-radius: 8px; width: auto; margin: 0; }

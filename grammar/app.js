@@ -963,6 +963,17 @@
     const due = Object.values(st.review).filter(r => r.due <= Date.now()).length;
     return `${LEVELS[st.level] || '중등'} · 이해함 ${good}개${due ? ` · 복습 ${due}개` : ''}`;
   }
+  function userLevel(id) {
+    const st = readJSON(userKey(id));
+    return (st && LEVELS[st.level]) ? st.level : 'M';
+  }
+  // 학생 목록에서 단계 바꾸기: 그 학생의 기록 파일에 바로 저장
+  function setUserLevel(id, lv) {
+    if (id === users.current) { state.level = lv; save(); return; }
+    const st = Object.assign(defaultState(), readJSON(userKey(id)) || {});
+    st.level = lv;
+    writeJSON(userKey(id), st);
+  }
   function selectUser(id) {
     users.current = id;
     saveUsers();
@@ -981,6 +992,9 @@
           <span class="hint">${esc(userSummary(u.id))}</span>
         </button>
         <div class="user-tools">
+          <select class="level-select" data-act="level" data-id="${esc(u.id)}" aria-label="${esc(u.name)}의 단계">
+            ${Object.keys(LEVELS).map(k => `<option value="${k}" ${userLevel(u.id) === k ? 'selected' : ''}>${LEVELS[k]}</option>`).join('')}
+          </select>
           <button class="btn small ghost" data-act="rename" data-id="${esc(u.id)}">이름 바꾸기</button>
           <button class="btn small ghost danger" data-act="del" data-id="${esc(u.id)}">삭제</button>
         </div>
@@ -999,6 +1013,9 @@
 
     app.querySelectorAll('.user-pick').forEach(b => {
       b.onclick = () => { selectUser(b.dataset.id); goHome(); };
+    });
+    app.querySelectorAll('[data-act="level"]').forEach(sel => {
+      sel.onchange = () => { setUserLevel(sel.dataset.id, sel.value); renderUsers(); };
     });
     app.querySelectorAll('[data-act="rename"]').forEach(b => {
       b.onclick = () => {
