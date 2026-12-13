@@ -1,0 +1,714 @@
+{
+  "area": "V",
+  "title": "준동사 종합",
+  "count": 15,
+  "questions": [
+    {
+      "concepts": [
+        "V.to_vs_ing"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I enjoy ___ with my friends.",
+      "options": [
+        {
+          "id": "a",
+          "text": "playing soccer",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "to play soccer",
+          "misconception": "V.to_vs_ing.enjoy_to"
+        },
+        {
+          "id": "c",
+          "text": "play soccer",
+          "misconception": "V.concept.two_verbs"
+        }
+      ],
+      "explanation": "enjoy는 동명사(-ing)만 목적어로 써요. 이미 하고 있는 일을 즐기는 느낌이에요.",
+      "intent": "동사마다 뒤에 오는 준동사가 정해져 있다는 것을 아는지 확인해요.",
+      "id": "V.T01",
+      "concept": "V.to_vs_ing"
+    },
+    {
+      "concepts": [
+        "V.to_vs_ing"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I decided ___ harder.",
+      "options": [
+        {
+          "id": "a",
+          "text": "to study",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "studying",
+          "misconception": "V.to_vs_ing.want_ing"
+        },
+        {
+          "id": "c",
+          "text": "study",
+          "misconception": "V.concept.two_verbs"
+        }
+      ],
+      "explanation": "decide는 앞으로 할 일을 정하는 거라 to부정사를 써요.",
+      "intent": "바로 앞 문제와 짝이에요. \"앞으로 할 일(to)\"과 \"하고 있는 일(-ing)\"의 감각으로 동사를 구분하는지 확인해요.",
+      "id": "V.T02",
+      "concept": "V.to_vs_ing"
+    },
+    {
+      "concepts": [
+        "V.to_vs_ing"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "Don't forget ___ the door when you leave.",
+      "options": [
+        {
+          "id": "a",
+          "text": "to lock",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "locking",
+          "misconception": "V.to_vs_ing.meaning"
+        },
+        {
+          "id": "c",
+          "text": "lock",
+          "misconception": "V.concept.two_verbs"
+        }
+      ],
+      "explanation": "나갈 때 앞으로 잠가야 할 일이라 forget + to부정사예요. forget + -ing는 \"했던 것을 잊다\"예요.",
+      "intent": "to와 -ing 모두 올 수 있지만 뜻이 달라지는 동사를 구분하는지 확인해요.",
+      "id": "V.T03",
+      "concept": "V.to_vs_ing"
+    },
+    {
+      "concepts": [
+        "V.to_vs_ing"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "He stopped ___ two years ago. Now he is healthy.",
+      "options": [
+        {
+          "id": "a",
+          "text": "smoking",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "to smoke",
+          "misconception": "V.to_vs_ing.meaning"
+        },
+        {
+          "id": "c",
+          "text": "smoke",
+          "misconception": "V.concept.two_verbs"
+        }
+      ],
+      "explanation": "담배를 끊어서 건강해졌다는 뜻이라 \"피우던 것을 멈추다\", stop + -ing예요. stop to smoke는 \"피우려고 멈추다\"예요.",
+      "intent": "stop + -ing와 stop + to의 뜻 차이를 문맥으로 고르는지 확인해요.",
+      "id": "V.T04",
+      "concept": "V.to_vs_ing"
+    },
+    {
+      "concepts": [
+        "V.gerund",
+        "V.to_noun"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "She is good at ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "drawing",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "draw",
+          "misconception": "V.gerund.prep_to"
+        },
+        {
+          "id": "c",
+          "text": "to draw",
+          "misconception": "V.gerund.prep_to"
+        }
+      ],
+      "explanation": "전치사 at 뒤에는 명사 역할을 하는 동명사가 와요. to부정사는 전치사 뒤에 올 수 없어요.",
+      "intent": "\"~하는 것\"이라도 전치사 뒤에는 동명사만 쓴다는 것을 아는지 확인해요.",
+      "id": "V.T05",
+      "concept": "V.gerund"
+    },
+    {
+      "concepts": [
+        "V.to_noun",
+        "V.gerund"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "___ is important to exercise every day.",
+      "options": [
+        {
+          "id": "a",
+          "text": "It",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "That"
+        },
+        {
+          "id": "c",
+          "text": "This",
+          "misconception": "V.to_noun.it_that"
+        }
+      ],
+      "explanation": "진짜 주어 to exercise every day가 길어서 뒤로 보내고, 앞에 가주어 It을 써요.",
+      "intent": "긴 to부정사 주어를 가주어 It으로 바꾸는 구조를 알아보는지 확인해요.",
+      "id": "V.T06",
+      "concept": "V.to_noun"
+    },
+    {
+      "concepts": [
+        "V.to_adj",
+        "V.to_noun"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I want something cold ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "to drink",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "drinking"
+        },
+        {
+          "id": "c",
+          "text": "drink",
+          "misconception": "V.concept.two_verbs"
+        }
+      ],
+      "explanation": "\"마실 차가운 것\"이라 to부정사가 something을 뒤에서 꾸며요(형용사적 용법). 순서는 -thing + 형용사 + to부정사예요.",
+      "intent": "to부정사가 명사를 꾸미는 형용사적 용법과 -thing 뒤 어순을 아는지 확인해요.",
+      "id": "V.T07",
+      "concept": "V.to_adj"
+    },
+    {
+      "concepts": [
+        "V.to_adj"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I need a pen to write ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "with",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "(아무것도 쓰지 않음)",
+          "misconception": "V.to_adj.drop_prep"
+        },
+        {
+          "id": "c",
+          "text": "on"
+        }
+      ],
+      "explanation": "write with a pen(펜으로 쓰다)에서 왔으니 끝에 with가 필요해요.",
+      "intent": "꾸밈을 받는 명사가 원래 전치사의 목적어일 때 전치사를 남기는지 확인해요.",
+      "id": "V.T08",
+      "concept": "V.to_adj"
+    },
+    {
+      "concepts": [
+        "V.to_adv",
+        "V.to_noun"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I went to the library ___ for the exam.",
+      "options": [
+        {
+          "id": "a",
+          "text": "to study",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "for study",
+          "misconception": "V.to_adv.for_purpose"
+        },
+        {
+          "id": "c",
+          "text": "studying"
+        }
+      ],
+      "explanation": "\"공부하려고\"라는 목적은 to부정사예요. 한국어 \"~하기 위해\"를 for로 옮기면 안 돼요.",
+      "intent": "목적을 나타내는 to부정사(부사적 용법)를 쓸 수 있는지 확인해요.",
+      "id": "V.T09",
+      "concept": "V.to_adv"
+    },
+    {
+      "concepts": [
+        "V.to_adv"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "He grew up ___ a famous singer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "to be",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "for being",
+          "misconception": "V.to_adv.for_purpose"
+        },
+        {
+          "id": "c",
+          "text": "being"
+        }
+      ],
+      "explanation": "grow up + to부정사는 \"자라서 ~가 되었다\"라는 결과예요.",
+      "intent": "목적 말고도 결과를 나타내는 to부정사가 있다는 것을 아는지 확인해요.",
+      "id": "V.T10",
+      "concept": "V.to_adv"
+    },
+    {
+      "concepts": [
+        "V.participle"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "Look at the ___ baby. She is so cute.",
+      "options": [
+        {
+          "id": "a",
+          "text": "smiling",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "smiled",
+          "misconception": "V.participle.active_passive"
+        },
+        {
+          "id": "c",
+          "text": "smile"
+        }
+      ],
+      "explanation": "아기가 직접 웃고 있으니 능동·진행의 현재분사 smiling이에요.",
+      "intent": "명사가 동작을 \"하는\" 쪽이면 -ing를 쓰는지 확인해요.",
+      "id": "V.T11",
+      "concept": "V.participle"
+    },
+    {
+      "concepts": [
+        "V.participle"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I bought a used car ___ in Germany.",
+      "options": [
+        {
+          "id": "a",
+          "text": "made",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "making",
+          "misconception": "V.participle.active_passive"
+        },
+        {
+          "id": "c",
+          "text": "was made",
+          "misconception": "V.participle.as_verb"
+        }
+      ],
+      "explanation": "차는 \"만들어진\" 쪽이라 과거분사 made이고, in Germany와 함께 길어져 명사 뒤에서 꾸며요. was made로 쓰면 동사가 두 개가 돼요.",
+      "intent": "바로 앞 문제와 짝이에요. 명사가 당하는 쪽이면 p.p.를 쓰고, 분사구를 동사로 착각하지 않는지 확인해요.",
+      "id": "V.T12",
+      "concept": "V.participle"
+    },
+    {
+      "concepts": [
+        "V.object_comp"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "My mom made me ___ my room.",
+      "options": [
+        {
+          "id": "a",
+          "text": "clean",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "to clean",
+          "misconception": "V.object_comp.causative_to"
+        },
+        {
+          "id": "c",
+          "text": "cleaning"
+        }
+      ],
+      "explanation": "사역동사 make 뒤 목적격 보어는 동사원형이에요.",
+      "intent": "사역동사(make, have, let)는 원형을 쓴다는 것을 아는지 확인해요.",
+      "id": "V.T13",
+      "concept": "V.object_comp"
+    },
+    {
+      "concepts": [
+        "V.object_comp"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "My mom told me ___ my room.",
+      "options": [
+        {
+          "id": "a",
+          "text": "to clean",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "clean",
+          "misconception": "V.object_comp.tell_base"
+        },
+        {
+          "id": "c",
+          "text": "cleaning"
+        }
+      ],
+      "explanation": "tell은 사역동사가 아니라서 tell + 목적어 + to부정사예요.",
+      "intent": "바로 앞 문제와 짝이에요. 뜻은 비슷해도 make는 원형, tell은 to부정사라는 차이를 아는지 확인해요.",
+      "id": "V.T14",
+      "concept": "V.object_comp"
+    },
+    {
+      "concepts": [
+        "V.idiom",
+        "V.gerund"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I look forward to ___ you again.",
+      "options": [
+        {
+          "id": "a",
+          "text": "seeing",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "see",
+          "misconception": "V.idiom.to_prep"
+        },
+        {
+          "id": "c",
+          "text": "saw"
+        }
+      ],
+      "explanation": "look forward to의 to는 전치사라서 뒤에 동명사가 와요.",
+      "intent": "to 뒤라고 무조건 동사원형을 쓰지 않는지, to가 전치사인 경우를 아는지 확인해요.",
+      "id": "V.T15",
+      "concept": "V.idiom"
+    },
+    {
+      "concepts": [
+        "V.idiom"
+      ],
+      "level": "M",
+      "type": "order",
+      "question": "단어를 배열해 문장을 만드세요: 그는 너무 피곤해서 걸을 수 없었다.",
+      "tokens": [
+        "He was",
+        "too tired",
+        "to walk."
+      ],
+      "answer": [
+        "He was",
+        "too tired",
+        "to walk."
+      ],
+      "explanation": "too + 형용사 + to부정사 = 너무 ~해서 …할 수 없다.",
+      "intent": "too ~ to 구문을 직접 만들 수 있는지 확인해요.",
+      "id": "V.T16",
+      "concept": "V.idiom"
+    },
+    {
+      "concepts": [
+        "V.subject"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "It was very kind ___ you to help me.",
+      "options": [
+        {
+          "id": "a",
+          "text": "of",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "for",
+          "misconception": "V.subject.for_of"
+        },
+        {
+          "id": "c",
+          "text": "to"
+        }
+      ],
+      "explanation": "kind는 \"너\"라는 사람의 성격을 평가하는 말이라 of + 목적격이에요. 일에 대한 평가(easy, hard)면 for예요.",
+      "intent": "to부정사의 의미상 주어로 for와 of를 구분하는지 확인해요.",
+      "id": "V.T17",
+      "concept": "V.subject"
+    },
+    {
+      "concepts": [
+        "V.subject"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "It is hard ___ me to solve this problem.",
+      "options": [
+        {
+          "id": "a",
+          "text": "for",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "of",
+          "misconception": "V.subject.for_of"
+        },
+        {
+          "id": "c",
+          "text": "to"
+        }
+      ],
+      "explanation": "\"문제를 푸는 일\"이 어렵다는 평가라서 for + 목적격이에요.",
+      "intent": "바로 앞 문제와 짝이에요. 이번엔 일에 대한 평가라 for를 고르는지 확인해요.",
+      "id": "V.T18",
+      "concept": "V.subject"
+    },
+    {
+      "concepts": [
+        "V.perfect"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "It seems that he was rich. = He seems ___ rich.",
+      "options": [
+        {
+          "id": "a",
+          "text": "to have been",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "to be",
+          "misconception": "V.perfect.same_time"
+        },
+        {
+          "id": "c",
+          "text": "to had been",
+          "misconception": "V.perfect.form"
+        }
+      ],
+      "explanation": "부자였던 것은 seems(현재)보다 이전 일이라 완료부정사 to have p.p.예요.",
+      "intent": "준동사의 일이 문장 동사보다 먼저일 때 완료형을 쓰는지 확인해요.",
+      "id": "V.T19",
+      "concept": "V.perfect"
+    },
+    {
+      "concepts": [
+        "V.part_clause",
+        "V.participle"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "___ tired, I went to bed early.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Feeling",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Felt",
+          "misconception": "V.part_clause.keep_conj"
+        },
+        {
+          "id": "c",
+          "text": "Feel"
+        }
+      ],
+      "explanation": "Because I felt tired에서 접속사와 주어를 빼고 동사를 -ing로 바꾼 분사구문이에요.",
+      "intent": "부사절을 분사구문으로 줄이는 방법을 아는지 확인해요.",
+      "id": "V.T20",
+      "concept": "V.part_clause"
+    },
+    {
+      "concepts": [
+        "V.part_clause",
+        "V.participle"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "___ from the sky, the island looks like a heart.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Seen",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Seeing",
+          "misconception": "V.part_clause.active_passive"
+        },
+        {
+          "id": "c",
+          "text": "Saw",
+          "misconception": "V.part_clause.keep_conj"
+        }
+      ],
+      "explanation": "섬은 \"보여지는\" 쪽이라 과거분사 Seen으로 시작해요.",
+      "intent": "바로 앞 문제와 짝이에요. 주절 주어가 당하는 쪽이면 p.p. 분사구문을 쓰는지 확인해요.",
+      "id": "V.T21",
+      "concept": "V.part_clause"
+    },
+    {
+      "concepts": [
+        "V.part_clause"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "___ what to do, she called her mom.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Not knowing",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Knowing not",
+          "misconception": "V.part_clause.not_place"
+        },
+        {
+          "id": "c",
+          "text": "Didn't know"
+        }
+      ],
+      "explanation": "분사구문의 부정은 분사 앞에 Not을 둬요.",
+      "intent": "분사구문 부정에서 not의 위치를 아는지 확인해요.",
+      "id": "V.T22",
+      "concept": "V.part_clause"
+    },
+    {
+      "concepts": [
+        "V.object_comp"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "I had my hair ___ yesterday.",
+      "options": [
+        {
+          "id": "a",
+          "text": "cut",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "cutting",
+          "misconception": "V.object_comp.passive_pp"
+        },
+        {
+          "id": "c",
+          "text": "to cut",
+          "misconception": "V.object_comp.causative_to"
+        }
+      ],
+      "explanation": "머리는 \"잘리는\" 쪽이라 have + 사물 + p.p.예요. cut의 p.p.는 cut이에요. \"(미용실에서) 머리를 잘랐다\"는 뜻이에요.",
+      "intent": "목적어가 동작을 당할 때 목적격 보어에 p.p.를 쓰는지 확인해요.",
+      "id": "V.T23",
+      "concept": "V.object_comp"
+    },
+    {
+      "concepts": [
+        "V.idiom",
+        "V.to_adv"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "I was too tired to walk. = I was so tired that I ___ walk.",
+      "options": [
+        {
+          "id": "a",
+          "text": "couldn't",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "could",
+          "misconception": "V.idiom.too_meaning"
+        },
+        {
+          "id": "c",
+          "text": "can",
+          "misconception": "V.idiom.too_meaning"
+        }
+      ],
+      "explanation": "too ~ to는 \"너무 ~해서 …할 수 없다\"라서 so ~ that 주어 couldn't로 바꿔요(과거).",
+      "intent": "too ~ to의 부정 뜻을 정확히 이해했는지 문장 전환으로 확인해요.",
+      "id": "V.T24",
+      "concept": "V.idiom"
+    },
+    {
+      "concepts": [
+        "V.perfect",
+        "V.gerund"
+      ],
+      "level": "H",
+      "type": "order",
+      "question": "단어를 배열해 문장을 만드세요: 나는 거짓말했던 것이 부끄럽다.",
+      "tokens": [
+        "I'm ashamed of",
+        "having lied",
+        "to you."
+      ],
+      "answer": [
+        "I'm ashamed of",
+        "having lied",
+        "to you."
+      ],
+      "explanation": "전치사 of 뒤라 동명사이고, 거짓말한 일이 지금 부끄러운 것보다 먼저라 완료동명사 having lied예요.",
+      "intent": "완료동명사를 전치사 뒤에 넣어 직접 문장을 만들 수 있는지 확인해요.",
+      "id": "V.T25",
+      "concept": "V.perfect"
+    }
+  ]
+}
