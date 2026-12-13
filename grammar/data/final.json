@@ -1,0 +1,2817 @@
+{
+  "levels": {
+    "E": {
+      "count": 20,
+      "questions": [
+        {
+          "concepts": [
+            "S.sv"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "주어를 바르게 찾은 것은? My best friend plays the violin.",
+          "options": [
+            {
+              "id": "a",
+              "text": "My best friend",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "friend plays",
+              "misconception": "S.sv.subject_verb"
+            },
+            {
+              "id": "c",
+              "text": "the violin",
+              "misconception": "S.sv.subject_verb"
+            }
+          ],
+          "explanation": "\"누가\" 바이올린을 켜나요? My best friend예요. 주어는 꾸미는 말(My best)까지 한 덩어리로 봐요.",
+          "intent": "꾸미는 말이 붙은 주어를 한 덩어리로 찾는지 확인해요.",
+          "id": "F.E001",
+          "concept": "S.sv"
+        },
+        {
+          "concepts": [
+            "S.sv"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "동사를 바르게 찾은 것은? The little boy sings every morning.",
+          "options": [
+            {
+              "id": "a",
+              "text": "sings",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "little",
+              "misconception": "S.sv.subject_verb"
+            },
+            {
+              "id": "c",
+              "text": "morning",
+              "misconception": "S.sv.subject_verb"
+            }
+          ],
+          "explanation": "\"한다\"에 해당하는 말은 sings(노래한다)예요. little은 boy를 꾸미는 말, every morning은 때예요.",
+          "intent": "문장에서 동작을 나타내는 동사를 찾아내는지 확인해요.",
+          "id": "F.E002",
+          "concept": "S.sv"
+        },
+        {
+          "concepts": [
+            "S.sv"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "바른 영어 문장은? (우리는 축구를 한다)",
+          "options": [
+            {
+              "id": "a",
+              "text": "We play soccer.",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "We soccer play.",
+              "misconception": "S.sv.korean_order"
+            },
+            {
+              "id": "c",
+              "text": "Play soccer we.",
+              "misconception": "S.sv.korean_order"
+            }
+          ],
+          "explanation": "영어는 \"주어(We) → 동사(play) → 목적어(soccer)\" 순서예요.",
+          "intent": "한국어 순서(목적어 → 동사)를 영어에 그대로 쓰지 않는지 확인해요.",
+          "id": "F.E003",
+          "concept": "S.sv"
+        },
+        {
+          "concepts": [
+            "S.sv"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "빠진 것이 있는 문장은?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Is very tall.",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "He is very tall."
+            },
+            {
+              "id": "c",
+              "text": "My dad is very tall."
+            }
+          ],
+          "explanation": "\"Is very tall.\"에는 누가 큰지(주어)가 없어요. 영어 문장에는 주어가 꼭 있어야 해요.",
+          "intent": "영어 문장에 주어가 반드시 필요하다는 것을 아는지 확인해요.",
+          "id": "F.E004",
+          "concept": "S.sv"
+        },
+        {
+          "concepts": [
+            "S.sv"
+          ],
+          "level": "E",
+          "type": "order",
+          "question": "단어를 배열해 문장을 만드세요: 그 새들은 높이 난다.",
+          "tokens": [
+            "The birds",
+            "fly",
+            "high."
+          ],
+          "answer": [
+            "The birds",
+            "fly",
+            "high."
+          ],
+          "explanation": "주어 The birds, 동사 fly, 어떻게 나는지 high 순서예요.",
+          "intent": "주어 + 동사 뼈대로 짧은 문장을 직접 만드는지 확인해요.",
+          "id": "F.E005",
+          "concept": "S.sv"
+        },
+        {
+          "concepts": [
+            "S.be"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "We ___ in the same class.",
+          "options": [
+            {
+              "id": "a",
+              "text": "are",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "is",
+              "misconception": "S.be.agreement"
+            },
+            {
+              "id": "c",
+              "text": "am",
+              "misconception": "S.be.agreement"
+            }
+          ],
+          "explanation": "주어 We는 복수라서 be동사 are를 써요.",
+          "intent": "주어에 맞는 be동사(am/is/are)를 고르는지 확인해요.",
+          "id": "F.E006",
+          "concept": "S.be"
+        },
+        {
+          "concepts": [
+            "S.be"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "My grandma ___ seventy years old.",
+          "options": [
+            {
+              "id": "a",
+              "text": "is",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "are",
+              "misconception": "S.be.agreement"
+            },
+            {
+              "id": "c",
+              "text": "(아무것도 쓰지 않음)",
+              "misconception": "S.be.missing"
+            }
+          ],
+          "explanation": "\"할머니는 일흔 살이다\"라서 \"~이다\"의 be동사가 필요해요. 주어가 한 사람이라 is예요.",
+          "intent": "\"~이다/~에 있다\"에 be동사를 빼먹지 않는지 확인해요.",
+          "id": "F.E007",
+          "concept": "S.be"
+        },
+        {
+          "concepts": [
+            "S.be"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "The pencils ___ in my bag.",
+          "options": [
+            {
+              "id": "a",
+              "text": "are",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "is",
+              "misconception": "S.be.agreement"
+            },
+            {
+              "id": "c",
+              "text": "be"
+            }
+          ],
+          "explanation": "\"연필들이 내 가방 안에 있다\"예요. be동사는 \"~에 있다\"라는 뜻도 있고, 주어가 복수라 are예요.",
+          "intent": "be동사의 \"~에 있다\" 뜻과 수 일치를 함께 확인해요.",
+          "id": "F.E008",
+          "concept": "S.be"
+        },
+        {
+          "concepts": [
+            "S.be"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "I ___ not sleepy.",
+          "options": [
+            {
+              "id": "a",
+              "text": "am",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "is",
+              "misconception": "S.be.agreement"
+            },
+            {
+              "id": "c",
+              "text": "do",
+              "misconception": "S.be_vs_verb.do_with_be"
+            }
+          ],
+          "explanation": "주어 I와 짝인 be동사는 am이에요. sleepy(졸린)는 상태라 be동사 문장이에요.",
+          "intent": "I와 짝을 이루는 be동사, be동사 부정의 모양을 확인해요.",
+          "id": "F.E009",
+          "concept": "S.be"
+        },
+        {
+          "concepts": [
+            "S.verb"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "They ___ to school by bus.",
+          "options": [
+            {
+              "id": "a",
+              "text": "go",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "goes",
+              "misconception": "T.3sg.plural_s"
+            },
+            {
+              "id": "c",
+              "text": "are go",
+              "misconception": "S.verb.with_be"
+            }
+          ],
+          "explanation": "주어 They는 복수라서 동사에 -s를 붙이지 않아요. 일반동사 앞에 be동사를 함께 쓰지도 않아요.",
+          "intent": "일반동사 문장에서 be동사를 겹쳐 쓰지 않고 수에 맞추는지 확인해요.",
+          "id": "F.E010",
+          "concept": "S.verb"
+        },
+        {
+          "concepts": [
+            "S.verb"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "틀린 문장은?",
+          "options": [
+            {
+              "id": "a",
+              "text": "I am like apples.",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "I like apples."
+            },
+            {
+              "id": "c",
+              "text": "I am happy."
+            }
+          ],
+          "explanation": "like는 일반동사라 be동사(am)와 함께 쓰지 않아요. I like apples.가 맞아요.",
+          "intent": "일반동사 앞에 be동사를 넣는 실수를 알아보는지 확인해요.",
+          "id": "F.E011",
+          "concept": "S.verb"
+        },
+        {
+          "concepts": [
+            "S.verb"
+          ],
+          "level": "E",
+          "type": "order",
+          "question": "단어를 배열해 문장을 만드세요: 나는 매일 밤 일기를 쓴다.",
+          "tokens": [
+            "I",
+            "write",
+            "in my diary",
+            "every night."
+          ],
+          "answer": [
+            "I",
+            "write",
+            "in my diary",
+            "every night."
+          ],
+          "explanation": "주어 I, 동사 write, 어디에 쓰는지 in my diary, 때를 나타내는 every night 순서예요.",
+          "intent": "일반동사 문장의 기본 순서를 지키는지 확인해요.",
+          "id": "F.E012",
+          "concept": "S.verb"
+        },
+        {
+          "concepts": [
+            "S.be_vs_verb"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "My brother ___ tall.",
+          "options": [
+            {
+              "id": "a",
+              "text": "is",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "does",
+              "misconception": "S.be_vs_verb.do_with_be"
+            },
+            {
+              "id": "c",
+              "text": "has"
+            }
+          ],
+          "explanation": "tall(키가 큰)은 상태를 설명하는 말이라 be동사 is가 필요해요.",
+          "intent": "상태를 말할 때 be동사를 고르는지 확인해요.",
+          "id": "F.E013",
+          "concept": "S.be_vs_verb"
+        },
+        {
+          "concepts": [
+            "S.be_vs_verb"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "My brother ___ basketball.",
+          "options": [
+            {
+              "id": "a",
+              "text": "plays",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "is",
+              "misconception": "S.be_vs_verb.be_with_verb"
+            },
+            {
+              "id": "c",
+              "text": "is play",
+              "misconception": "S.verb.with_be"
+            }
+          ],
+          "explanation": "농구를 \"하는\" 동작이라 일반동사 plays예요.",
+          "intent": "바로 앞 문제와 짝이에요. 동작을 말할 때 일반동사를 고르는지 확인해요.",
+          "id": "F.E014",
+          "concept": "S.be_vs_verb"
+        },
+        {
+          "concepts": [
+            "S.be_vs_verb"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "We ___ have a dog.",
+          "options": [
+            {
+              "id": "a",
+              "text": "don't",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "aren't",
+              "misconception": "S.be_vs_verb.not_with_verb"
+            },
+            {
+              "id": "c",
+              "text": "not",
+              "misconception": "S.be_vs_verb.not_with_verb"
+            }
+          ],
+          "explanation": "have는 일반동사라 부정은 don't + 동사원형이에요.",
+          "intent": "일반동사 부정에 be동사 + not을 쓰지 않는지 확인해요.",
+          "id": "F.E015",
+          "concept": "S.be_vs_verb"
+        },
+        {
+          "concepts": [
+            "S.be_vs_verb"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "___ your sister a student?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Is",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Does",
+              "misconception": "S.be_vs_verb.do_with_be"
+            },
+            {
+              "id": "c",
+              "text": "Do",
+              "misconception": "S.be_vs_verb.do_with_be"
+            }
+          ],
+          "explanation": "a student(학생)는 주어가 누구인지 설명하는 말이라 be동사 의문문 Is ~?예요.",
+          "intent": "be동사 의문문과 일반동사 의문문을 구분하는지 확인해요.",
+          "id": "F.E016",
+          "concept": "S.be_vs_verb"
+        },
+        {
+          "concepts": [
+            "S.pos"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "happy의 품사는?",
+          "options": [
+            {
+              "id": "a",
+              "text": "형용사",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "동사",
+              "misconception": "S.pos.noun_verb"
+            },
+            {
+              "id": "c",
+              "text": "부사",
+              "misconception": "S.pos.adj_adv"
+            }
+          ],
+          "explanation": "happy(행복한)는 사람이나 사물의 상태를 나타내는 형용사예요.",
+          "intent": "기본 단어의 품사를 아는지 확인해요.",
+          "id": "F.E017",
+          "concept": "S.pos"
+        },
+        {
+          "concepts": [
+            "S.pos"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "She sings beautifully. 에서 beautifully의 품사는?",
+          "options": [
+            {
+              "id": "a",
+              "text": "부사",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "형용사",
+              "misconception": "S.pos.adj_adv"
+            },
+            {
+              "id": "c",
+              "text": "명사"
+            }
+          ],
+          "explanation": "beautifully는 sings(노래한다)를 \"아름답게\"라고 꾸미는 부사예요.",
+          "intent": "동사를 꾸미는 말이 부사라는 것을 아는지 확인해요.",
+          "id": "F.E018",
+          "concept": "S.pos"
+        },
+        {
+          "concepts": [
+            "S.pos",
+            "S.be"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "The flower is ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "pretty",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "prettily",
+              "misconception": "S.pos.adj_adv"
+            },
+            {
+              "id": "c",
+              "text": "prettiness"
+            }
+          ],
+          "explanation": "be동사 뒤에서 꽃의 상태를 설명하니 형용사 pretty예요.",
+          "intent": "be동사 뒤 자리에 형용사를 쓰는지 확인해요.",
+          "id": "F.E019",
+          "concept": "S.pos"
+        },
+        {
+          "concepts": [
+            "S.pos"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "명사만 모은 것은?",
+          "options": [
+            {
+              "id": "a",
+              "text": "apple, school, friend",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "run, eat, sleep",
+              "misconception": "S.pos.noun_verb"
+            },
+            {
+              "id": "c",
+              "text": "big, small, red"
+            }
+          ],
+          "explanation": "apple(사과), school(학교), friend(친구)는 이름을 나타내는 명사예요. run, eat, sleep은 동사, big, small, red는 형용사예요.",
+          "intent": "단어들을 품사별로 묶을 수 있는지 확인해요.",
+          "id": "F.E020",
+          "concept": "S.pos"
+        },
+        {
+          "concepts": [
+            "T.present"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "The sun ___ in the east.",
+          "options": [
+            {
+              "id": "a",
+              "text": "rises",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "is rising",
+              "misconception": "T.present.prog_for_habit"
+            },
+            {
+              "id": "c",
+              "text": "rise",
+              "misconception": "T.3sg.missing"
+            }
+          ],
+          "explanation": "해가 동쪽에서 뜨는 것은 늘 그런 사실이라 현재시제예요. 주어가 3인칭 단수라 rises예요.",
+          "intent": "늘 그런 사실에 현재시제를 쓰는지 확인해요.",
+          "id": "F.E021",
+          "concept": "T.present"
+        },
+        {
+          "concepts": [
+            "T.present",
+            "T.progressive"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "Be quiet! The baby ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "is sleeping",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "sleeps",
+              "misconception": "T.present.now"
+            },
+            {
+              "id": "c",
+              "text": "sleep"
+            }
+          ],
+          "explanation": "Be quiet!는 \"지금\" 아기가 자고 있는 중이라는 상황이에요. 지금 하는 중인 일은 현재진행이에요.",
+          "intent": "평소 습관(현재)과 지금 하는 중(진행)을 상황으로 구분하는지 확인해요.",
+          "id": "F.E022",
+          "concept": "T.present"
+        },
+        {
+          "concepts": [
+            "T.present"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "We ___ English on Mondays.",
+          "options": [
+            {
+              "id": "a",
+              "text": "have",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "are having",
+              "misconception": "T.present.prog_for_habit"
+            },
+            {
+              "id": "c",
+              "text": "has",
+              "misconception": "T.3sg.plural_s"
+            }
+          ],
+          "explanation": "on Mondays(월요일마다)는 반복되는 일이라 현재시제, 주어 We에 맞춰 have예요.",
+          "intent": "반복되는 일정에 현재시제를 쓰는지 확인해요.",
+          "id": "F.E023",
+          "concept": "T.present"
+        },
+        {
+          "concepts": [
+            "T.present"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "___ you walk to school?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Do",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Are",
+              "misconception": "T.present.be_with_verb"
+            },
+            {
+              "id": "c",
+              "text": "Does",
+              "misconception": "T.present.do_does"
+            }
+          ],
+          "explanation": "walk는 일반동사이고 주어 you라서 Do로 물어요.",
+          "intent": "현재시제 일반동사 의문문의 Do/Does를 고르는지 확인해요.",
+          "id": "F.E024",
+          "concept": "T.present"
+        },
+        {
+          "concepts": [
+            "T.3sg"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "My mom ___ dinner every evening.",
+          "options": [
+            {
+              "id": "a",
+              "text": "cooks",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "cook",
+              "misconception": "T.3sg.missing"
+            },
+            {
+              "id": "c",
+              "text": "cookes",
+              "misconception": "T.3sg.spelling"
+            }
+          ],
+          "explanation": "주어 My mom이 3인칭 단수라 cook에 -s를 붙여 cooks예요.",
+          "intent": "3인칭 단수 주어 뒤 동사에 -s를 붙이는지 확인해요.",
+          "id": "F.E025",
+          "concept": "T.3sg"
+        },
+        {
+          "concepts": [
+            "T.3sg"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "He ___ TV after dinner.",
+          "options": [
+            {
+              "id": "a",
+              "text": "watches",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "watchs",
+              "misconception": "T.3sg.spelling"
+            },
+            {
+              "id": "c",
+              "text": "watch",
+              "misconception": "T.3sg.missing"
+            }
+          ],
+          "explanation": "ch로 끝나는 동사는 -es를 붙여요. watch → watches예요.",
+          "intent": "-es를 붙이는 철자 규칙을 아는지 확인해요.",
+          "id": "F.E026",
+          "concept": "T.3sg"
+        },
+        {
+          "concepts": [
+            "T.3sg"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "She ___ a lot of homework.",
+          "options": [
+            {
+              "id": "a",
+              "text": "has",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "haves",
+              "misconception": "T.3sg.spelling"
+            },
+            {
+              "id": "c",
+              "text": "have",
+              "misconception": "T.3sg.missing"
+            }
+          ],
+          "explanation": "have는 3인칭 단수일 때 has로 바뀌어요.",
+          "intent": "불규칙하게 바뀌는 has를 아는지 확인해요.",
+          "id": "F.E027",
+          "concept": "T.3sg"
+        },
+        {
+          "concepts": [
+            "T.3sg"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "Does your dad ___ coffee?",
+          "options": [
+            {
+              "id": "a",
+              "text": "drink",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "drinks",
+              "misconception": "T.3sg.does_s"
+            },
+            {
+              "id": "c",
+              "text": "drinking"
+            }
+          ],
+          "explanation": "Does가 이미 -s를 가져갔으니 뒤의 동사는 원형 drink예요.",
+          "intent": "does 뒤에 -s를 또 붙이는 실수를 점검해요.",
+          "id": "F.E028",
+          "concept": "T.3sg"
+        },
+        {
+          "concepts": [
+            "T.3sg"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "My cats ___ fish.",
+          "options": [
+            {
+              "id": "a",
+              "text": "like",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "likes",
+              "misconception": "T.3sg.plural_s"
+            },
+            {
+              "id": "c",
+              "text": "is like"
+            }
+          ],
+          "explanation": "My cats는 복수라서 동사에 -s를 붙이지 않아요. -s는 3인칭 \"단수\"일 때만 붙여요.",
+          "intent": "복수 주어에도 -s를 붙이는 실수를 하지 않는지 확인해요.",
+          "id": "F.E029",
+          "concept": "T.3sg"
+        },
+        {
+          "concepts": [
+            "T.progressive"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "They ___ in the pool now.",
+          "options": [
+            {
+              "id": "a",
+              "text": "are swimming",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "are swiming",
+              "misconception": "T.progressive.spelling"
+            },
+            {
+              "id": "c",
+              "text": "swimming",
+              "misconception": "T.progressive.no_be"
+            }
+          ],
+          "explanation": "지금 하는 중이라 be + -ing예요. swim은 m을 하나 더 쓰고 -ing를 붙여 swimming이에요.",
+          "intent": "진행형의 be동사와 -ing 철자를 함께 확인해요.",
+          "id": "F.E030",
+          "concept": "T.progressive"
+        },
+        {
+          "concepts": [
+            "T.progressive"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "She ___ a letter now.",
+          "options": [
+            {
+              "id": "a",
+              "text": "is writing",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "is writeing",
+              "misconception": "T.progressive.spelling"
+            },
+            {
+              "id": "c",
+              "text": "are writing",
+              "misconception": "T.progressive.be_agree"
+            }
+          ],
+          "explanation": "e로 끝나는 write는 e를 빼고 -ing를 붙여 writing이에요. 주어 She에 맞춰 is예요.",
+          "intent": "진행형 철자와 be동사 수 일치를 확인해요.",
+          "id": "F.E031",
+          "concept": "T.progressive"
+        },
+        {
+          "concepts": [
+            "T.progressive"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "___ you listening to music?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Are",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Do",
+              "misconception": "T.progressive.do_question"
+            },
+            {
+              "id": "c",
+              "text": "Is",
+              "misconception": "T.progressive.be_agree"
+            }
+          ],
+          "explanation": "진행형 의문문은 be동사를 앞으로 보내요. 주어 you라서 Are예요.",
+          "intent": "진행형 의문문에 do를 쓰지 않는지 확인해요.",
+          "id": "F.E032",
+          "concept": "T.progressive"
+        },
+        {
+          "concepts": [
+            "T.progressive"
+          ],
+          "level": "E",
+          "type": "order",
+          "question": "단어를 배열해 문장을 만드세요: 엄마는 지금 요리하고 있다.",
+          "tokens": [
+            "My mom",
+            "is cooking",
+            "now."
+          ],
+          "answer": [
+            "My mom",
+            "is cooking",
+            "now."
+          ],
+          "explanation": "주어 My mom, 진행형 is cooking, 지금 now 순서예요.",
+          "intent": "현재진행 문장을 직접 만들 수 있는지 확인해요.",
+          "id": "F.E033",
+          "concept": "T.progressive"
+        },
+        {
+          "concepts": [
+            "T.past"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "I ___ to the zoo last Sunday.",
+          "options": [
+            {
+              "id": "a",
+              "text": "went",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "goed",
+              "misconception": "T.past.irregular_ed"
+            },
+            {
+              "id": "c",
+              "text": "go",
+              "misconception": "T.past.no_change"
+            }
+          ],
+          "explanation": "last Sunday는 과거예요. go의 과거형은 불규칙이라 went예요.",
+          "intent": "불규칙 과거형을 쓰고 -ed를 함부로 붙이지 않는지 확인해요.",
+          "id": "F.E034",
+          "concept": "T.past"
+        },
+        {
+          "concepts": [
+            "T.past"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "She ___ the window yesterday.",
+          "options": [
+            {
+              "id": "a",
+              "text": "opened",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "open",
+              "misconception": "T.past.no_change"
+            },
+            {
+              "id": "c",
+              "text": "opend",
+              "misconception": "T.past.spelling"
+            }
+          ],
+          "explanation": "어제 일이라 과거형이에요. open은 규칙동사라 -ed를 붙여 opened예요.",
+          "intent": "규칙동사 과거형을 만드는지 확인해요.",
+          "id": "F.E035",
+          "concept": "T.past"
+        },
+        {
+          "concepts": [
+            "T.past"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "We ___ very happy yesterday.",
+          "options": [
+            {
+              "id": "a",
+              "text": "were",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "was",
+              "misconception": "T.past.was_were"
+            },
+            {
+              "id": "c",
+              "text": "are",
+              "misconception": "T.past.no_change"
+            }
+          ],
+          "explanation": "be동사의 과거형은 was/were예요. 주어 We는 복수라 were예요.",
+          "intent": "be동사 과거형 was와 were를 주어로 구분하는지 확인해요.",
+          "id": "F.E036",
+          "concept": "T.past"
+        },
+        {
+          "concepts": [
+            "T.past"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "Did you ___ your room?",
+          "options": [
+            {
+              "id": "a",
+              "text": "clean",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "cleaned",
+              "misconception": "T.past.did_past"
+            },
+            {
+              "id": "c",
+              "text": "cleans"
+            }
+          ],
+          "explanation": "Did가 이미 과거를 나타내니 뒤의 동사는 원형 clean이에요.",
+          "intent": "did 뒤에 과거형을 또 쓰는 실수를 점검해요.",
+          "id": "F.E037",
+          "concept": "T.past"
+        },
+        {
+          "concepts": [
+            "T.past"
+          ],
+          "level": "E",
+          "type": "order",
+          "question": "단어를 배열해 문장을 만드세요: 나는 어제 할머니를 방문했다.",
+          "tokens": [
+            "I",
+            "visited",
+            "my grandma",
+            "yesterday."
+          ],
+          "answer": [
+            "I",
+            "visited",
+            "my grandma",
+            "yesterday."
+          ],
+          "explanation": "규칙동사 visit의 과거형 visited, 그 뒤에 목적어와 때가 와요.",
+          "intent": "과거 문장을 순서대로 직접 만들 수 있는지 확인해요.",
+          "id": "F.E038",
+          "concept": "T.past"
+        },
+        {
+          "concepts": [
+            "A.can"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "Birds can ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "fly",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "flies",
+              "misconception": "A.can.verb_s"
+            },
+            {
+              "id": "c",
+              "text": "to fly",
+              "misconception": "A.can.to"
+            }
+          ],
+          "explanation": "can 뒤에는 동사원형이 와요.",
+          "intent": "can 뒤 동사원형 규칙을 아는지 확인해요.",
+          "id": "F.E039",
+          "concept": "A.can"
+        },
+        {
+          "concepts": [
+            "A.can"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "He ___ ride a bike. He is too young.",
+          "options": [
+            {
+              "id": "a",
+              "text": "can't",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "can",
+              "misconception": "A.can.meaning"
+            },
+            {
+              "id": "c",
+              "text": "doesn't can"
+            }
+          ],
+          "explanation": "너무 어려서 탈 \"수 없다\"는 뜻이라 can't예요. can의 부정에 do를 쓰지 않아요.",
+          "intent": "문맥에 맞게 can과 can't를 고르는지 확인해요.",
+          "id": "F.E040",
+          "concept": "A.can"
+        },
+        {
+          "concepts": [
+            "A.can"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "Can you help me? - Yes, I ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "can",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "do"
+            },
+            {
+              "id": "c",
+              "text": "am"
+            }
+          ],
+          "explanation": "can으로 물으면 can으로 대답해요.",
+          "intent": "조동사 의문문의 대답 방법을 아는지 확인해요.",
+          "id": "F.E041",
+          "concept": "A.can"
+        },
+        {
+          "concepts": [
+            "A.can"
+          ],
+          "level": "E",
+          "type": "order",
+          "question": "단어를 배열해 문장을 만드세요: 너는 수영할 수 있니?",
+          "tokens": [
+            "Can",
+            "you",
+            "swim?"
+          ],
+          "answer": [
+            "Can",
+            "you",
+            "swim?"
+          ],
+          "explanation": "can 의문문은 can을 주어 앞으로 보내요.",
+          "intent": "can 의문문을 직접 만들 수 있는지 확인해요.",
+          "id": "F.E042",
+          "concept": "A.can"
+        },
+        {
+          "concepts": [
+            "N.plural"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "I need three ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "boxes",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "boxs",
+              "misconception": "N.plural.spelling"
+            },
+            {
+              "id": "c",
+              "text": "box",
+              "misconception": "N.plural.missing"
+            }
+          ],
+          "explanation": "x로 끝나는 명사는 -es를 붙여 boxes예요.",
+          "intent": "-es를 붙이는 복수 철자 규칙을 아는지 확인해요.",
+          "id": "F.E043",
+          "concept": "N.plural"
+        },
+        {
+          "concepts": [
+            "N.plural"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "Brush your ___ before bed.",
+          "options": [
+            {
+              "id": "a",
+              "text": "teeth",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "tooths",
+              "misconception": "N.plural.irregular"
+            },
+            {
+              "id": "c",
+              "text": "tooth",
+              "misconception": "N.plural.missing"
+            }
+          ],
+          "explanation": "tooth의 복수형은 teeth예요(불규칙 복수).",
+          "intent": "불규칙 복수형을 아는지 확인해요.",
+          "id": "F.E044",
+          "concept": "N.plural"
+        },
+        {
+          "concepts": [
+            "N.plural"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "There are many ___ in the garden.",
+          "options": [
+            {
+              "id": "a",
+              "text": "butterflies",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "butterflys",
+              "misconception": "N.plural.spelling"
+            },
+            {
+              "id": "c",
+              "text": "butterfly",
+              "misconception": "N.plural.missing"
+            }
+          ],
+          "explanation": "자음 + y로 끝나는 명사는 y를 i로 바꾸고 -es를 붙여요. butterfly → butterflies예요.",
+          "intent": "y로 끝나는 명사의 복수 철자를 아는지 확인해요.",
+          "id": "F.E045",
+          "concept": "N.plural"
+        },
+        {
+          "concepts": [
+            "N.plural"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "Five ___ are singing on the stage.",
+          "options": [
+            {
+              "id": "a",
+              "text": "children",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "childs",
+              "misconception": "N.plural.irregular"
+            },
+            {
+              "id": "c",
+              "text": "childrens",
+              "misconception": "N.plural.irregular"
+            }
+          ],
+          "explanation": "child의 복수형은 children이에요. children 자체가 복수라 -s를 또 붙이지 않아요.",
+          "intent": "불규칙 복수형에 -s를 덧붙이는 실수를 점검해요.",
+          "id": "F.E046",
+          "concept": "N.plural"
+        },
+        {
+          "concepts": [
+            "N.pronoun"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "___ is my teacher. I like her.",
+          "options": [
+            {
+              "id": "a",
+              "text": "She",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Her",
+              "misconception": "N.pronoun.subject_object"
+            },
+            {
+              "id": "c",
+              "text": "Hers",
+              "misconception": "N.pronoun.mine"
+            }
+          ],
+          "explanation": "문장 맨 앞 주어 자리라서 주격 She예요.",
+          "intent": "주어 자리에 주격 대명사를 쓰는지 확인해요.",
+          "id": "F.E047",
+          "concept": "N.pronoun"
+        },
+        {
+          "concepts": [
+            "N.pronoun"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "Please give ___ the ball.",
+          "options": [
+            {
+              "id": "a",
+              "text": "me",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "I",
+              "misconception": "N.pronoun.subject_object"
+            },
+            {
+              "id": "c",
+              "text": "my",
+              "misconception": "N.pronoun.possessive"
+            }
+          ],
+          "explanation": "give의 받는 사람(목적어) 자리라 목적격 me예요.",
+          "intent": "목적어 자리에 목적격 대명사를 쓰는지 확인해요.",
+          "id": "F.E048",
+          "concept": "N.pronoun"
+        },
+        {
+          "concepts": [
+            "N.pronoun"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "This is ___ house. We live here.",
+          "options": [
+            {
+              "id": "a",
+              "text": "our",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "us",
+              "misconception": "N.pronoun.possessive"
+            },
+            {
+              "id": "c",
+              "text": "ours",
+              "misconception": "N.pronoun.mine"
+            }
+          ],
+          "explanation": "뒤에 명사 house가 있으니 \"우리의\"라는 소유격 our예요. ours는 \"우리의 것\"이라 혼자 써요.",
+          "intent": "소유격(our)과 소유대명사(ours)를 구분하는지 확인해요.",
+          "id": "F.E049",
+          "concept": "N.pronoun"
+        },
+        {
+          "concepts": [
+            "N.pronoun"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "I sat next to ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "him",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "he",
+              "misconception": "N.pronoun.after_prep"
+            },
+            {
+              "id": "c",
+              "text": "his",
+              "misconception": "N.pronoun.possessive"
+            }
+          ],
+          "explanation": "전치사(next to) 뒤에는 목적격이 와요. 그래서 him이에요.",
+          "intent": "전치사 뒤 목적격 규칙을 아는지 확인해요.",
+          "id": "F.E050",
+          "concept": "N.pronoun"
+        },
+        {
+          "concepts": [
+            "N.pronoun"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "Is this pencil ___? - Yes, it's mine.",
+          "options": [
+            {
+              "id": "a",
+              "text": "yours",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "your",
+              "misconception": "N.pronoun.mine"
+            },
+            {
+              "id": "c",
+              "text": "you"
+            }
+          ],
+          "explanation": "\"이 연필 네 거니?\"라서 혼자 쓰이는 소유대명사 yours예요.",
+          "intent": "\"~의 것\"을 소유대명사로 나타내는지 확인해요.",
+          "id": "F.E051",
+          "concept": "N.pronoun"
+        },
+        {
+          "concepts": [
+            "N.article_basic"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "She is ___ honest girl.",
+          "options": [
+            {
+              "id": "a",
+              "text": "an",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "a",
+              "misconception": "N.article_basic.a_an_sound"
+            },
+            {
+              "id": "c",
+              "text": "(아무것도 쓰지 않음)"
+            }
+          ],
+          "explanation": "honest는 h를 읽지 않고 모음 소리(아)로 시작해서 an이에요. a/an은 철자가 아니라 소리로 정해요.",
+          "intent": "a와 an을 소리로 고르는지 확인해요.",
+          "id": "F.E052",
+          "concept": "N.article_basic"
+        },
+        {
+          "concepts": [
+            "N.article_basic"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "I have ___ uncle and ___ aunt.",
+          "options": [
+            {
+              "id": "a",
+              "text": "an / an",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "a / a",
+              "misconception": "N.article_basic.a_an_sound"
+            },
+            {
+              "id": "c",
+              "text": "a / an",
+              "misconception": "N.article_basic.a_an_sound"
+            }
+          ],
+          "explanation": "uncle(엉클)과 aunt(앤트) 모두 모음 소리로 시작해서 an이에요.",
+          "intent": "두 단어 모두 소리로 a/an을 판단하는지 확인해요.",
+          "id": "F.E053",
+          "concept": "N.article_basic"
+        },
+        {
+          "concepts": [
+            "N.article_basic"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "Look at ___ moon. It's so bright.",
+          "options": [
+            {
+              "id": "a",
+              "text": "the",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "a",
+              "misconception": "N.article_basic.unique"
+            },
+            {
+              "id": "c",
+              "text": "an"
+            }
+          ],
+          "explanation": "달은 세상에 하나뿐이라 the moon이에요.",
+          "intent": "하나뿐인 것에 the를 쓰는지 확인해요.",
+          "id": "F.E054",
+          "concept": "N.article_basic"
+        },
+        {
+          "concepts": [
+            "N.article_basic"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "I bought a hat. ___ hat is blue.",
+          "options": [
+            {
+              "id": "a",
+              "text": "The",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "A",
+              "misconception": "N.article_basic.second_mention"
+            },
+            {
+              "id": "c",
+              "text": "An"
+            }
+          ],
+          "explanation": "앞에서 말한 그 모자를 다시 가리키니 The예요.",
+          "intent": "이미 나온 것을 다시 말할 때 the를 쓰는지 확인해요.",
+          "id": "F.E055",
+          "concept": "N.article_basic"
+        },
+        {
+          "concepts": [
+            "N.article_basic",
+            "N.plural"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "I want ___ apples.",
+          "options": [
+            {
+              "id": "a",
+              "text": "some",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "an",
+              "misconception": "N.article_basic.a_with_plural"
+            },
+            {
+              "id": "c",
+              "text": "a",
+              "misconception": "N.article_basic.a_with_plural"
+            }
+          ],
+          "explanation": "apples는 복수라서 a/an을 쓸 수 없어요. 대신 some을 써요.",
+          "intent": "복수 명사 앞에 a/an을 쓰지 않는지 확인해요.",
+          "id": "F.E056",
+          "concept": "N.article_basic"
+        },
+        {
+          "concepts": [
+            "N.pronoun",
+            "N.article_basic"
+          ],
+          "level": "E",
+          "type": "order",
+          "question": "단어를 배열해 문장을 만드세요: 그것은 그의 새 자전거이다.",
+          "tokens": [
+            "It",
+            "is",
+            "his",
+            "new bike."
+          ],
+          "answer": [
+            "It",
+            "is",
+            "his",
+            "new bike."
+          ],
+          "explanation": "주어 It, be동사 is, \"그의\"라는 소유격 his, 그다음 형용사 + 명사예요.",
+          "intent": "소유격 대명사의 자리를 지켜 문장을 만드는지 확인해요.",
+          "id": "F.E057",
+          "concept": "N.pronoun"
+        },
+        {
+          "concepts": [
+            "D.adj"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "I have a ___ cat.",
+          "options": [
+            {
+              "id": "a",
+              "text": "black",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "blacks",
+              "misconception": "D.adj.plural_s"
+            },
+            {
+              "id": "c",
+              "text": "blackly"
+            }
+          ],
+          "explanation": "cat을 꾸미는 형용사 black이에요. 형용사는 명사 앞에 와요.",
+          "intent": "명사 앞 형용사 자리를 아는지 확인해요.",
+          "id": "F.E058",
+          "concept": "D.adj"
+        },
+        {
+          "concepts": [
+            "D.adj"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "It is ___ old house.",
+          "options": [
+            {
+              "id": "a",
+              "text": "an",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "a",
+              "misconception": "D.adj.a_an"
+            },
+            {
+              "id": "c",
+              "text": "(아무것도 쓰지 않음)"
+            }
+          ],
+          "explanation": "a/an은 바로 뒤 단어 old의 소리로 정해요. old가 모음 소리라 an old house예요.",
+          "intent": "형용사가 끼어들면 a/an을 형용사 소리에 맞추는지 확인해요.",
+          "id": "F.E059",
+          "concept": "D.adj"
+        },
+        {
+          "concepts": [
+            "D.adj"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "These are ___ shoes.",
+          "options": [
+            {
+              "id": "a",
+              "text": "new",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "news",
+              "misconception": "D.adj.plural_s"
+            },
+            {
+              "id": "c",
+              "text": "a new"
+            }
+          ],
+          "explanation": "영어 형용사는 명사가 복수여도 모양이 바뀌지 않아요. 복수라 a도 쓰지 않아요.",
+          "intent": "형용사에 -s를 붙이는 실수를 점검해요.",
+          "id": "F.E060",
+          "concept": "D.adj"
+        },
+        {
+          "concepts": [
+            "D.adj"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "바른 표현은?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a big brown dog",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "a dog big brown",
+              "misconception": "D.adj.order"
+            },
+            {
+              "id": "c",
+              "text": "big a brown dog",
+              "misconception": "D.adj.order"
+            }
+          ],
+          "explanation": "순서는 관사(a) → 형용사(big brown) → 명사(dog)예요.",
+          "intent": "관사·형용사·명사의 어순을 아는지 확인해요.",
+          "id": "F.E061",
+          "concept": "D.adj"
+        },
+        {
+          "concepts": [
+            "D.adv"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "Please walk ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "slowly",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "slow",
+              "misconception": "D.adv.ly_only"
+            },
+            {
+              "id": "c",
+              "text": "slowness"
+            }
+          ],
+          "explanation": "walk(걷다)를 \"천천히\"라고 꾸미니 부사 slowly예요.",
+          "intent": "동사를 꾸밀 때 부사를 쓰는지 확인해요.",
+          "id": "F.E062",
+          "concept": "D.adv"
+        },
+        {
+          "concepts": [
+            "D.adv"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "She can dance very ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "well",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "good",
+              "misconception": "D.adv.good_well"
+            },
+            {
+              "id": "c",
+              "text": "goodly"
+            }
+          ],
+          "explanation": "dance를 꾸미는 부사 자리라 well이에요. good은 형용사예요.",
+          "intent": "good과 well을 구분하는지 확인해요.",
+          "id": "F.E063",
+          "concept": "D.adv"
+        },
+        {
+          "concepts": [
+            "D.adv"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "He answered the question ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "easily",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "easyly",
+              "misconception": "D.adv.spelling"
+            },
+            {
+              "id": "c",
+              "text": "easy",
+              "misconception": "D.adv.ly_only"
+            }
+          ],
+          "explanation": "자음 + y로 끝나는 easy는 y를 i로 바꾸고 -ly를 붙여 easily예요.",
+          "intent": "부사 철자 규칙을 아는지 확인해요.",
+          "id": "F.E064",
+          "concept": "D.adv"
+        },
+        {
+          "concepts": [
+            "D.adv",
+            "D.adj"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "The turtle is ___. It moves ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "slow / slowly",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "slowly / slow",
+              "misconception": "D.adv.ly_only"
+            },
+            {
+              "id": "c",
+              "text": "slowly / slowly"
+            }
+          ],
+          "explanation": "앞은 be동사 뒤에서 거북이 상태를 설명하는 형용사 slow, 뒤는 moves를 꾸미는 부사 slowly예요.",
+          "intent": "한 문제에서 형용사와 부사 자리를 비교해 고르는지 확인해요.",
+          "id": "F.E065",
+          "concept": "D.adv"
+        },
+        {
+          "concepts": [
+            "D.prep"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "Christmas is ___ December.",
+          "options": [
+            {
+              "id": "a",
+              "text": "in",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "on",
+              "misconception": "D.prep.time"
+            },
+            {
+              "id": "c",
+              "text": "at",
+              "misconception": "D.prep.time"
+            }
+          ],
+          "explanation": "달(December) 앞에는 in을 써요. 요일·날짜는 on, 시각은 at이에요.",
+          "intent": "시간 전치사 in/on/at을 구분하는지 확인해요.",
+          "id": "F.E066",
+          "concept": "D.prep"
+        },
+        {
+          "concepts": [
+            "D.prep"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "Let's meet ___ 3 o'clock.",
+          "options": [
+            {
+              "id": "a",
+              "text": "at",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "in",
+              "misconception": "D.prep.time"
+            },
+            {
+              "id": "c",
+              "text": "on",
+              "misconception": "D.prep.time"
+            }
+          ],
+          "explanation": "정확한 시각 앞에는 at을 써요.",
+          "intent": "시각 앞 at을 아는지 확인해요.",
+          "id": "F.E067",
+          "concept": "D.prep"
+        },
+        {
+          "concepts": [
+            "D.prep"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "The ball is ___ the table. (탁자 아래)",
+          "options": [
+            {
+              "id": "a",
+              "text": "under",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "on",
+              "misconception": "D.prep.place"
+            },
+            {
+              "id": "c",
+              "text": "in",
+              "misconception": "D.prep.place"
+            }
+          ],
+          "explanation": "\"아래\"는 under, \"위\"는 on, \"안\"은 in이에요.",
+          "intent": "위치 전치사의 뜻을 구분하는지 확인해요.",
+          "id": "F.E068",
+          "concept": "D.prep"
+        },
+        {
+          "concepts": [
+            "D.prep"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "We have no school ___ Saturday.",
+          "options": [
+            {
+              "id": "a",
+              "text": "on",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "in",
+              "misconception": "D.prep.time"
+            },
+            {
+              "id": "c",
+              "text": "at",
+              "misconception": "D.prep.time"
+            }
+          ],
+          "explanation": "요일 앞에는 on을 써요.",
+          "intent": "요일 앞 on을 아는지 확인해요.",
+          "id": "F.E069",
+          "concept": "D.prep"
+        },
+        {
+          "concepts": [
+            "D.prep",
+            "D.adj"
+          ],
+          "level": "E",
+          "type": "order",
+          "question": "단어를 배열해 문장을 만드세요: 빨간 가방이 의자 위에 있다.",
+          "tokens": [
+            "A red bag",
+            "is",
+            "on the chair."
+          ],
+          "answer": [
+            "A red bag",
+            "is",
+            "on the chair."
+          ],
+          "explanation": "형용사 red는 bag 앞에, 위치 on the chair는 be동사 뒤에 와요.",
+          "intent": "형용사와 전치사구의 자리를 지켜 문장을 만드는지 확인해요.",
+          "id": "F.E070",
+          "concept": "D.prep"
+        },
+        {
+          "concepts": [
+            "C.conj_coord"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "I like tea, ___ my brother likes coffee.",
+          "options": [
+            {
+              "id": "a",
+              "text": "but",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "so"
+            },
+            {
+              "id": "c",
+              "text": "or"
+            }
+          ],
+          "explanation": "나는 차를, 동생은 커피를 좋아한다는 서로 다른 내용이라 but이에요.",
+          "intent": "대조되는 내용에 but을 쓰는지 확인해요.",
+          "id": "F.E071",
+          "concept": "C.conj_coord"
+        },
+        {
+          "concepts": [
+            "C.conj_coord"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "It was raining, ___ I took an umbrella.",
+          "options": [
+            {
+              "id": "a",
+              "text": "so",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "but",
+              "misconception": "C.conj_coord.but_and"
+            },
+            {
+              "id": "c",
+              "text": "or"
+            }
+          ],
+          "explanation": "비가 와서 → 그래서 우산을 챙겼다. 결과라 so예요.",
+          "intent": "결과를 나타내는 so를 고르는지 확인해요.",
+          "id": "F.E072",
+          "concept": "C.conj_coord"
+        },
+        {
+          "concepts": [
+            "C.conj_coord"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "Is it a cat ___ a dog?",
+          "options": [
+            {
+              "id": "a",
+              "text": "or",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "and"
+            },
+            {
+              "id": "c",
+              "text": "so"
+            }
+          ],
+          "explanation": "\"고양이야, 개야?\"처럼 둘 중 하나를 묻는 질문이라 or예요.",
+          "intent": "선택을 묻는 or를 아는지 확인해요.",
+          "id": "F.E073",
+          "concept": "C.conj_coord"
+        },
+        {
+          "concepts": [
+            "C.conj_coord"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "I have a pencil ___ an eraser.",
+          "options": [
+            {
+              "id": "a",
+              "text": "and",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "but",
+              "misconception": "C.conj_coord.but_and"
+            },
+            {
+              "id": "c",
+              "text": "or"
+            }
+          ],
+          "explanation": "연필도 있고 지우개도 있으니 더하는 and예요.",
+          "intent": "같은 종류를 더하는 and를 아는지 확인해요.",
+          "id": "F.E074",
+          "concept": "C.conj_coord"
+        },
+        {
+          "concepts": [
+            "C.conj_coord"
+          ],
+          "level": "E",
+          "type": "order",
+          "question": "단어를 배열해 문장을 만드세요: 나는 피곤했지만 숙제를 끝냈다.",
+          "tokens": [
+            "I was tired,",
+            "but",
+            "I finished",
+            "my homework."
+          ],
+          "answer": [
+            "I was tired,",
+            "but",
+            "I finished",
+            "my homework."
+          ],
+          "explanation": "예상과 다른 내용을 잇는 but이 두 문장 사이에 와요.",
+          "intent": "접속사로 두 문장을 직접 이을 수 있는지 확인해요.",
+          "id": "F.E075",
+          "concept": "C.conj_coord"
+        },
+        {
+          "concepts": [
+            "X.negative"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "I ___ like spicy food.",
+          "options": [
+            {
+              "id": "a",
+              "text": "don't",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "am not",
+              "misconception": "X.negative.be_do"
+            },
+            {
+              "id": "c",
+              "text": "doesn't",
+              "misconception": "X.negative.do_agree"
+            }
+          ],
+          "explanation": "like는 일반동사, 주어 I라서 don't예요.",
+          "intent": "일반동사 부정의 don't/doesn't를 주어에 맞추는지 확인해요.",
+          "id": "F.E076",
+          "concept": "X.negative"
+        },
+        {
+          "concepts": [
+            "X.negative"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "They ___ at school yesterday.",
+          "options": [
+            {
+              "id": "a",
+              "text": "weren't",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "didn't",
+              "misconception": "X.negative.be_do"
+            },
+            {
+              "id": "c",
+              "text": "wasn't"
+            }
+          ],
+          "explanation": "at school(장소)이 오는 be동사 문장이고, 과거·복수라 weren't예요.",
+          "intent": "be동사 과거 부정을 주어에 맞추는지 확인해요.",
+          "id": "F.E077",
+          "concept": "X.negative"
+        },
+        {
+          "concepts": [
+            "X.negative"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "She didn't ___ the bus.",
+          "options": [
+            {
+              "id": "a",
+              "text": "take",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "took",
+              "misconception": "X.negative.verb_form"
+            },
+            {
+              "id": "c",
+              "text": "takes",
+              "misconception": "X.negative.verb_form"
+            }
+          ],
+          "explanation": "didn't 뒤에는 동사원형이 와요.",
+          "intent": "didn't 뒤 동사원형 규칙을 아는지 확인해요.",
+          "id": "F.E078",
+          "concept": "X.negative"
+        },
+        {
+          "concepts": [
+            "X.negative"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "바른 문장은?",
+          "options": [
+            {
+              "id": "a",
+              "text": "My dad doesn't eat meat.",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "My dad don't eat meat.",
+              "misconception": "X.negative.do_agree"
+            },
+            {
+              "id": "c",
+              "text": "My dad doesn't eats meat.",
+              "misconception": "X.negative.verb_form"
+            }
+          ],
+          "explanation": "3인칭 단수 주어는 doesn't + 동사원형이에요.",
+          "intent": "doesn't와 동사원형을 함께 바르게 쓰는지 확인해요.",
+          "id": "F.E079",
+          "concept": "X.negative"
+        },
+        {
+          "concepts": [
+            "X.question"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "___ they your cousins?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Are",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Do",
+              "misconception": "X.negative.be_do"
+            },
+            {
+              "id": "c",
+              "text": "Is"
+            }
+          ],
+          "explanation": "your cousins(사촌들)는 주어를 설명하는 말이라 be동사 의문문, 주어 they라서 Are예요.",
+          "intent": "be동사 의문문을 주어에 맞춰 만드는지 확인해요.",
+          "id": "F.E080",
+          "concept": "X.question"
+        },
+        {
+          "concepts": [
+            "X.question"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "What ___ you do yesterday?",
+          "options": [
+            {
+              "id": "a",
+              "text": "did",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "do"
+            },
+            {
+              "id": "c",
+              "text": "were",
+              "misconception": "X.negative.be_do"
+            }
+          ],
+          "explanation": "yesterday는 과거라서 did로 물어요. 의문사 What이 맨 앞에 와요.",
+          "intent": "의문사 의문문에서 시제에 맞는 did를 쓰는지 확인해요.",
+          "id": "F.E081",
+          "concept": "X.question"
+        },
+        {
+          "concepts": [
+            "X.question"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "Does he ___ a cat?",
+          "options": [
+            {
+              "id": "a",
+              "text": "have",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "has",
+              "misconception": "X.question.verb_form"
+            },
+            {
+              "id": "c",
+              "text": "having"
+            }
+          ],
+          "explanation": "Does 뒤에는 동사원형이 와요. has가 아니라 have예요.",
+          "intent": "does 의문문에서 동사를 원형으로 쓰는지 확인해요.",
+          "id": "F.E082",
+          "concept": "X.question"
+        },
+        {
+          "concepts": [
+            "X.question"
+          ],
+          "level": "E",
+          "type": "order",
+          "question": "단어를 배열해 문장을 만드세요: 너는 몇 시에 일어나니?",
+          "tokens": [
+            "What time",
+            "do you",
+            "get up?"
+          ],
+          "answer": [
+            "What time",
+            "do you",
+            "get up?"
+          ],
+          "explanation": "의문사구 What time 다음에 do + 주어 + 동사원형이 와요.",
+          "intent": "의문사 의문문의 어순을 직접 만들 수 있는지 확인해요.",
+          "id": "F.E083",
+          "concept": "X.question"
+        },
+        {
+          "concepts": [
+            "X.imperative"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "___ your hands before lunch.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wash",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Washes",
+              "misconception": "X.imperative.form"
+            },
+            {
+              "id": "c",
+              "text": "Washing",
+              "misconception": "X.imperative.form"
+            }
+          ],
+          "explanation": "명령문은 주어 없이 동사원형으로 시작해요.",
+          "intent": "명령문의 모양을 아는지 확인해요.",
+          "id": "F.E084",
+          "concept": "X.imperative"
+        },
+        {
+          "concepts": [
+            "X.imperative"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "Don't ___ sad.",
+          "options": [
+            {
+              "id": "a",
+              "text": "be",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "(아무것도 쓰지 않음)",
+              "misconception": "X.imperative.no_be"
+            },
+            {
+              "id": "c",
+              "text": "are",
+              "misconception": "X.imperative.form"
+            }
+          ],
+          "explanation": "sad는 형용사라서 부정 명령에도 be가 필요해요. Don't be sad.예요.",
+          "intent": "형용사 부정 명령에 be를 쓰는지 확인해요.",
+          "id": "F.E085",
+          "concept": "X.imperative"
+        },
+        {
+          "concepts": [
+            "X.imperative"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "Let's ___ TV now.",
+          "options": [
+            {
+              "id": "a",
+              "text": "not watch",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "don't watch",
+              "misconception": "X.imperative.lets_not"
+            },
+            {
+              "id": "c",
+              "text": "watch not",
+              "misconception": "X.imperative.lets_not"
+            }
+          ],
+          "explanation": "\"~하지 말자\"는 Let's not + 동사원형이에요.",
+          "intent": "제안문의 부정 모양을 아는지 확인해요.",
+          "id": "F.E086",
+          "concept": "X.imperative"
+        },
+        {
+          "concepts": [
+            "X.imperative"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "Let's play outside. 의 뜻은?",
+          "options": [
+            {
+              "id": "a",
+              "text": "밖에서 놀자.",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "밖에서 놀아라."
+            },
+            {
+              "id": "c",
+              "text": "밖에서 놀지 마라."
+            }
+          ],
+          "explanation": "Let's는 \"같이 ~하자\"라는 제안이에요.",
+          "intent": "명령문과 제안문의 뜻 차이를 아는지 확인해요.",
+          "id": "F.E087",
+          "concept": "X.imperative"
+        },
+        {
+          "concepts": [
+            "X.there"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "There ___ a bank near my house.",
+          "options": [
+            {
+              "id": "a",
+              "text": "is",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "are",
+              "misconception": "X.there.agree"
+            },
+            {
+              "id": "c",
+              "text": "have",
+              "misconception": "X.there.have"
+            }
+          ],
+          "explanation": "진짜 주어 a bank가 단수라 There is예요.",
+          "intent": "There is/are를 뒤의 명사로 고르는지 확인해요.",
+          "id": "F.E088",
+          "concept": "X.there"
+        },
+        {
+          "concepts": [
+            "X.there"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "There ___ many people at the park yesterday.",
+          "options": [
+            {
+              "id": "a",
+              "text": "were",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "was",
+              "misconception": "X.there.agree"
+            },
+            {
+              "id": "c",
+              "text": "are"
+            }
+          ],
+          "explanation": "yesterday라 과거, many people이 복수라 were예요.",
+          "intent": "There 문장에서 시제와 수를 함께 맞추는지 확인해요.",
+          "id": "F.E089",
+          "concept": "X.there"
+        },
+        {
+          "concepts": [
+            "X.there"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "___ there a toilet here?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Is",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Does"
+            },
+            {
+              "id": "c",
+              "text": "Are",
+              "misconception": "X.there.agree"
+            }
+          ],
+          "explanation": "There is의 의문문은 Is there ~?예요. a toilet이 단수라 Is예요.",
+          "intent": "There is 의문문을 만들 수 있는지 확인해요.",
+          "id": "F.E090",
+          "concept": "X.there"
+        },
+        {
+          "concepts": [
+            "X.there"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "There ___ any water in the bottle.",
+          "options": [
+            {
+              "id": "a",
+              "text": "isn't",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "aren't",
+              "misconception": "X.there.uncountable"
+            },
+            {
+              "id": "c",
+              "text": "don't"
+            }
+          ],
+          "explanation": "water는 셀 수 없는 명사라 단수 취급해서 isn't예요.",
+          "intent": "셀 수 없는 명사와 There is의 부정을 함께 확인해요.",
+          "id": "F.E091",
+          "concept": "X.there"
+        },
+        {
+          "concepts": [
+            "X.there"
+          ],
+          "level": "E",
+          "type": "order",
+          "question": "단어를 배열해 문장을 만드세요: 내 필통에 연필이 세 자루 있다.",
+          "tokens": [
+            "There are",
+            "three pencils",
+            "in my pencil case."
+          ],
+          "answer": [
+            "There are",
+            "three pencils",
+            "in my pencil case."
+          ],
+          "explanation": "복수 명사 three pencils에 맞춰 There are, 장소가 뒤에 와요.",
+          "intent": "There are 문장을 직접 만들 수 있는지 확인해요.",
+          "id": "F.E092",
+          "concept": "X.there"
+        },
+        {
+          "concepts": [
+            "A.can"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "Can I open the window? 에 대한 알맞은 허락의 대답은?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sure, you can.",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Yes, I can.",
+              "misconception": "A.can.meaning"
+            },
+            {
+              "id": "c",
+              "text": "Sure, you do."
+            }
+          ],
+          "explanation": "\"창문 열어도 돼요?\"라는 허락을 구하는 질문이라 \"물론, 열어도 돼\"라는 뜻의 Sure, you can.이 알맞아요. Yes, I can.은 \"나는 할 수 있어\"예요.",
+          "intent": "can의 허락 뜻을 대화 속에서 알아보는지 확인해요.",
+          "id": "F.E093",
+          "concept": "A.can"
+        },
+        {
+          "concepts": [
+            "C.conj_coord",
+            "X.imperative"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "Hurry up, ___ you will be late.",
+          "options": [
+            {
+              "id": "a",
+              "text": "or",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "and",
+              "misconception": "C.conj_coord.imperative_or"
+            },
+            {
+              "id": "c",
+              "text": "so"
+            }
+          ],
+          "explanation": "\"서둘러, 그렇지 않으면 늦을 거야\"라서 명령문 뒤에 or를 써요.",
+          "intent": "명령문 뒤 or(그렇지 않으면)의 뜻을 아는지 확인해요.",
+          "id": "F.E094",
+          "concept": "C.conj_coord"
+        },
+        {
+          "concepts": [
+            "T.3sg",
+            "X.question"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "___ your sister go to bed early?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Does",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Is",
+              "misconception": "T.present.be_with_verb"
+            },
+            {
+              "id": "c",
+              "text": "Do",
+              "misconception": "T.3sg.do_for_does"
+            }
+          ],
+          "explanation": "go는 일반동사, your sister는 3인칭 단수라 Does예요.",
+          "intent": "시제·수·의문문 규칙을 한꺼번에 적용하는지 확인해요.",
+          "id": "F.E095",
+          "concept": "T.3sg"
+        },
+        {
+          "concepts": [
+            "T.past",
+            "X.negative"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "I ___ my homework last night.",
+          "options": [
+            {
+              "id": "a",
+              "text": "didn't do",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "don't did",
+              "misconception": "X.negative.verb_form"
+            },
+            {
+              "id": "c",
+              "text": "didn't did",
+              "misconception": "T.past.did_past"
+            }
+          ],
+          "explanation": "과거 부정은 didn't + 동사원형 do예요.",
+          "intent": "과거 부정에서 did와 동사원형을 함께 쓰는지 확인해요.",
+          "id": "F.E096",
+          "concept": "T.past"
+        },
+        {
+          "concepts": [
+            "S.be_vs_verb",
+            "T.progressive"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "He ___ a book now.",
+          "options": [
+            {
+              "id": "a",
+              "text": "is reading",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "reading",
+              "misconception": "T.progressive.no_be"
+            },
+            {
+              "id": "c",
+              "text": "is read",
+              "misconception": "S.verb.with_be"
+            }
+          ],
+          "explanation": "지금 하는 중이라 is + reading이에요. be동사만 쓰고 -ing를 빼면 안 돼요.",
+          "intent": "be동사 + 일반동사(is read) 실수와 진행형을 구분하는지 확인해요.",
+          "id": "F.E097",
+          "concept": "S.be_vs_verb"
+        },
+        {
+          "concepts": [
+            "N.pronoun",
+            "T.3sg"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "___ likes ice cream very much.",
+          "options": [
+            {
+              "id": "a",
+              "text": "He",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Him",
+              "misconception": "N.pronoun.subject_object"
+            },
+            {
+              "id": "c",
+              "text": "His",
+              "misconception": "N.pronoun.possessive"
+            }
+          ],
+          "explanation": "문장 맨 앞 주어 자리라서 주격 He예요. 동사 likes의 -s도 He(3인칭 단수)와 맞아요.",
+          "intent": "주어 자리 대명사와 동사의 수가 맞는지 함께 확인해요.",
+          "id": "F.E098",
+          "concept": "N.pronoun"
+        },
+        {
+          "concepts": [
+            "N.plural",
+            "X.there"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "There are two ___ on the table.",
+          "options": [
+            {
+              "id": "a",
+              "text": "glasses",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "glass",
+              "misconception": "N.plural.missing"
+            },
+            {
+              "id": "c",
+              "text": "glasss",
+              "misconception": "N.plural.spelling"
+            }
+          ],
+          "explanation": "two라서 복수형이고, ss로 끝나는 명사는 -es를 붙여 glasses예요.",
+          "intent": "There are 뒤 복수 명사와 철자를 함께 확인해요.",
+          "id": "F.E099",
+          "concept": "N.plural"
+        },
+        {
+          "concepts": [
+            "D.adj",
+            "S.be"
+          ],
+          "level": "E",
+          "type": "mc",
+          "question": "The soup ___ hot.",
+          "options": [
+            {
+              "id": "a",
+              "text": "is",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "are",
+              "misconception": "S.be.agreement"
+            },
+            {
+              "id": "c",
+              "text": "(아무것도 쓰지 않음)",
+              "misconception": "S.be.missing"
+            }
+          ],
+          "explanation": "\"수프가 뜨겁다\"에는 be동사가 필요해요. 형용사 hot만으로는 동사가 될 수 없어요.",
+          "intent": "형용사 앞에 be동사를 빼먹지 않는지 확인해요.",
+          "id": "F.E100",
+          "concept": "D.adj"
+        }
+      ]
+    }
+  }
+}

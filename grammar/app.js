@@ -151,7 +151,8 @@
   function testBadge(key) {
     const r = testRecord(key);
     if (!r) return '';
-    return r.passed ? '<span class="badge good">종합 통과</span>' : `<span class="badge warn">최고 ${Math.round(r.best * 100)}점</span>`;
+    const label = key.startsWith('final.') ? '완성 통과' : '종합 통과';
+    return r.passed ? `<span class="badge good">${label}</span>` : `<span class="badge warn">최고 ${Math.round(r.best * 100)}점</span>`;
   }
 
   const areaOf = id => id.split('.')[0];
