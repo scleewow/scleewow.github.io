@@ -1217,8 +1217,7 @@
     const curArea = cur ? MAP.byId[cur] && MAP.byId[cur].area : (parts[0] === 'area' ? parts[1] : '');
     let html = `<div class="toc-panel" role="dialog" aria-label="전체 목차">
       <div class="toc-head"><strong>전체 목차</strong><button class="toc-close" aria-label="닫기">✕</button></div>
-      <a class="toc-home" href="#/">개념 지도</a>
-      ${finalData ? `<a class="toc-home" href="#/final/${state.level}">★ ${LEVELS[state.level]} 완성 문제</a>` : ''}`;
+      <a class="toc-home" href="#/">개념 지도</a>`;
     MAP.areas.forEach(a => {
       const list = MAP.concepts.filter(c => c.area === a.code);
       const good = list.filter(c => isReadyConcept(c.id) && statusOf(c.id) === 'good').length;
