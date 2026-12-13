@@ -325,3 +325,20 @@ body.toc-open { overflow: hidden; }
 @media (max-width: 560px) {
   .brand { display: none; }
 }
+
+/* 종합·완성 문제 */
+.solve, .intent, .related { margin-top: 8px; font-size: 14px; line-height: 1.6; }
+.solve b, .intent b { display: inline-block; margin-right: 6px; font-size: 12px; padding: 1px 8px; border-radius: 6px; }
+.solve b { background: var(--primary-soft); color: var(--primary); }
+.intent { color: var(--muted); }
+.intent b { background: #eef0f4; color: var(--text); }
+.related { font-size: 13px; }
+.test-card .btn, .final-card .btn { margin-top: 4px; }
+.final-levels { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.concept-score { list-style: none; margin: 0; padding: 0; }
+.concept-score li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.concept-score li:last-child { border-bottom: none; }
+.concept-score .name { flex: 1; min-width: 0; }
+.concept-score .score { font-weight: 700; color: var(--good); }
+.concept-score li.weak .score { color: var(--bad); }
+.toc li.toc-test .toc-name { font-weight: 700; color: var(--primary); }

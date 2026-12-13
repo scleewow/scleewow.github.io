@@ -20,6 +20,7 @@
     notes: {},      // conceptId -> 학생이 쓴 한 줄 정리
     review: {},     // questionId -> { box, due }
     mis: {},        // misconceptionId -> 틀린 횟수
+    tests: {},      // 'test.S' / 'final.M' -> { best, passed, attempts }
     llmUrl: '',
     llmModel: ''
   });
@@ -100,6 +101,59 @@
     await detectAreas();
     return AREAS.filter(a => a.ready).map(a => cache[a.code]);
   }
+  // 영역 종합 문제(data/test_<영역>.json)와 완성 문제(data/final.json): 파일이 없으면 메뉴에 안 보임
+  const testQ = {};      // 종합·완성 문제 id -> 문제
+  const testCache = {};  // 'S' -> 종합 문제 데이터 또는 null
+  function indexTestQuestions(list) {
+    list.forEach(q => { if (!q.concept) q.concept = q.concepts[0]; testQ[q.id] = q; });
+  }
+  async function loadTest(code) {
+    if (code in testCache) return testCache[code];
+    testCache[code] = await fetch(`data/test_${code}.json`).then(r => (r.ok ? r.json() : null)).catch(() => null);
+    if (testCache[code]) indexTestQuestions(testCache[code].questions);
+    return testCache[code];
+  }
+  let finalData;
+  async function loadFinal() {
+    if (finalData !== undefined) return finalData;
+    finalData = await fetch('data/final.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
+    if (finalData) Object.values(finalData.levels).forEach(lv => indexTestQuestions(lv.questions));
+    return finalData;
+  }
+  const loadAllTests = () => Promise.all([...AREAS.map(a => loadTest(a.code)), loadFinal()]);
+  // 개념 문제 → 종합·완성 문제 순서로 찾음
+  function getQ(qid) {
+    const a = cache[qid.split('.')[0]];
+    return (a && a.questionMap[qid]) || testQ[qid] || null;
+  }
+  const levelOK = lv => LEVEL_ORDER[lv] <= LEVEL_ORDER[state.level];
+  // 개념이 고르게 섞이도록 개념별로 돌아가며 뽑음
+  // 개념별로 돌아가며 뽑음
+  function spread(list, count) {
+    const groups = {};
+    shuffle(list).forEach(q => { (groups[q.concept] = groups[q.concept] || []).push(q); });
+    const keys = shuffle(Object.keys(groups));
+    const out = [];
+    while (out.length < count && keys.some(k => groups[k].length)) {
+      keys.forEach(k => { if (out.length < count && groups[k].length) out.push(groups[k].shift()); });
+    }
+    return out;
+  }
+  // 내 단계(prefer) 문제를 절반 이상 먼저 넣고, 나머지는 낮은 단계에서 골고루
+  function pickSpread(list, count, prefer) {
+    const own = prefer ? list.filter(q => q.level === prefer) : [];
+    const first = spread(own, Math.min(own.length, Math.ceil(count / 2)));
+    const rest = spread(list.filter(q => !first.includes(q)), count - first.length);
+    return shuffle([...first, ...rest]);
+  }
+  const PASS_RATIO = 0.8;
+  function testRecord(key) { return state.tests[key] || null; }
+  function testBadge(key) {
+    const r = testRecord(key);
+    if (!r) return '';
+    return r.passed ? '<span class="badge good">종합 통과</span>' : `<span class="badge warn">최고 ${Math.round(r.best * 100)}점</span>`;
+  }
+
   const areaOf = id => id.split('.')[0];
   const isReadyArea = code => AREAS.some(a => a.code === code && a.ready);
 
@@ -180,7 +234,7 @@
 
   // ---------- 첫 화면: 전체 개념 지도 ----------
   async function renderHome() {
-    await Promise.all([loadMap(), loadReadyAreas()]);
+    await Promise.all([loadMap(), loadReadyAreas(), loadAllTests()]);
     const due = dueReviews().length;
     const readyCount = MAP.concepts.filter(c => isReadyConcept(c.id)).length;
     let html = `<h1>개념 지도</h1>
@@ -191,6 +245,16 @@
         <p class="sub">전에 틀린 문제를 다시 풀어 개념을 단단하게 만들어요.</p>
         <a class="btn" href="#/review">복습 시작</a></div>`;
     }
+    if (finalData) {
+      html += `<div class="card final-card"><h3>완성 문제</h3>
+        <p class="sub">모든 영역을 섞어서 내 단계의 문법을 마지막으로 확인해요. 풀 때마다 문제가 새로 뽑혀요.</p>
+        <div class="final-levels">${['E', 'M', 'H'].map(lv => {
+          const d = finalData.levels[lv];
+          if (!d) return '';
+          const mine = lv === state.level;
+          return `<a class="btn ${mine ? '' : 'ghost'}" href="#/final/${lv}">${LEVELS[lv]} 완성 (${Math.min(d.count, d.questions.length)}문제)</a>${testBadge('final.' + lv)}`;
+        }).join('')}</div></div>`;
+    }
     html += `<div class="legend"><span><i class="dot good"></i>이해함</span><span><i class="dot warn"></i>흔들림</span>
       <span><i class="dot"></i>아직</span><span><i class="dot soon"></i>준비 중</span></div>`;
 
@@ -200,7 +264,7 @@
       const good = list.filter(c => isReadyConcept(c.id) && statusOf(c.id) === 'good').length;
       html += `<div class="card map-area ${ready ? '' : 'soon'}">
         <div class="area-head"><h2><a href="#/area/${a.code}">${esc(a.title)}</a></h2>
-          ${ready ? `<span class="badge good">이해함 ${good} / ${list.length}</span>` : '<span class="badge">준비 중</span>'}</div>
+          ${ready ? `<span class="badge good">이해함 ${good} / ${list.length}</span>${testBadge('test.' + a.code)}` : '<span class="badge">준비 중</span>'}</div>
         <p class="sub">${esc(a.desc)}</p>`;
       ['E', 'M', 'H'].forEach(band => {
         const items = list.filter(c => startBand(c.stages) === band);
@@ -218,7 +282,7 @@
 
   // ---------- 영역 화면: 한 영역의 학습 목록 ----------
   async function renderArea(code) {
-    await Promise.all([loadMap(), loadReadyAreas()]);
+    await Promise.all([loadMap(), loadReadyAreas(), loadTest(code)]);
     const meta = MAP.areas.find(a => a.code === code);
     if (!meta) { app.innerHTML = '<p>영역을 찾을 수 없어요.</p>'; return; }
     let html = `${crumbs([[meta.title]])}<h1>${esc(meta.title)}</h1>`;
@@ -235,6 +299,17 @@
           ${levelBadge(lv.lowest)}</a><a class="qlink" href="#/quiz/${esc(c.id)}">문제</a></li>`;
       });
       html += `</ul></div>`;
+      const t = testCache[code];
+      if (t) {
+        const mine = t.questions.filter(q => levelOK(q.level));
+        const n = Math.min(t.count || 15, mine.length);
+        html += `<div class="card test-card"><h3>${esc(meta.title)} 종합 문제 ${testBadge('test.' + code)}</h3>
+          <p class="sub">이 영역의 개념을 섞어서 "여기엔 어떤 문법이 맞을까?"를 스스로 골라 보는 문제예요. 문제마다 풀이와 출제 의도를 보여 줘요.
+          80점 이상이면 통과예요.</p>
+          ${n ? `<a class="btn" href="#/test/${esc(code)}">종합 문제 풀기 (${n}문제)</a>`
+              : `<p class="notice">이 영역의 종합 문제는 ${LEVELS[t.questions.map(q => q.level).sort((a, b) => LEVEL_ORDER[a] - LEVEL_ORDER[b])[0]]} 단계부터 있어요.</p>`}
+        </div>`;
+      }
     } else {
       html += `<p class="sub">${esc(meta.desc)}</p>
         <div class="notice">이 영역은 아직 준비 중이에요. 어떤 개념을 배우게 되는지 미리 볼 수 있어요.</div>
@@ -510,9 +585,28 @@
     renderQuestion();
   }
 
+  async function startTest(code) {
+    await Promise.all([loadMap(), loadReadyAreas()]);
+    const t = await loadTest(code);
+    if (!t) { app.innerHTML = '<p>종합 문제를 찾을 수 없어요.</p>'; return; }
+    const list = pickSpread(t.questions.filter(q => levelOK(q.level)), t.count || 15, state.level).map(q => q.id);
+    if (!list.length) { location.hash = '#/area/' + code; return; }
+    session = { mode: 'test', key: 'test.' + code, area: code, title: `${MAP.areaTitle[code]} 종합 문제`, list, idx: 0, answers: [] };
+    renderQuestion();
+  }
+  async function startFinal(lv) {
+    await Promise.all([loadMap(), loadReadyAreas()]);
+    const f = await loadFinal();
+    const d = f && f.levels[lv];
+    if (!d) { app.innerHTML = '<p>완성 문제를 찾을 수 없어요.</p>'; return; }
+    const list = pickSpread(d.questions, d.count).map(q => q.id);
+    session = { mode: 'final', key: 'final.' + lv, level: lv, title: `${LEVELS[lv]} 완성 문제`, list, idx: 0, answers: [] };
+    renderQuestion();
+  }
+
   async function startReview() {
-    await loadReadyAreas();
-    const list = shuffle(dueReviews().filter(qid => cache[areaOf(qid)] && cache[areaOf(qid)].questionMap[qid]));
+    await Promise.all([loadReadyAreas(), loadAllTests()]);
+    const list = shuffle(dueReviews().filter(qid => getQ(qid)));
     session = { mode: 'review', conceptId: null, list, idx: 0, answers: [] };
     if (!list.length) { renderReviewEmpty(); return; }
     renderQuestion();
@@ -520,10 +614,11 @@
 
   function renderQuestion() {
     const qid = session.list[session.idx];
-    const area = cache[areaOf(qid)];
-    const q = area.questionMap[qid];
+    const q = getQ(qid);
+    const area = cache[areaOf(q.concept)];
     const concept = area.conceptMap[q.concept];
-    const title = session.mode === 'review' ? '오답 복습' : esc(concept.name);
+    const mixed = session.mode === 'test' || session.mode === 'final';
+    const title = session.mode === 'review' ? '오답 복습' : mixed ? esc(session.title) : esc(concept.name);
     const typeLabel = q.type === 'order' ? '<span class="badge">문장 만들기</span>' : '';
 
     let body;
@@ -536,8 +631,13 @@
     }
 
     const qc = MAP && MAP.byId[q.concept];
-    app.innerHTML = `${session.mode === 'review' ? crumbs([['복습']])
-      : crumbs([[MAP.areaTitle[qc.area], '#/area/' + qc.area], [qc.name, '#/learn/' + q.concept], ['문제']])}
+    const where = session.mode === 'review' ? crumbs([['복습']])
+      : session.mode === 'test' ? crumbs([[MAP.areaTitle[session.area], '#/area/' + session.area], ['종합 문제']])
+      : session.mode === 'final' ? crumbs([['완성 문제']])
+      : crumbs([[MAP.areaTitle[qc.area], '#/area/' + qc.area], [qc.name, '#/learn/' + q.concept], ['문제']]);
+    // 종합·완성 문제는 어떤 개념인지 스스로 판단해야 하므로 답하기 전에는 개념 이름을 숨김
+    const conceptTag = mixed ? '<span class="badge">어떤 문법일까요?</span>' : `<span class="badge">${esc(concept.name)}</span>`;
+    app.innerHTML = `${where}
       <div class="title-row"><h1>${title}</h1>
         <button class="btn small ghost" id="restart" ${session.idx === 0 && !session.answers.length ? 'disabled' : ''}>처음부터 다시 풀기</button></div>
       <div class="stepbar">
@@ -549,7 +649,7 @@
         <button class="btn" id="next" disabled>${session.idx + 1 < session.list.length ? '다음 문제' : '결과 보기'}</button>
       </div>
       <div class="card">
-        <div class="q-meta">${levelBadge(q.level)}<span class="badge">${esc(concept.name)}</span>${typeLabel}</div>
+        <div class="q-meta">${levelBadge(q.level)}${conceptTag}${typeLabel}</div>
         <div class="question">${esc(q.question)}</div>
         ${body}
         <div id="fb"></div>
@@ -628,7 +728,14 @@
     }
 
     const head = ok ? (session.retrying ? '이번엔 맞았어요!' : '맞았어요!') : '아쉬워요.';
-    let fb = `<div class="feedback ${ok ? 'good' : 'bad'}"><strong>${head}</strong> ${esc(q.explanation)}${extraHtml}`;
+    let fb = `<div class="feedback ${ok ? 'good' : 'bad'}"><strong>${head}</strong> ${q.intent ? '' : esc(q.explanation)}${extraHtml}`;
+    if (q.intent) {
+      const links = (q.concepts || [q.concept]).map(cid => MAP && MAP.byId[cid]
+        ? `<a href="#/learn/${esc(cid)}">${esc(MAP.byId[cid].name)}</a>` : '').filter(Boolean).join(', ');
+      fb += `<div class="solve"><b>풀이</b> ${esc(q.explanation)}</div>
+        <div class="intent"><b>출제 의도</b> ${esc(q.intent)}</div>
+        ${links ? `<div class="related">관련 개념: ${links}</div>` : ''}`;
+    }
     if (mis) {
       fb += `<div class="mis">헷갈린 부분: ${esc(mis.desc)}<br>
         <span class="wrong-ex">${esc(mis.wrong)}</span> → <span class="right-ex">${esc(mis.right)}</span></div>`;
@@ -694,6 +801,34 @@
           ? '<p>개념이 잘 잡혔어요. 마지막으로 내 말로 정리해 보세요.</p>'
           : '<p>틀린 문제는 내일 복습 목록에 들어가요. 아래 헷갈린 부분을 확인하고 개념을 한 번 더 봐요.</p>'}
         </div>`;
+    } else if (session.mode === 'test' || session.mode === 'final') {
+      const prev = state.tests[session.key] || { best: 0, passed: false, attempts: 0 };
+      const passed = ratio >= PASS_RATIO;
+      state.tests[session.key] = { best: Math.max(prev.best, ratio), passed: prev.passed || passed, attempts: prev.attempts + 1 };
+      save();
+      const back = session.mode === 'test' ? [[MAP.areaTitle[session.area], '#/area/' + session.area], ['종합 결과']] : [['완성 결과']];
+      html += `${crumbs(back)}<h1>${esc(session.title)} 결과</h1>
+        <div class="card"><div class="result-score">${correct} / ${total}</div>
+        <p>${passed ? '통과했어요! 개념끼리 헷갈리지 않고 잘 골라냈어요.'
+          : `80점(${Math.ceil(total * PASS_RATIO)}문제) 이상이면 통과예요. 아래 약한 개념을 다시 보고 도전해요.`}</p>
+        <p class="hint">틀린 문제는 내일 복습 목록에 들어가요.</p></div>`;
+      // 개념별로 맞힌 수 → 틀린 개념을 먼저 보여 줌
+      const byC = {};
+      session.answers.forEach(a => {
+        const q = getQ(a.qid);
+        (q.concepts || [q.concept]).forEach(cid => {
+          byC[cid] = byC[cid] || { ok: 0, n: 0 };
+          byC[cid].n++; if (a.correct) byC[cid].ok++;
+        });
+      });
+      const rows = Object.entries(byC).sort((x, y) => (x[1].ok / x[1].n) - (y[1].ok / y[1].n));
+      html += `<div class="card"><h3>개념별 결과</h3><ul class="concept-score">${rows.map(([cid, r]) => {
+        const c = MAP.byId[cid];
+        const weak = r.ok < r.n;
+        return `<li class="${weak ? 'weak' : ''}"><span class="name">${esc(c ? c.name : cid)}</span>
+          <span class="score">${r.ok} / ${r.n}</span>
+          ${weak ? `<a class="qlink" href="#/learn/${esc(cid)}">개념 보기</a>` : ''}</li>`;
+      }).join('')}</ul></div>`;
     } else {
       html += `${crumbs([['복습 결과']])}<h1>복습 결과</h1>
         <div class="card"><div class="result-score">${correct} / ${total}</div>
@@ -707,6 +842,14 @@
       }).join('')}</ul></div>`;
     }
 
+    if (session.mode === 'test') {
+      html += `<div class="btn-row"><a class="btn ghost" href="#/area/${esc(session.area)}">영역으로</a>
+        <a class="btn" href="#/test/${esc(session.area)}">새 문제로 다시 풀기</a></div>`;
+    }
+    if (session.mode === 'final') {
+      html += `<div class="btn-row"><a class="btn ghost" href="#/">개념 지도</a>
+        <a class="btn" href="#/final/${esc(session.level)}">새 문제로 다시 풀기</a></div>`;
+    }
     if (session.mode === 'quiz') {
       html += renderSummaryBox(session.conceptId);
       html += `<div class="btn-row">
@@ -1025,6 +1168,8 @@
         case 'learn': await renderLearn(decodeURIComponent(parts[1]), parseInt(parts[2] || '0', 10)); break;
         case 'quiz': await startQuiz(decodeURIComponent(parts[1])); break;
         case 'review': await startReview(); break;
+        case 'test': await startTest(decodeURIComponent(parts[1])); break;
+        case 'final': await startFinal(LEVELS[parts[1]] ? parts[1] : state.level); break;
         case 'notes': await renderNotes(); break;
         case 'settings': renderSettings(); break;
         default: await renderHome();
@@ -1046,13 +1191,14 @@
     return '';
   }
   async function openToc() {
-    await Promise.all([loadMap(), loadReadyAreas()]);
+    await Promise.all([loadMap(), loadReadyAreas(), loadAllTests()]);
     const cur = currentConceptId();
     const parts = (location.hash.replace(/^#\/?/, '') || '').split('/');
     const curArea = cur ? MAP.byId[cur] && MAP.byId[cur].area : (parts[0] === 'area' ? parts[1] : '');
     let html = `<div class="toc-panel" role="dialog" aria-label="전체 목차">
       <div class="toc-head"><strong>전체 목차</strong><button class="toc-close" aria-label="닫기">✕</button></div>
-      <a class="toc-home" href="#/">개념 지도</a>`;
+      <a class="toc-home" href="#/">개념 지도</a>
+      ${finalData ? `<a class="toc-home" href="#/final/${state.level}">★ ${LEVELS[state.level]} 완성 문제</a>` : ''}`;
     MAP.areas.forEach(a => {
       const list = MAP.concepts.filter(c => c.area === a.code);
       const good = list.filter(c => isReadyConcept(c.id) && statusOf(c.id) === 'good').length;
@@ -1063,7 +1209,7 @@
           return `<li class="${c.id === cur ? 'current' : ''}">
             <a class="toc-name" href="${esc(conceptHref(c.id))}"><i class="dot ${ready ? (st === 'none' ? '' : st) : 'soon'}"></i>${esc(c.name)}</a>
             ${ready ? `<a class="qlink" href="#/quiz/${esc(c.id)}">문제</a>` : ''}</li>`;
-        }).join('')}</ul></details>`;
+        }).join('')}${testCache[a.code] ? `<li class="toc-test"><a class="toc-name" href="#/test/${a.code}">★ ${esc(a.title)} 종합 문제</a>${testBadge('test.' + a.code)}</li>` : ''}</ul></details>`;
     });
     html += `</div>`;
     toc.innerHTML = html;

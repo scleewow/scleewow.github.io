@@ -1,0 +1,715 @@
+{
+  "area": "S",
+  "title": "문장의 뼈대 종합",
+  "count": 15,
+  "questions": [
+    {
+      "concepts": [
+        "S.be_vs_verb",
+        "S.be"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "She ___ my best friend.",
+      "options": [
+        {
+          "id": "a",
+          "text": "is",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "does",
+          "misconception": "S.be_vs_verb.do_with_be"
+        },
+        {
+          "id": "c",
+          "text": "likes"
+        }
+      ],
+      "explanation": "my best friend(명사)가 주어 She가 누구인지 설명해요. \"~이다\"를 나타내는 be동사 is가 필요해요.",
+      "intent": "be동사(~이다)와 일반동사(동작)를 문장 뜻으로 구분할 수 있는지 확인해요.",
+      "id": "S.T01",
+      "concept": "S.be_vs_verb"
+    },
+    {
+      "concepts": [
+        "S.be_vs_verb",
+        "S.verb"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "He ___ soccer every day.",
+      "options": [
+        {
+          "id": "a",
+          "text": "plays",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "is",
+          "misconception": "S.be_vs_verb.be_with_verb"
+        },
+        {
+          "id": "c",
+          "text": "is play",
+          "misconception": "S.verb.with_be"
+        }
+      ],
+      "explanation": "soccer를 \"하는\" 동작이 필요하니 일반동사 play예요. 주어 He가 3인칭 단수라 plays가 돼요.",
+      "intent": "동작을 말할 때 be동사를 함께 쓰는 실수(is play)를 하지 않는지 확인해요.",
+      "id": "S.T02",
+      "concept": "S.be_vs_verb"
+    },
+    {
+      "concepts": [
+        "S.be_vs_verb"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "I ___ hungry now.",
+      "options": [
+        {
+          "id": "a",
+          "text": "am not",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "don't",
+          "misconception": "S.be_vs_verb.do_with_be"
+        },
+        {
+          "id": "c",
+          "text": "not"
+        }
+      ],
+      "explanation": "hungry는 상태를 나타내는 형용사라 be동사 문장이에요. be동사 부정은 am 뒤에 not을 붙여요.",
+      "intent": "be동사 문장과 일반동사 문장의 부정 방법이 다르다는 것을 아는지 확인해요.",
+      "id": "S.T03",
+      "concept": "S.be_vs_verb"
+    },
+    {
+      "concepts": [
+        "S.be_vs_verb"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "They ___ like carrots.",
+      "options": [
+        {
+          "id": "a",
+          "text": "don't",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "aren't",
+          "misconception": "S.be_vs_verb.not_with_verb"
+        },
+        {
+          "id": "c",
+          "text": "isn't",
+          "misconception": "S.be_vs_verb.not_with_verb"
+        }
+      ],
+      "explanation": "like는 일반동사예요. 일반동사 부정은 don't + 동사원형이에요.",
+      "intent": "바로 앞 문제와 짝이에요. 동사 종류를 보고 not을 붙일지 don't를 쓸지 고르는지 확인해요.",
+      "id": "S.T04",
+      "concept": "S.be_vs_verb"
+    },
+    {
+      "concepts": [
+        "S.sv"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "문장에서 주어와 동사를 바르게 찾은 것은? My little brother sleeps in the afternoon.",
+      "options": [
+        {
+          "id": "a",
+          "text": "주어: My little brother / 동사: sleeps",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "주어: brother / 동사: afternoon",
+          "misconception": "S.sv.subject_verb"
+        },
+        {
+          "id": "c",
+          "text": "주어: My / 동사: little",
+          "misconception": "S.sv.subject_verb"
+        }
+      ],
+      "explanation": "\"누가\"에 해당하는 덩어리는 My little brother, \"한다\"에 해당하는 말은 sleeps예요. in the afternoon은 때를 덧붙이는 말이에요.",
+      "intent": "꾸미는 말이 붙은 주어를 한 덩어리로 보고 동사를 찾아내는지 확인해요.",
+      "id": "S.T05",
+      "concept": "S.sv"
+    },
+    {
+      "concepts": [
+        "S.sv"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "영어 문장으로 바른 것은? (나는 사과를 좋아한다)",
+      "options": [
+        {
+          "id": "a",
+          "text": "I like apples.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "I apples like.",
+          "misconception": "S.sv.korean_order"
+        },
+        {
+          "id": "c",
+          "text": "Like apples.",
+          "misconception": "S.sv.no_subject"
+        }
+      ],
+      "explanation": "영어는 \"주어 + 동사 + 목적어\" 순서예요. 한국어처럼 동사를 맨 끝에 두지 않고, 주어도 빼지 않아요.",
+      "intent": "한국어 어순을 그대로 옮기거나 주어를 빼는 습관이 남아 있는지 확인해요.",
+      "id": "S.T06",
+      "concept": "S.sv"
+    },
+    {
+      "concepts": [
+        "S.pos",
+        "S.be"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "The cat is ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "cute",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "cutely",
+          "misconception": "S.pos.adj_adv"
+        },
+        {
+          "id": "c",
+          "text": "cuteness is"
+        }
+      ],
+      "explanation": "be동사 뒤에서 주어의 상태를 설명하는 자리에는 형용사(cute)가 와요. cutely는 부사예요.",
+      "intent": "품사(형용사·부사)와 be동사 뒤 자리를 연결해서 생각하는지 확인해요.",
+      "id": "S.T07",
+      "concept": "S.pos"
+    },
+    {
+      "concepts": [
+        "S.be",
+        "S.sv"
+      ],
+      "level": "E",
+      "type": "order",
+      "question": "단어를 배열해 문장을 만드세요: 우리 엄마는 선생님이다.",
+      "tokens": [
+        "My mom",
+        "is",
+        "a teacher."
+      ],
+      "answer": [
+        "My mom",
+        "is",
+        "a teacher."
+      ],
+      "explanation": "주어 My mom 다음에 be동사 is, 그 뒤에 주어가 누구인지 설명하는 a teacher가 와요.",
+      "intent": "\"주어 + be동사 + 설명\" 뼈대로 문장을 직접 만들 수 있는지 확인해요.",
+      "id": "S.T08",
+      "concept": "S.be"
+    },
+    {
+      "concepts": [
+        "S.verb",
+        "S.sv"
+      ],
+      "level": "E",
+      "type": "order",
+      "question": "단어를 배열해 문장을 만드세요: 그는 매일 아침 우유를 마신다.",
+      "tokens": [
+        "He",
+        "drinks",
+        "milk",
+        "every morning."
+      ],
+      "answer": [
+        "He",
+        "drinks",
+        "milk",
+        "every morning."
+      ],
+      "explanation": "주어 He, 동사 drinks(3인칭 단수), 무엇을 마시는지 milk, 마지막에 때를 나타내는 every morning이 와요.",
+      "intent": "일반동사 문장의 순서(주어 → 동사 → 목적어 → 때)를 지킬 수 있는지 확인해요.",
+      "id": "S.T09",
+      "concept": "S.verb"
+    },
+    {
+      "concepts": [
+        "S.form1_2",
+        "S.form3"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "The soup smells ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "good",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "well",
+          "misconception": "S.form1_2.adverb_complement"
+        },
+        {
+          "id": "c",
+          "text": "goodly"
+        }
+      ],
+      "explanation": "smell은 여기서 \"~한 냄새가 나다\"라는 2형식 동사예요. 주어(수프)의 상태를 설명하는 보어 자리라 형용사 good이 와요.",
+      "intent": "감각동사 뒤 보어 자리에 부사를 넣는 실수를 하지 않는지, 2형식을 알아보는지 확인해요.",
+      "id": "S.T10",
+      "concept": "S.form1_2"
+    },
+    {
+      "concepts": [
+        "S.form1_2"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "She looks ___ a movie star.",
+      "options": [
+        {
+          "id": "a",
+          "text": "like",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "(아무것도 쓰지 않음)",
+          "misconception": "S.form1_2.look_like"
+        },
+        {
+          "id": "c",
+          "text": "as"
+        }
+      ],
+      "explanation": "look 뒤에 형용사가 오면 바로 쓰지만, 명사(a movie star)가 오면 like가 필요해요. \"영화배우처럼 보인다\"예요.",
+      "intent": "look + 형용사와 look like + 명사를 구분하는지 확인해요.",
+      "id": "S.T11",
+      "concept": "S.form1_2"
+    },
+    {
+      "concepts": [
+        "S.form3"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "We discussed ___ yesterday.",
+      "options": [
+        {
+          "id": "a",
+          "text": "the plan",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "about the plan",
+          "misconception": "S.form3.extra_prep"
+        },
+        {
+          "id": "c",
+          "text": "on the plan",
+          "misconception": "S.form3.extra_prep"
+        }
+      ],
+      "explanation": "discuss는 바로 목적어를 받는 3형식 동사라 전치사 없이 discuss the plan이에요.",
+      "intent": "한국어 \"~에 대해\"에 끌려 3형식 동사 뒤에 전치사를 넣는 실수를 점검해요.",
+      "id": "S.T12",
+      "concept": "S.form3"
+    },
+    {
+      "concepts": [
+        "S.form4",
+        "S.form3"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "He gave me a book. 과 같은 뜻의 문장은?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He gave a book to me.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "He gave a book for me.",
+          "misconception": "S.form4.prep_choice"
+        },
+        {
+          "id": "c",
+          "text": "He gave to me a book.",
+          "misconception": "S.form4.order"
+        }
+      ],
+      "explanation": "4형식을 3형식으로 바꾸면 \"사물 + to + 사람\"이에요. give는 to를 써요.",
+      "intent": "4형식과 3형식이 같은 뜻이라는 것과, 바꿀 때 쓰는 전치사를 아는지 확인해요.",
+      "id": "S.T13",
+      "concept": "S.form4"
+    },
+    {
+      "concepts": [
+        "S.form4"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "Mom made a cake ___ me.",
+      "options": [
+        {
+          "id": "a",
+          "text": "for",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "to",
+          "misconception": "S.form4.prep_choice"
+        },
+        {
+          "id": "c",
+          "text": "of"
+        }
+      ],
+      "explanation": "make, buy, cook처럼 \"~를 위해 해 주는\" 동사는 3형식으로 바꿀 때 for를 써요.",
+      "intent": "give류(to)와 make류(for)를 구분하는지 확인해요.",
+      "id": "S.T14",
+      "concept": "S.form4"
+    },
+    {
+      "concepts": [
+        "S.form5",
+        "S.form4"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "5형식 문장은?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The news made me happy.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Mom made me a sandwich.",
+          "misconception": "S.form5.vs_form4"
+        },
+        {
+          "id": "c",
+          "text": "I made a mistake."
+        }
+      ],
+      "explanation": "me = happy (내가 행복한 상태)라서 목적어와 보어 관계예요. Mom made me a sandwich는 me ≠ sandwich라 4형식이에요.",
+      "intent": "같은 make라도 뒤의 두 말이 \"같은 관계(5형식)\"인지 \"받는 사람과 물건(4형식)\"인지 구분하는지 확인해요.",
+      "id": "S.T15",
+      "concept": "S.form5"
+    },
+    {
+      "concepts": [
+        "S.form5"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "Please keep the room ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "clean",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "cleanly",
+          "misconception": "S.form5.adverb"
+        },
+        {
+          "id": "c",
+          "text": "to cleaning"
+        }
+      ],
+      "explanation": "목적어 the room의 상태를 설명하는 목적격 보어 자리라 형용사 clean이에요.",
+      "intent": "목적격 보어 자리에 부사를 넣는 실수를 하지 않는지 확인해요.",
+      "id": "S.T16",
+      "concept": "S.form5"
+    },
+    {
+      "concepts": [
+        "S.component",
+        "S.pos"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "My father is a doctor. 에서 a doctor의 문장 성분은?",
+      "options": [
+        {
+          "id": "a",
+          "text": "보어",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "목적어",
+          "misconception": "S.component.object_complement"
+        },
+        {
+          "id": "c",
+          "text": "수식어",
+          "misconception": "S.component.modifier"
+        }
+      ],
+      "explanation": "a doctor는 주어 My father가 누구인지 설명해요(아버지 = 의사). 그래서 보어예요. 목적어는 동작을 받는 대상이에요.",
+      "intent": "품사(명사)와 문장 성분(보어)을 따로 생각할 수 있는지, 보어와 목적어를 구분하는지 확인해요.",
+      "id": "S.T17",
+      "concept": "S.component"
+    },
+    {
+      "concepts": [
+        "S.component"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I met Tom at the park. 에서 at the park의 역할은?",
+      "options": [
+        {
+          "id": "a",
+          "text": "수식어 (빼도 문장이 된다)",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "목적어",
+          "misconception": "S.component.modifier"
+        },
+        {
+          "id": "c",
+          "text": "보어",
+          "misconception": "S.component.object_complement"
+        }
+      ],
+      "explanation": "at the park를 빼도 I met Tom.이라는 완전한 문장이에요. 장소를 덧붙이는 수식어예요.",
+      "intent": "빼도 되는 말(수식어)과 꼭 필요한 말(뼈대)을 가려내는지 확인해요.",
+      "id": "S.T18",
+      "concept": "S.component"
+    },
+    {
+      "concepts": [
+        "S.pos",
+        "S.form1_2"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I water the plants every day. 에서 water의 품사는?",
+      "options": [
+        {
+          "id": "a",
+          "text": "동사 (물을 주다)",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "명사 (물)",
+          "misconception": "S.pos.fixed"
+        },
+        {
+          "id": "c",
+          "text": "형용사"
+        }
+      ],
+      "explanation": "주어 I 바로 뒤, 동사 자리에 있으니 \"물을 주다\"라는 동사예요. 영어 단어는 문장 속 자리로 품사가 정해져요.",
+      "intent": "단어의 품사가 고정돼 있다고 생각하지 않고 자리로 판단하는지 확인해요.",
+      "id": "S.T19",
+      "concept": "S.pos"
+    },
+    {
+      "concepts": [
+        "S.form1_2",
+        "S.form3"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "1형식 문장은?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The baby is sleeping on the bed.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The baby likes milk."
+        },
+        {
+          "id": "c",
+          "text": "The baby looks happy."
+        }
+      ],
+      "explanation": "1형식은 주어 + 동사만으로 완전해요. on the bed는 수식어예요. likes milk는 목적어가 있어서 3형식, looks happy는 보어가 있어서 2형식이에요.",
+      "intent": "수식어를 걷어 내고 뼈대만 보고 문장 형식을 판단하는지 확인해요.",
+      "id": "S.T20",
+      "concept": "S.form1_2"
+    },
+    {
+      "concepts": [
+        "S.form4",
+        "S.component"
+      ],
+      "level": "M",
+      "type": "order",
+      "question": "단어를 배열해 문장을 만드세요: 선생님은 우리에게 재미있는 이야기를 해 주셨다.",
+      "tokens": [
+        "The teacher",
+        "told",
+        "us",
+        "a funny story."
+      ],
+      "answer": [
+        "The teacher",
+        "told",
+        "us",
+        "a funny story."
+      ],
+      "explanation": "4형식은 \"주어 + 동사 + 사람(간접목적어) + 물건(직접목적어)\" 순서예요. 사람이 먼저 와요.",
+      "intent": "4형식의 두 목적어 순서를 직접 배열해 보며 익혔는지 확인해요.",
+      "id": "S.T21",
+      "concept": "S.form4"
+    },
+    {
+      "concepts": [
+        "S.parse",
+        "S.component"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "The girl with the red bag ___ my sister.",
+      "options": [
+        {
+          "id": "a",
+          "text": "is",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "are",
+          "misconception": "S.parse.nearest_noun"
+        },
+        {
+          "id": "c",
+          "text": "being",
+          "misconception": "S.parse.ing_verb"
+        }
+      ],
+      "explanation": "주어의 핵심은 the girl이에요. with the red bag은 꾸미는 말이라, 동사는 girl(단수)에 맞춰 is예요.",
+      "intent": "꾸미는 말을 걷어 내고 진짜 주어를 찾는지, 동사 바로 앞 명사(bag)에 끌리지 않는지 확인해요.",
+      "id": "S.T22",
+      "concept": "S.parse"
+    },
+    {
+      "concepts": [
+        "S.parse"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "The books on the shelf near the window ___ very old.",
+      "options": [
+        {
+          "id": "a",
+          "text": "are",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "is",
+          "misconception": "S.parse.nearest_noun"
+        },
+        {
+          "id": "c",
+          "text": "being",
+          "misconception": "S.parse.ing_verb"
+        }
+      ],
+      "explanation": "진짜 주어는 The books(복수)예요. on the shelf near the window는 모두 꾸미는 말이에요.",
+      "intent": "꾸미는 말이 길게 이어져도 처음 나온 핵심 명사를 주어로 잡는지 확인해요.",
+      "id": "S.T23",
+      "concept": "S.parse"
+    },
+    {
+      "concepts": [
+        "S.parse",
+        "S.form5"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "Reading books in bed every night makes my eyes tired. 의 문장 형식은?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5형식 (my eyes = tired)",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "3형식"
+        },
+        {
+          "id": "c",
+          "text": "2형식"
+        }
+      ],
+      "explanation": "주어는 Reading books in bed every night(긴 덩어리), 동사 makes, 목적어 my eyes, 목적격 보어 tired예요. 눈이 피곤한 상태라 5형식이에요.",
+      "intent": "긴 주어 덩어리를 하나로 묶고, 그 뒤 뼈대로 문장 형식을 판단하는지 확인해요.",
+      "id": "S.T24",
+      "concept": "S.parse"
+    },
+    {
+      "concepts": [
+        "S.parse"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "The man standing next to my father is our new coach. 에서 문장의 진짜 동사는?",
+      "options": [
+        {
+          "id": "a",
+          "text": "is",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "standing",
+          "misconception": "S.parse.ing_verb"
+        },
+        {
+          "id": "c",
+          "text": "is our"
+        }
+      ],
+      "explanation": "standing next to my father는 the man을 꾸미는 말이에요. -ing만으로는 동사가 될 수 없고, 진짜 동사는 is예요.",
+      "intent": "-ing 형태를 동사로 착각하지 않고 문장의 진짜 동사를 찾는지 확인해요.",
+      "id": "S.T25",
+      "concept": "S.parse"
+    }
+  ]
+}
