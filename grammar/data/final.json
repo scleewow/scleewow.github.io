@@ -5619,6 +5619,2810 @@
           "concept": "X.exclamation"
         }
       ]
+    },
+    "H": {
+      "count": 30,
+      "questions": [
+        {
+          "concepts": [
+            "S.parse"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "The key to the doors ___ on the table.",
+          "options": [
+            {
+              "id": "a",
+              "text": "is",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "are",
+              "misconception": "S.parse.nearest_noun"
+            },
+            {
+              "id": "c",
+              "text": "being",
+              "misconception": "S.parse.ing_verb"
+            }
+          ],
+          "explanation": "진짜 주어는 The key(단수)예요. to the doors는 key를 꾸미는 말이라 동사는 is예요.",
+          "intent": "동사 바로 앞의 복수 명사(doors)에 끌리지 않고 핵심 주어를 찾는지 확인해요.",
+          "id": "F.H001",
+          "concept": "S.parse"
+        },
+        {
+          "concepts": [
+            "S.parse"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "The students who live near the school ___ to school.",
+          "options": [
+            {
+              "id": "a",
+              "text": "walk",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "walks",
+              "misconception": "S.parse.nearest_noun"
+            },
+            {
+              "id": "c",
+              "text": "walking",
+              "misconception": "S.parse.ing_verb"
+            }
+          ],
+          "explanation": "주어 The students(복수)를 who live near the school이 꾸미고 있어요. 진짜 동사는 walk예요.",
+          "intent": "관계절이 낀 긴 주어에서 진짜 주어와 동사를 짝짓는지 확인해요.",
+          "id": "F.H002",
+          "concept": "S.parse"
+        },
+        {
+          "concepts": [
+            "S.parse"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "What I need most right now is a long vacation. 의 주어는?",
+          "options": [
+            {
+              "id": "a",
+              "text": "What I need most right now",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "I",
+              "misconception": "S.parse.modifier_verb"
+            },
+            {
+              "id": "c",
+              "text": "a long vacation"
+            }
+          ],
+          "explanation": "What I need most right now(내가 지금 가장 필요한 것) 전체가 하나의 명사 덩어리로 주어예요. 동사는 is예요.",
+          "intent": "절 전체가 주어가 되는 긴 문장의 뼈대를 찾는지 확인해요.",
+          "id": "F.H003",
+          "concept": "S.parse"
+        },
+        {
+          "concepts": [
+            "S.parse"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "The man sitting next to the window looks tired. 에서 문장의 진짜 동사는?",
+          "options": [
+            {
+              "id": "a",
+              "text": "looks",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "sitting",
+              "misconception": "S.parse.ing_verb"
+            },
+            {
+              "id": "c",
+              "text": "tired"
+            }
+          ],
+          "explanation": "sitting next to the window는 the man을 꾸미는 분사구예요. 진짜 동사는 looks예요.",
+          "intent": "-ing 형태를 동사로 착각하지 않는지 확인해요.",
+          "id": "F.H004",
+          "concept": "S.parse"
+        },
+        {
+          "concepts": [
+            "S.parse"
+          ],
+          "level": "H",
+          "type": "order",
+          "question": "단어를 배열해 문장을 만드세요: 안경을 쓴 그 여자는 우리 선생님이다.",
+          "tokens": [
+            "The woman",
+            "with glasses",
+            "is",
+            "our teacher."
+          ],
+          "answer": [
+            "The woman",
+            "with glasses",
+            "is",
+            "our teacher."
+          ],
+          "explanation": "주어 The woman 뒤에 꾸미는 말 with glasses가 붙고, 그다음 진짜 동사 is가 와요.",
+          "intent": "꾸미는 말이 붙은 긴 주어로 문장을 직접 만드는지 확인해요.",
+          "id": "F.H005",
+          "concept": "S.parse"
+        },
+        {
+          "concepts": [
+            "T.perfect"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "I ___ this movie three times so far.",
+          "options": [
+            {
+              "id": "a",
+              "text": "have seen",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "saw",
+              "misconception": "T.perfect.past_for_continuation"
+            },
+            {
+              "id": "c",
+              "text": "have saw",
+              "misconception": "T.pp_form.past_for_pp"
+            }
+          ],
+          "explanation": "so far(지금까지)는 현재완료 신호예요. see의 p.p.는 seen이에요.",
+          "intent": "현재완료의 경험 용법과 신호어를 아는지 확인해요.",
+          "id": "F.H006",
+          "concept": "T.perfect"
+        },
+        {
+          "concepts": [
+            "T.perfect"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "He ___ in Busan since he was ten.",
+          "options": [
+            {
+              "id": "a",
+              "text": "has lived",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "lived",
+              "misconception": "T.perfect.past_for_continuation"
+            },
+            {
+              "id": "c",
+              "text": "has lived for",
+              "misconception": "T.perfect.since_for"
+            }
+          ],
+          "explanation": "열 살 때부터 지금까지 계속 살고 있으니 현재완료 has lived예요. since 뒤에는 시작 시점(절)이 와요.",
+          "intent": "since + 과거 시점절과 현재완료 계속 용법을 아는지 확인해요.",
+          "id": "F.H007",
+          "concept": "T.perfect"
+        },
+        {
+          "concepts": [
+            "T.past_perfect"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "She realized that she ___ her wallet at home.",
+          "options": [
+            {
+              "id": "a",
+              "text": "had left",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "has left",
+              "misconception": "T.past_perfect.present_perfect"
+            },
+            {
+              "id": "c",
+              "text": "leaves"
+            }
+          ],
+          "explanation": "알아차린(realized) 과거보다 지갑을 두고 온 게 더 먼저라 과거완료예요.",
+          "intent": "과거 기준점보다 앞선 일에 과거완료를 쓰는지 확인해요.",
+          "id": "F.H008",
+          "concept": "T.past_perfect"
+        },
+        {
+          "concepts": [
+            "T.past_perfect"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "I didn't recognize him because I ___ him for years.",
+          "options": [
+            {
+              "id": "a",
+              "text": "hadn't seen",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "haven't seen",
+              "misconception": "T.past_perfect.present_perfect"
+            },
+            {
+              "id": "c",
+              "text": "didn't see",
+              "misconception": "T.past_perfect.no_reference"
+            }
+          ],
+          "explanation": "못 알아본 과거 시점까지 몇 년 동안 못 봤던 거라 과거완료 부정 hadn't seen이에요.",
+          "intent": "과거 기준점까지의 계속을 과거완료로 나타내는지 확인해요.",
+          "id": "F.H009",
+          "concept": "T.past_perfect"
+        },
+        {
+          "concepts": [
+            "T.past_perfect"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "두 일 중 먼저 일어난 일은? When I got to the station, the train had left.",
+          "options": [
+            {
+              "id": "a",
+              "text": "기차가 떠난 일",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "내가 역에 도착한 일",
+              "misconception": "T.past_perfect.order"
+            },
+            {
+              "id": "c",
+              "text": "둘이 동시에 일어났다"
+            }
+          ],
+          "explanation": "had left(과거완료)가 쓰인 쪽이 더 먼저 일어난 일이에요. 내가 도착했을 때 기차는 이미 떠난 상태였어요.",
+          "intent": "과거완료로 사건의 순서를 읽어 내는지 확인해요.",
+          "id": "F.H010",
+          "concept": "T.past_perfect"
+        },
+        {
+          "concepts": [
+            "T.perf_prog"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "It ___ since this morning, so the roads are wet.",
+          "options": [
+            {
+              "id": "a",
+              "text": "has been raining",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "is raining",
+              "misconception": "T.perf_prog.progressive_for_duration"
+            },
+            {
+              "id": "c",
+              "text": "has been rained",
+              "misconception": "T.perf_prog.form"
+            }
+          ],
+          "explanation": "아침부터 지금까지 계속 오고 있는 비라 현재완료진행 has been -ing예요.",
+          "intent": "지금까지 이어지는 동작에 완료진행을 쓰는지 확인해요.",
+          "id": "F.H011",
+          "concept": "T.perf_prog"
+        },
+        {
+          "concepts": [
+            "T.perf_prog"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "We ___ each other since we were kids.",
+          "options": [
+            {
+              "id": "a",
+              "text": "have known",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "have been knowing",
+              "misconception": "T.perf_prog.stative"
+            },
+            {
+              "id": "c",
+              "text": "are knowing",
+              "misconception": "T.perf_prog.stative"
+            }
+          ],
+          "explanation": "know는 상태동사라 진행형을 쓰지 않아요. 계속의 뜻이어도 현재완료 have known이에요.",
+          "intent": "상태동사는 완료진행 대신 현재완료를 쓰는지 확인해요.",
+          "id": "F.H012",
+          "concept": "T.perf_prog"
+        },
+        {
+          "concepts": [
+            "T.perf_prog",
+            "T.perfect"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "She ___ three books this month.",
+          "options": [
+            {
+              "id": "a",
+              "text": "has written",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "has been writing",
+              "misconception": "T.perf_prog.result_vs_process"
+            },
+            {
+              "id": "c",
+              "text": "wrote",
+              "misconception": "T.perfect.past_for_continuation"
+            }
+          ],
+          "explanation": "\"세 권을 썼다\"는 완성된 결과(개수)라 현재완료예요. 완료진행은 계속하고 있는 과정을 강조할 때 써요.",
+          "intent": "결과(현재완료)와 과정(완료진행)을 구분하는지 확인해요.",
+          "id": "F.H013",
+          "concept": "T.perf_prog"
+        },
+        {
+          "concepts": [
+            "T.future_perf"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "By the time you arrive, we ___ dinner.",
+          "options": [
+            {
+              "id": "a",
+              "text": "will have finished",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "have finished",
+              "misconception": "T.future_perf.present_perfect"
+            },
+            {
+              "id": "c",
+              "text": "will finish",
+              "misconception": "T.future_perf.simple_future"
+            }
+          ],
+          "explanation": "네가 도착할 미래 시점에는 이미 끝나 있을 일이라 미래완료예요.",
+          "intent": "미래 기준점까지 완료될 일에 미래완료를 쓰는지 확인해요.",
+          "id": "F.H014",
+          "concept": "T.future_perf"
+        },
+        {
+          "concepts": [
+            "T.future_perf"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "Next year, they ___ married for twenty years.",
+          "options": [
+            {
+              "id": "a",
+              "text": "will have been",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "have been",
+              "misconception": "T.future_perf.present_perfect"
+            },
+            {
+              "id": "c",
+              "text": "will be",
+              "misconception": "T.future_perf.simple_future"
+            }
+          ],
+          "explanation": "내년이 되면 결혼한 지 20년이 되는 거라 미래완료 will have been이에요.",
+          "intent": "미래 시점까지의 계속을 미래완료로 나타내는지 확인해요.",
+          "id": "F.H015",
+          "concept": "T.future_perf"
+        },
+        {
+          "concepts": [
+            "T.time_clause"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "I'll tell you as soon as I ___ the results.",
+          "options": [
+            {
+              "id": "a",
+              "text": "get",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "will get",
+              "misconception": "T.time_clause.will_in_adv"
+            },
+            {
+              "id": "c",
+              "text": "got"
+            }
+          ],
+          "explanation": "as soon as가 이끄는 시간 부사절은 미래 일도 현재형이에요.",
+          "intent": "시간 부사절 현재 규칙을 아는지 확인해요.",
+          "id": "F.H016",
+          "concept": "T.time_clause"
+        },
+        {
+          "concepts": [
+            "T.time_clause"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "Do you know when she ___ back?",
+          "options": [
+            {
+              "id": "a",
+              "text": "will come",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "comes",
+              "misconception": "T.time_clause.present_in_noun"
+            },
+            {
+              "id": "c",
+              "text": "came"
+            }
+          ],
+          "explanation": "여기서 when절은 know의 목적어인 명사절(언제 ~할지)이라 미래 일은 will을 써요.",
+          "intent": "같은 when이라도 명사절에서는 will을 쓴다는 것을 아는지 확인해요.",
+          "id": "F.H017",
+          "concept": "T.time_clause"
+        },
+        {
+          "concepts": [
+            "T.sequence"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "He told me that he ___ come the next day.",
+          "options": [
+            {
+              "id": "a",
+              "text": "would",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "will",
+              "misconception": "T.sequence.main_only"
+            },
+            {
+              "id": "c",
+              "text": "can",
+              "misconception": "T.sequence.main_only"
+            }
+          ],
+          "explanation": "주절 told가 과거라 will도 과거형 would로 맞춰요.",
+          "intent": "시제 일치에서 조동사도 과거형으로 바꾸는지 확인해요.",
+          "id": "F.H018",
+          "concept": "T.sequence"
+        },
+        {
+          "concepts": [
+            "T.sequence"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "We learned that Columbus ___ America in 1492.",
+          "options": [
+            {
+              "id": "a",
+              "text": "reached",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "had reached",
+              "misconception": "T.sequence.history"
+            },
+            {
+              "id": "c",
+              "text": "has reached"
+            }
+          ],
+          "explanation": "역사적 사실은 시제 일치와 상관없이 항상 과거시제로 써요.",
+          "intent": "시제 일치의 예외(역사적 사실)를 아는지 확인해요.",
+          "id": "F.H019",
+          "concept": "T.sequence"
+        },
+        {
+          "concepts": [
+            "T.past_perfect"
+          ],
+          "level": "H",
+          "type": "order",
+          "question": "단어를 배열해 문장을 만드세요: 내가 도착했을 때 파티는 이미 끝나 있었다.",
+          "tokens": [
+            "When I arrived,",
+            "the party",
+            "had already ended."
+          ],
+          "answer": [
+            "When I arrived,",
+            "the party",
+            "had already ended."
+          ],
+          "explanation": "도착보다 먼저 끝난 일이라 had already ended(과거완료)예요.",
+          "intent": "과거완료 문장을 직접 만들 수 있는지 확인해요.",
+          "id": "F.H020",
+          "concept": "T.past_perfect"
+        },
+        {
+          "concepts": [
+            "A.inference"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "He has a cold. He ___ be at school today.",
+          "options": [
+            {
+              "id": "a",
+              "text": "may not",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "must not",
+              "misconception": "A.inference.mustnot_for_cant"
+            },
+            {
+              "id": "c",
+              "text": "should not"
+            }
+          ],
+          "explanation": "감기 때문에 \"학교에 안 왔을지도 모른다\"는 약한 추측이라 may not이에요.",
+          "intent": "약한 부정 추측(may not)을 고르는지 확인해요.",
+          "id": "F.H021",
+          "concept": "A.inference"
+        },
+        {
+          "concepts": [
+            "A.inference"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "확신이 가장 약한 문장은?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It could be true.",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "It must be true.",
+              "misconception": "A.inference.strength"
+            },
+            {
+              "id": "c",
+              "text": "It will be true.",
+              "misconception": "A.inference.strength"
+            }
+          ],
+          "explanation": "could는 \"~일 수도 있다\"는 가장 약한 가능성이에요. must는 강한 확신, will은 꽤 확신하는 추측이에요.",
+          "intent": "추측 조동사들의 확신 정도를 비교할 수 있는지 확인해요.",
+          "id": "F.H022",
+          "concept": "A.inference"
+        },
+        {
+          "concepts": [
+            "A.modal_perfect"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "The lights are off. They ___ to bed already.",
+          "options": [
+            {
+              "id": "a",
+              "text": "must have gone",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "must go",
+              "misconception": "A.modal_perfect.as_duty"
+            },
+            {
+              "id": "c",
+              "text": "should have gone",
+              "misconception": "A.modal_perfect.meaning"
+            }
+          ],
+          "explanation": "불이 꺼진 지금의 근거로 이미 잠자리에 든 과거 일을 강하게 추측해요.",
+          "intent": "must have p.p.(과거 추측)를 고르는지 확인해요.",
+          "id": "F.H023",
+          "concept": "A.modal_perfect"
+        },
+        {
+          "concepts": [
+            "A.modal_perfect"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "You ___ me earlier. I could have helped you.",
+          "options": [
+            {
+              "id": "a",
+              "text": "should have told",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "must have told",
+              "misconception": "A.modal_perfect.meaning"
+            },
+            {
+              "id": "c",
+              "text": "should tell"
+            }
+          ],
+          "explanation": "\"더 일찍 말해 줬어야 했는데\"라는 아쉬움이라 should have p.p.예요.",
+          "intent": "should have p.p.(후회·아쉬움)를 고르는지 확인해요.",
+          "id": "F.H024",
+          "concept": "A.modal_perfect"
+        },
+        {
+          "concepts": [
+            "A.modal_perfect"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "She ___ the test. She didn't study at all.",
+          "options": [
+            {
+              "id": "a",
+              "text": "can't have passed",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "must have passed",
+              "misconception": "A.modal_perfect.meaning"
+            },
+            {
+              "id": "c",
+              "text": "can't pass"
+            }
+          ],
+          "explanation": "공부를 전혀 안 했으니 \"합격했을 리가 없다\", can't have p.p.예요.",
+          "intent": "과거에 대한 강한 부정 추측을 아는지 확인해요.",
+          "id": "F.H025",
+          "concept": "A.modal_perfect"
+        },
+        {
+          "concepts": [
+            "A.modal_perfect"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "You ___ hurt yourself! Be careful next time.",
+          "options": [
+            {
+              "id": "a",
+              "text": "could have",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "could"
+            },
+            {
+              "id": "c",
+              "text": "can have",
+              "misconception": "A.modal_perfect.form"
+            }
+          ],
+          "explanation": "\"다칠 수도 있었잖아!\"(실제로는 안 다침)는 could have p.p.예요.",
+          "intent": "could have p.p.(그럴 수도 있었다)를 아는지 확인해요.",
+          "id": "F.H026",
+          "concept": "A.modal_perfect"
+        },
+        {
+          "concepts": [
+            "A.subj_past"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "If I ___ the answer, I would tell you.",
+          "options": [
+            {
+              "id": "a",
+              "text": "knew",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "know",
+              "misconception": "A.subj_past.present_if"
+            },
+            {
+              "id": "c",
+              "text": "had known",
+              "misconception": "A.subj_pp.if_form"
+            }
+          ],
+          "explanation": "지금 답을 몰라서 못 알려 주는 상황의 상상이라 가정법 과거 knew예요.",
+          "intent": "현재 사실 반대에는 가정법 과거를 쓰는지 확인해요.",
+          "id": "F.H027",
+          "concept": "A.subj_past"
+        },
+        {
+          "concepts": [
+            "A.subj_past"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "As I am not tall, I can't reach the shelf. = If I ___ tall, I could reach the shelf.",
+          "options": [
+            {
+              "id": "a",
+              "text": "were",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "am",
+              "misconception": "A.subj_past.present_if"
+            },
+            {
+              "id": "c",
+              "text": "weren't"
+            }
+          ],
+          "explanation": "\"키가 크지 않다\"는 사실의 반대라서 긍정 were예요.",
+          "intent": "사실 문장을 가정법으로 바꿀 때 긍정·부정을 뒤집는지 확인해요.",
+          "id": "F.H028",
+          "concept": "A.subj_past"
+        },
+        {
+          "concepts": [
+            "A.subj_pp"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "If she had left earlier, she ___ the bus.",
+          "options": [
+            {
+              "id": "a",
+              "text": "wouldn't have missed",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "wouldn't miss",
+              "misconception": "A.subj_pp.would_base"
+            },
+            {
+              "id": "c",
+              "text": "didn't miss"
+            }
+          ],
+          "explanation": "과거 사실의 반대(더 일찍 출발했더라면)라 주절은 would have p.p.예요.",
+          "intent": "가정법 과거완료 주절 모양을 아는지 확인해요.",
+          "id": "F.H029",
+          "concept": "A.subj_pp"
+        },
+        {
+          "concepts": [
+            "A.subj_pp"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "If I ___ about the problem, I would have helped.",
+          "options": [
+            {
+              "id": "a",
+              "text": "had known",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "knew",
+              "misconception": "A.subj_pp.if_form"
+            },
+            {
+              "id": "c",
+              "text": "would know",
+              "misconception": "A.subj_pp.if_form"
+            }
+          ],
+          "explanation": "과거 사실과 반대라 if절은 had p.p.예요.",
+          "intent": "가정법 과거완료 if절 모양을 아는지 확인해요.",
+          "id": "F.H030",
+          "concept": "A.subj_pp"
+        },
+        {
+          "concepts": [
+            "A.subj_pp"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "If it had not snowed, we would have gone camping. 의 실제 사실은?",
+          "options": [
+            {
+              "id": "a",
+              "text": "눈이 와서 캠핑을 가지 못했다.",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "눈이 오지 않아서 캠핑을 갔다.",
+              "misconception": "A.subj_pp.meaning"
+            },
+            {
+              "id": "c",
+              "text": "지금 눈이 와서 캠핑을 못 간다.",
+              "misconception": "A.subj_pp.meaning"
+            }
+          ],
+          "explanation": "가정법 과거완료는 과거 사실의 반대예요. 실제로는 눈이 왔고 캠핑을 못 갔어요.",
+          "intent": "가정법 문장에서 실제 사실을 읽어 내는지 확인해요.",
+          "id": "F.H031",
+          "concept": "A.subj_pp"
+        },
+        {
+          "concepts": [
+            "A.subj_mixed"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "If I had studied medicine, I ___ a doctor now.",
+          "options": [
+            {
+              "id": "a",
+              "text": "would be",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "would have been",
+              "misconception": "A.subj_mixed.same_tense"
+            },
+            {
+              "id": "c",
+              "text": "will be"
+            }
+          ],
+          "explanation": "공부는 과거, 결과는 지금(now)이라 혼합 가정법, 주절은 would + 동사원형이에요.",
+          "intent": "혼합 가정법에서 now를 보고 주절 시제를 고르는지 확인해요.",
+          "id": "F.H032",
+          "concept": "A.subj_mixed"
+        },
+        {
+          "concepts": [
+            "A.subj_mixed"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "If he ___ my advice then, he wouldn't be in trouble now.",
+          "options": [
+            {
+              "id": "a",
+              "text": "had taken",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "took",
+              "misconception": "A.subj_mixed.reversed"
+            },
+            {
+              "id": "c",
+              "text": "takes"
+            }
+          ],
+          "explanation": "충고를 들은 건 그때(과거)라 if절은 had p.p.예요.",
+          "intent": "혼합 가정법 if절의 과거 사실 반대를 아는지 확인해요.",
+          "id": "F.H033",
+          "concept": "A.subj_mixed"
+        },
+        {
+          "concepts": [
+            "A.subj_wish"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "I wish I ___ speak French.",
+          "options": [
+            {
+              "id": "a",
+              "text": "could",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "can",
+              "misconception": "A.subj_wish.present"
+            },
+            {
+              "id": "c",
+              "text": "could have",
+              "misconception": "A.subj_wish.time_mix"
+            }
+          ],
+          "explanation": "지금 프랑스어를 못해서 아쉬운 거라 I wish + 과거형(could)이에요.",
+          "intent": "I wish 뒤 조동사도 과거형으로 쓰는지 확인해요.",
+          "id": "F.H034",
+          "concept": "A.subj_wish"
+        },
+        {
+          "concepts": [
+            "A.subj_wish"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "It's time we ___ home.",
+          "options": [
+            {
+              "id": "a",
+              "text": "went",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "go",
+              "misconception": "A.subj_wish.present"
+            },
+            {
+              "id": "c",
+              "text": "have gone"
+            }
+          ],
+          "explanation": "It's time + 주어 + 과거형 = (벌써) ~할 시간이다.",
+          "intent": "It's time 구문의 가정법 과거를 아는지 확인해요.",
+          "id": "F.H035",
+          "concept": "A.subj_wish"
+        },
+        {
+          "concepts": [
+            "A.subj_omit"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "___ I rich, I would travel around the world.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Were",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "If",
+              "misconception": "A.subj_omit.order"
+            },
+            {
+              "id": "c",
+              "text": "Was"
+            }
+          ],
+          "explanation": "If I were rich에서 if를 생략하고 were를 주어 앞으로 보냈어요.",
+          "intent": "if 생략 도치(Were I ~)를 아는지 확인해요.",
+          "id": "F.H036",
+          "concept": "A.subj_omit"
+        },
+        {
+          "concepts": [
+            "A.subj_omit"
+          ],
+          "level": "H",
+          "type": "order",
+          "question": "단어를 배열해 문장을 만드세요: 내가 그 사실을 알았더라면 너에게 말했을 텐데.",
+          "tokens": [
+            "Had I known",
+            "the truth,",
+            "I would have told",
+            "you."
+          ],
+          "answer": [
+            "Had I known",
+            "the truth,",
+            "I would have told",
+            "you."
+          ],
+          "explanation": "If I had known에서 if를 빼고 Had를 앞으로 보낸 모양이에요.",
+          "intent": "if 생략 가정법 과거완료를 직접 배열하는지 확인해요.",
+          "id": "F.H037",
+          "concept": "A.subj_omit"
+        },
+        {
+          "concepts": [
+            "P.form4_5"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "They told us an interesting story. → We ___ an interesting story.",
+          "options": [
+            {
+              "id": "a",
+              "text": "were told",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "were told to",
+              "misconception": "P.form4_5.no_to"
+            },
+            {
+              "id": "c",
+              "text": "told"
+            }
+          ],
+          "explanation": "사람(us)이 주어가 된 4형식 수동태예요. We were told 뒤에 남은 목적어가 그대로 와요.",
+          "intent": "4형식 수동태에서 남은 목적어를 그대로 두는지 확인해요.",
+          "id": "F.H038",
+          "concept": "P.form4_5"
+        },
+        {
+          "concepts": [
+            "P.form4_5"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "My aunt made me a dress. → A dress was made ___ me by my aunt.",
+          "options": [
+            {
+              "id": "a",
+              "text": "for",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "to"
+            },
+            {
+              "id": "c",
+              "text": "(아무것도 쓰지 않음)",
+              "misconception": "P.form4_5.no_to"
+            }
+          ],
+          "explanation": "make는 for를 쓰는 동사라 사물이 주어일 때 for me예요.",
+          "intent": "사물 주어 4형식 수동태의 전치사를 아는지 확인해요.",
+          "id": "F.H039",
+          "concept": "P.form4_5"
+        },
+        {
+          "concepts": [
+            "P.form4_5"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "We saw him leave the house. → He was seen ___ the house.",
+          "options": [
+            {
+              "id": "a",
+              "text": "to leave",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "leave",
+              "misconception": "P.form4_5.bare_inf"
+            },
+            {
+              "id": "c",
+              "text": "left"
+            }
+          ],
+          "explanation": "지각동사의 원형 보어는 수동태에서 to부정사가 돼요.",
+          "intent": "지각동사 수동태 규칙을 아는지 확인해요.",
+          "id": "F.H040",
+          "concept": "P.form4_5"
+        },
+        {
+          "concepts": [
+            "P.form4_5"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "People call him a genius. → He ___ a genius.",
+          "options": [
+            {
+              "id": "a",
+              "text": "is called",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "calls"
+            },
+            {
+              "id": "c",
+              "text": "is called as"
+            }
+          ],
+          "explanation": "5형식의 명사 보어 a genius는 be p.p. 뒤에 그대로 남아요.",
+          "intent": "5형식 수동태에서 보어가 그대로 남는지 확인해요.",
+          "id": "F.H041",
+          "concept": "P.form4_5"
+        },
+        {
+          "concepts": [
+            "P.phrasal"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "The children are looked ___ by their grandparents.",
+          "options": [
+            {
+              "id": "a",
+              "text": "after",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "(아무것도 쓰지 않음)",
+              "misconception": "P.phrasal.drop_prep"
+            },
+            {
+              "id": "c",
+              "text": "for"
+            }
+          ],
+          "explanation": "look after(돌보다)를 통째로 옮겨 be looked after예요.",
+          "intent": "구동사 수동태에서 전치사를 빼먹지 않는지 확인해요.",
+          "id": "F.H042",
+          "concept": "P.phrasal"
+        },
+        {
+          "concepts": [
+            "P.phrasal"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "The meeting ___ until next week.",
+          "options": [
+            {
+              "id": "a",
+              "text": "was put off",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "was put",
+              "misconception": "P.phrasal.drop_prep"
+            },
+            {
+              "id": "c",
+              "text": "put off"
+            }
+          ],
+          "explanation": "회의는 미뤄진 쪽이라 수동태, put off를 통째로 써서 was put off예요.",
+          "intent": "구동사 수동태를 뜻으로 고르는지 확인해요.",
+          "id": "F.H043",
+          "concept": "P.phrasal"
+        },
+        {
+          "concepts": [
+            "P.phrasal"
+          ],
+          "level": "H",
+          "type": "order",
+          "question": "단어를 배열해 문장을 만드세요: 그는 친구들에게 비웃음을 당했다.",
+          "tokens": [
+            "He",
+            "was laughed at",
+            "by his friends."
+          ],
+          "answer": [
+            "He",
+            "was laughed at",
+            "by his friends."
+          ],
+          "explanation": "laugh at을 통째로 옮겨 was laughed at, 그 뒤에 by가 와요.",
+          "intent": "구동사 수동태를 직접 만들 수 있는지 확인해요.",
+          "id": "F.H044",
+          "concept": "P.phrasal"
+        },
+        {
+          "concepts": [
+            "N.agreement"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "A number of students ___ absent today.",
+          "options": [
+            {
+              "id": "a",
+              "text": "are",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "is",
+              "misconception": "N.agreement.number"
+            },
+            {
+              "id": "c",
+              "text": "be"
+            }
+          ],
+          "explanation": "a number of ~는 \"많은 ~\"이라 복수 동사를 써요. the number of ~(~의 수)는 단수예요.",
+          "intent": "a number of와 the number of의 수 일치를 구분하는지 확인해요.",
+          "id": "F.H045",
+          "concept": "N.agreement"
+        },
+        {
+          "concepts": [
+            "N.agreement"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "Bread and butter ___ my favorite breakfast.",
+          "options": [
+            {
+              "id": "a",
+              "text": "is",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "are",
+              "misconception": "N.agreement.and_singular"
+            },
+            {
+              "id": "c",
+              "text": "be"
+            }
+          ],
+          "explanation": "bread and butter는 \"버터 바른 빵\"이라는 한 가지 음식이라 단수 취급해요.",
+          "intent": "and로 이어졌지만 하나로 보는 경우를 아는지 확인해요.",
+          "id": "F.H046",
+          "concept": "N.agreement"
+        },
+        {
+          "concepts": [
+            "N.agreement"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "Not only the students but also the teacher ___ excited.",
+          "options": [
+            {
+              "id": "a",
+              "text": "was",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "were",
+              "misconception": "C.correlative.agree"
+            },
+            {
+              "id": "c",
+              "text": "be"
+            }
+          ],
+          "explanation": "not only A but also B는 B(the teacher)에 맞춰 단수 was예요.",
+          "intent": "상관접속사 주어의 수 일치를 아는지 확인해요.",
+          "id": "F.H047",
+          "concept": "N.agreement"
+        },
+        {
+          "concepts": [
+            "N.article_adv"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "He goes to work by ___ subway.",
+          "options": [
+            {
+              "id": "a",
+              "text": "(관사 없음)",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "the",
+              "misconception": "N.article_adv.transport"
+            },
+            {
+              "id": "c",
+              "text": "a",
+              "misconception": "N.article_adv.transport"
+            }
+          ],
+          "explanation": "by + 교통수단에는 관사를 쓰지 않아요. by bus, by subway예요.",
+          "intent": "교통수단 앞 관사 규칙을 아는지 확인해요.",
+          "id": "F.H048",
+          "concept": "N.article_adv"
+        },
+        {
+          "concepts": [
+            "N.article_adv"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "We should help ___ poor.",
+          "options": [
+            {
+              "id": "a",
+              "text": "the",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "a",
+              "misconception": "N.article_adv.the_adj"
+            },
+            {
+              "id": "c",
+              "text": "(아무것도 쓰지 않음)",
+              "misconception": "N.article_adv.the_adj"
+            }
+          ],
+          "explanation": "the + 형용사는 \"~한 사람들\"이에요. the poor = 가난한 사람들.",
+          "intent": "the + 형용사의 뜻을 아는지 확인해요.",
+          "id": "F.H049",
+          "concept": "N.article_adv"
+        },
+        {
+          "concepts": [
+            "N.article_adv"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "I usually go to ___ bed at ten.",
+          "options": [
+            {
+              "id": "a",
+              "text": "(관사 없음)",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "the",
+              "misconception": "N.article_adv.purpose"
+            },
+            {
+              "id": "c",
+              "text": "a"
+            }
+          ],
+          "explanation": "잠을 자러(본래 목적) 침대에 가는 거라 관사 없이 go to bed예요. 침대라는 가구 자체를 말할 때는 the bed를 써요.",
+          "intent": "본래 목적으로 쓰는 명사 앞 관사 규칙을 아는지 확인해요.",
+          "id": "F.H050",
+          "concept": "N.article_adv"
+        },
+        {
+          "concepts": [
+            "N.article_adv"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "___ dog is a loyal animal. (개라는 동물은 충직하다)",
+          "options": [
+            {
+              "id": "a",
+              "text": "The",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "A dogs",
+              "misconception": "N.article_adv.generic"
+            },
+            {
+              "id": "c",
+              "text": "Dog",
+              "misconception": "N.article_adv.generic"
+            }
+          ],
+          "explanation": "종족 전체를 대표해서 말할 때 The + 단수 명사를 쓸 수 있어요. Dogs are loyal animals.도 같은 뜻이에요.",
+          "intent": "종족 전체를 나타내는 관사 표현을 아는지 확인해요.",
+          "id": "F.H051",
+          "concept": "N.article_adv"
+        },
+        {
+          "concepts": [
+            "D.compare_adv"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "The older we get, ___ we become.",
+          "options": [
+            {
+              "id": "a",
+              "text": "the wiser",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "wiser",
+              "misconception": "D.compare_adv.the_the"
+            },
+            {
+              "id": "c",
+              "text": "the wisest"
+            }
+          ],
+          "explanation": "\"~할수록 더 …하다\"는 the + 비교급, the + 비교급이에요.",
+          "intent": "the 비교급, the 비교급 구문을 아는지 확인해요.",
+          "id": "F.H052",
+          "concept": "D.compare_adv"
+        },
+        {
+          "concepts": [
+            "D.compare_adv"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "No other mountain in Korea is higher than Hallasan. 과 같은 뜻은?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hallasan is the highest mountain in Korea.",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Hallasan is higher than all mountains in the world."
+            },
+            {
+              "id": "c",
+              "text": "Hallasan is as high as other mountains in Korea."
+            }
+          ],
+          "explanation": "\"한국의 어떤 산도 한라산보다 높지 않다\" = 한라산이 한국에서 가장 높다(최상급)예요.",
+          "intent": "비교급·원급으로 최상급 뜻을 나타내는 표현을 아는지 확인해요.",
+          "id": "F.H053",
+          "concept": "D.compare_adv"
+        },
+        {
+          "concepts": [
+            "D.compare_adv"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "She is one of the best ___ in our school.",
+          "options": [
+            {
+              "id": "a",
+              "text": "singers",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "singer",
+              "misconception": "D.compare_adv.one_of_singular"
+            },
+            {
+              "id": "c",
+              "text": "singing"
+            }
+          ],
+          "explanation": "one of the + 최상급 뒤에는 복수 명사가 와요.",
+          "intent": "one of the 최상급 뒤 복수 명사를 아는지 확인해요.",
+          "id": "F.H054",
+          "concept": "D.compare_adv"
+        },
+        {
+          "concepts": [
+            "D.compare_adv"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "This box is twice ___ that one.",
+          "options": [
+            {
+              "id": "a",
+              "text": "as heavy as",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "heavier as",
+              "misconception": "D.as_as.than"
+            },
+            {
+              "id": "c",
+              "text": "as heavier as",
+              "misconception": "D.as_as.comparative_inside"
+            }
+          ],
+          "explanation": "배수 표현은 배수 + as + 원급 + as예요. twice as heavy as = 두 배 무거운.",
+          "intent": "배수 비교 표현의 모양을 아는지 확인해요.",
+          "id": "F.H055",
+          "concept": "D.compare_adv"
+        },
+        {
+          "concepts": [
+            "D.compare_adv"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "He is taller than any other ___ in his team.",
+          "options": [
+            {
+              "id": "a",
+              "text": "player",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "players",
+              "misconception": "D.compare_adv.any_other_plural"
+            },
+            {
+              "id": "c",
+              "text": "the player"
+            }
+          ],
+          "explanation": "any other 뒤에는 단수 명사가 와요. 결국 \"팀에서 가장 크다\"는 뜻이에요.",
+          "intent": "any other + 단수 명사를 아는지 확인해요.",
+          "id": "F.H056",
+          "concept": "D.compare_adv"
+        },
+        {
+          "concepts": [
+            "V.object_comp"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "I got my computer ___ last week.",
+          "options": [
+            {
+              "id": "a",
+              "text": "repaired",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "repair",
+              "misconception": "V.object_comp.passive_pp"
+            },
+            {
+              "id": "c",
+              "text": "repairing",
+              "misconception": "V.object_comp.passive_pp"
+            }
+          ],
+          "explanation": "컴퓨터는 수리되는 쪽이라 get + 사물 + p.p.예요. \"(맡겨서) 컴퓨터를 고쳤다\"는 뜻이에요.",
+          "intent": "목적어가 당하는 동작이면 p.p.를 쓰는지 확인해요.",
+          "id": "F.H057",
+          "concept": "V.object_comp"
+        },
+        {
+          "concepts": [
+            "V.object_comp"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "I got my brother ___ me with my homework.",
+          "options": [
+            {
+              "id": "a",
+              "text": "to help",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "help",
+              "misconception": "V.object_comp.causative_to"
+            },
+            {
+              "id": "c",
+              "text": "helped",
+              "misconception": "V.object_comp.passive_pp"
+            }
+          ],
+          "explanation": "get은 \"시키다\"의 뜻이라도 사람 목적어 뒤에 to부정사를 써요. make, have, let과 달라요.",
+          "intent": "바로 앞 문제와 짝이에요. get + 사람 + to부정사를 아는지 확인해요.",
+          "id": "F.H058",
+          "concept": "V.object_comp"
+        },
+        {
+          "concepts": [
+            "V.object_comp"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "I felt the ground ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "shaking",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "to shake",
+              "misconception": "V.object_comp.causative_to"
+            },
+            {
+              "id": "c",
+              "text": "shaken",
+              "misconception": "V.object_comp.passive_pp"
+            }
+          ],
+          "explanation": "지각동사 feel 뒤 목적격 보어는 원형 또는 -ing예요. 땅이 직접 흔들리고 있으니 shaking이에요.",
+          "intent": "지각동사 뒤 목적격 보어를 아는지 확인해요.",
+          "id": "F.H059",
+          "concept": "V.object_comp"
+        },
+        {
+          "concepts": [
+            "V.idiom"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "I couldn't help ___ when I saw his face.",
+          "options": [
+            {
+              "id": "a",
+              "text": "laughing",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "laugh"
+            },
+            {
+              "id": "c",
+              "text": "to laugh"
+            }
+          ],
+          "explanation": "cannot help -ing = ~하지 않을 수 없다.",
+          "intent": "동명사 관용 표현을 아는지 확인해요.",
+          "id": "F.H060",
+          "concept": "V.idiom"
+        },
+        {
+          "concepts": [
+            "V.idiom"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "She is busy ___ for the exam.",
+          "options": [
+            {
+              "id": "a",
+              "text": "preparing",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "to prepare"
+            },
+            {
+              "id": "c",
+              "text": "prepare"
+            }
+          ],
+          "explanation": "be busy -ing = ~하느라 바쁘다.",
+          "intent": "be busy -ing 표현을 아는지 확인해요.",
+          "id": "F.H061",
+          "concept": "V.idiom"
+        },
+        {
+          "concepts": [
+            "V.idiom"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "It is no use ___ about it now.",
+          "options": [
+            {
+              "id": "a",
+              "text": "worrying",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "to worrying",
+              "misconception": "V.idiom.to_prep"
+            },
+            {
+              "id": "c",
+              "text": "worry"
+            }
+          ],
+          "explanation": "It is no use -ing = ~해도 소용없다.",
+          "intent": "It is no use -ing 표현을 아는지 확인해요.",
+          "id": "F.H062",
+          "concept": "V.idiom"
+        },
+        {
+          "concepts": [
+            "V.subject"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "It was foolish ___ him to believe the story.",
+          "options": [
+            {
+              "id": "a",
+              "text": "of",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "for",
+              "misconception": "V.subject.for_of"
+            },
+            {
+              "id": "c",
+              "text": "to"
+            }
+          ],
+          "explanation": "foolish(어리석은)는 사람에 대한 평가라 of + 목적격이에요.",
+          "intent": "의미상 주어 of를 쓰는 형용사를 아는지 확인해요.",
+          "id": "F.H063",
+          "concept": "V.subject"
+        },
+        {
+          "concepts": [
+            "V.subject"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "Do you mind ___ smoking here?",
+          "options": [
+            {
+              "id": "a",
+              "text": "my",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "I",
+              "misconception": "V.subject.gerund_form"
+            },
+            {
+              "id": "c",
+              "text": "mine"
+            }
+          ],
+          "explanation": "동명사의 의미상 주어는 소유격(또는 목적격)이에요. \"제가 여기서 담배 피워도 될까요?\"예요.",
+          "intent": "동명사의 의미상 주어 모양을 아는지 확인해요.",
+          "id": "F.H064",
+          "concept": "V.subject"
+        },
+        {
+          "concepts": [
+            "V.perfect"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "He seems ___ ill last week.",
+          "options": [
+            {
+              "id": "a",
+              "text": "to have been",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "to be",
+              "misconception": "V.perfect.same_time"
+            },
+            {
+              "id": "c",
+              "text": "being"
+            }
+          ],
+          "explanation": "last week(과거)의 일은 seems(현재)보다 이전이라 완료부정사예요.",
+          "intent": "완료부정사를 쓰는 시간 관계를 아는지 확인해요.",
+          "id": "F.H065",
+          "concept": "V.perfect"
+        },
+        {
+          "concepts": [
+            "V.perfect"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "She is proud of ___ the contest last year.",
+          "options": [
+            {
+              "id": "a",
+              "text": "having won",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "to have won",
+              "misconception": "V.gerund.prep_to"
+            },
+            {
+              "id": "c",
+              "text": "having win",
+              "misconception": "V.perfect.form"
+            }
+          ],
+          "explanation": "전치사 of 뒤라 동명사, 작년 우승이 지금보다 이전이라 완료동명사 having won이에요.",
+          "intent": "완료동명사를 전치사 뒤에 쓰는지 확인해요.",
+          "id": "F.H066",
+          "concept": "V.perfect"
+        },
+        {
+          "concepts": [
+            "V.part_clause"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "___ in a hurry, the letter had many mistakes.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Written",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Writing",
+              "misconception": "V.part_clause.active_passive"
+            },
+            {
+              "id": "c",
+              "text": "Wrote",
+              "misconception": "V.part_clause.keep_conj"
+            }
+          ],
+          "explanation": "편지는 쓰인(당한) 쪽이라 p.p.로 시작하는 분사구문이에요.",
+          "intent": "주절 주어가 당하는 쪽이면 p.p. 분사구문을 쓰는지 확인해요.",
+          "id": "F.H067",
+          "concept": "V.part_clause"
+        },
+        {
+          "concepts": [
+            "V.part_clause"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "___ his homework, he went out to play.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Having finished",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Finishing"
+            },
+            {
+              "id": "c",
+              "text": "Having finish",
+              "misconception": "V.perfect.form"
+            }
+          ],
+          "explanation": "숙제를 끝낸 일이 나간 것보다 먼저라 완료분사구문 Having p.p.예요.",
+          "intent": "완료분사구문을 아는지 확인해요.",
+          "id": "F.H068",
+          "concept": "V.part_clause"
+        },
+        {
+          "concepts": [
+            "V.part_clause"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "Walking along the beach, I found a shell. 과 뜻이 같은 것은?",
+          "options": [
+            {
+              "id": "a",
+              "text": "While I was walking along the beach, I found a shell.",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Because a shell was walking, I found it."
+            },
+            {
+              "id": "c",
+              "text": "I walked along the beach to find a shell."
+            }
+          ],
+          "explanation": "분사구문의 주어는 주절 주어(I)와 같고, 여기서는 \"~하는 동안\"의 뜻이에요.",
+          "intent": "분사구문을 부사절로 되돌려 이해하는지 확인해요.",
+          "id": "F.H069",
+          "concept": "V.part_clause"
+        },
+        {
+          "concepts": [
+            "V.part_clause"
+          ],
+          "level": "H",
+          "type": "order",
+          "question": "단어를 배열해 문장을 만드세요: 무엇을 해야 할지 몰라서 나는 선생님께 여쭈었다.",
+          "tokens": [
+            "Not knowing",
+            "what to do,",
+            "I asked",
+            "my teacher."
+          ],
+          "answer": [
+            "Not knowing",
+            "what to do,",
+            "I asked",
+            "my teacher."
+          ],
+          "explanation": "분사구문의 부정은 Not + -ing, 그 뒤에 주절이 와요.",
+          "intent": "부정 분사구문을 직접 만들 수 있는지 확인해요.",
+          "id": "F.H070",
+          "concept": "V.part_clause"
+        },
+        {
+          "concepts": [
+            "C.noun_clause"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "___ he will come or not is not certain.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Whether",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "If",
+              "misconception": "C.noun_clause.if_subject"
+            },
+            {
+              "id": "c",
+              "text": "That",
+              "misconception": "C.noun_clause.that_whether"
+            }
+          ],
+          "explanation": "주어 자리의 \"~인지 아닌지\"는 if가 아니라 whether를 써요.",
+          "intent": "주어 자리에 if를 쓸 수 없다는 것을 아는지 확인해요.",
+          "id": "F.H071",
+          "concept": "C.noun_clause"
+        },
+        {
+          "concepts": [
+            "C.noun_clause"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "It depends on ___ we have enough money.",
+          "options": [
+            {
+              "id": "a",
+              "text": "whether",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "if",
+              "misconception": "C.noun_clause.if_subject"
+            },
+            {
+              "id": "c",
+              "text": "that",
+              "misconception": "C.noun_clause.that_whether"
+            }
+          ],
+          "explanation": "전치사 on 뒤에는 if가 아니라 whether를 써요.",
+          "intent": "전치사 뒤 whether를 아는지 확인해요.",
+          "id": "F.H072",
+          "concept": "C.noun_clause"
+        },
+        {
+          "concepts": [
+            "C.rel_what"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "This is not ___ I ordered.",
+          "options": [
+            {
+              "id": "a",
+              "text": "what",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "that",
+              "misconception": "C.rel_what.no_antecedent_that"
+            },
+            {
+              "id": "c",
+              "text": "which",
+              "misconception": "C.rel_what.no_antecedent_that"
+            }
+          ],
+          "explanation": "선행사 없이 \"내가 주문한 것\"이라 what이에요.",
+          "intent": "선행사 없는 자리의 what을 고르는지 확인해요.",
+          "id": "F.H073",
+          "concept": "C.rel_what"
+        },
+        {
+          "concepts": [
+            "C.rel_what"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "The fact ___ he lied made me angry.",
+          "options": [
+            {
+              "id": "a",
+              "text": "that",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "what",
+              "misconception": "C.rel_what.what_vs_that"
+            },
+            {
+              "id": "c",
+              "text": "which"
+            }
+          ],
+          "explanation": "he lied는 완전한 문장이고, the fact의 내용을 설명하는 동격 that이에요.",
+          "intent": "완전한 문장 앞에는 that, 빠진 문장 앞에는 what을 쓰는지 확인해요.",
+          "id": "F.H074",
+          "concept": "C.rel_what"
+        },
+        {
+          "concepts": [
+            "C.correlative"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "Either you or Tom ___ to clean the room.",
+          "options": [
+            {
+              "id": "a",
+              "text": "has",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "have",
+              "misconception": "C.correlative.agree"
+            },
+            {
+              "id": "c",
+              "text": "are"
+            }
+          ],
+          "explanation": "either A or B는 B(Tom)에 맞춰 has예요.",
+          "intent": "either A or B의 수 일치를 아는지 확인해요.",
+          "id": "F.H075",
+          "concept": "C.correlative"
+        },
+        {
+          "concepts": [
+            "C.correlative"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "She likes both reading and ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "writing",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "to write"
+            },
+            {
+              "id": "c",
+              "text": "write"
+            }
+          ],
+          "explanation": "both A and B에서 A와 B는 같은 형태여야 해요(병렬). reading과 맞춰 writing이에요.",
+          "intent": "상관접속사의 병렬 구조를 아는지 확인해요.",
+          "id": "F.H076",
+          "concept": "C.correlative"
+        },
+        {
+          "concepts": [
+            "C.rel_prep"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "The friend with ___ I traveled is from Canada.",
+          "options": [
+            {
+              "id": "a",
+              "text": "whom",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "who",
+              "misconception": "C.rel_prep.prep_that"
+            },
+            {
+              "id": "c",
+              "text": "that",
+              "misconception": "C.rel_prep.prep_that"
+            }
+          ],
+          "explanation": "전치사 바로 뒤 사람 관계대명사는 whom이에요. who와 that은 쓸 수 없어요.",
+          "intent": "전치사 + whom을 아는지 확인해요.",
+          "id": "F.H077",
+          "concept": "C.rel_prep"
+        },
+        {
+          "concepts": [
+            "C.rel_prep"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "This is the box which I put the keys ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "in",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "(아무것도 쓰지 않음)",
+              "misconception": "C.rel_prep.drop_prep"
+            },
+            {
+              "id": "c",
+              "text": "in which",
+              "misconception": "C.rel_prep.double_prep"
+            }
+          ],
+          "explanation": "put the keys in the box에서 왔으니 끝에 in이 필요해요.",
+          "intent": "관계절 끝 전치사를 빼먹지 않는지 확인해요.",
+          "id": "F.H078",
+          "concept": "C.rel_prep"
+        },
+        {
+          "concepts": [
+            "C.rel_adverb"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "I still remember the day ___ I first met you.",
+          "options": [
+            {
+              "id": "a",
+              "text": "when",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "where",
+              "misconception": "C.rel_adverb.wrong_word"
+            },
+            {
+              "id": "c",
+              "text": "which"
+            }
+          ],
+          "explanation": "때를 나타내는 the day이고 뒤 문장이 완전해서 when이에요.",
+          "intent": "관계부사 when을 고르는지 확인해요.",
+          "id": "F.H079",
+          "concept": "C.rel_adverb"
+        },
+        {
+          "concepts": [
+            "C.rel_adverb"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "That is the reason ___ I quit the club.",
+          "options": [
+            {
+              "id": "a",
+              "text": "why",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "when",
+              "misconception": "C.rel_adverb.wrong_word"
+            },
+            {
+              "id": "c",
+              "text": "which"
+            }
+          ],
+          "explanation": "the reason 뒤 완전한 문장이라 관계부사 why예요.",
+          "intent": "관계부사 why를 고르는지 확인해요.",
+          "id": "F.H080",
+          "concept": "C.rel_adverb"
+        },
+        {
+          "concepts": [
+            "C.rel_adverb"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "This is ___ he became famous.",
+          "options": [
+            {
+              "id": "a",
+              "text": "how",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "the way how",
+              "misconception": "C.rel_adverb.the_way_how"
+            },
+            {
+              "id": "c",
+              "text": "which"
+            }
+          ],
+          "explanation": "방법은 how 또는 the way 중 하나만 써요. the way how는 안 돼요.",
+          "intent": "the way how를 쓰지 않는지 확인해요.",
+          "id": "F.H081",
+          "concept": "C.rel_adverb"
+        },
+        {
+          "concepts": [
+            "C.rel_adverb",
+            "C.rel_prep"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "Seoul is the city ___ I want to live in.",
+          "options": [
+            {
+              "id": "a",
+              "text": "which",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "where",
+              "misconception": "C.rel_adverb.where_which"
+            },
+            {
+              "id": "c",
+              "text": "in which",
+              "misconception": "C.rel_prep.double_prep"
+            }
+          ],
+          "explanation": "끝에 in이 이미 있어서 앞에는 관계대명사 which(또는 that)가 와요. where를 쓰면 in과 겹쳐요.",
+          "intent": "끝 전치사를 보고 관계대명사와 관계부사를 고르는지 확인해요.",
+          "id": "F.H082",
+          "concept": "C.rel_adverb"
+        },
+        {
+          "concepts": [
+            "C.rel_nonrestrict"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "I met Jisu, ___ is my best friend's sister.",
+          "options": [
+            {
+              "id": "a",
+              "text": "who",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "that",
+              "misconception": "C.rel_nonrestrict.that_comma"
+            },
+            {
+              "id": "c",
+              "text": "(아무것도 쓰지 않음)",
+              "misconception": "C.rel_nonrestrict.that_comma"
+            }
+          ],
+          "explanation": "쉼표 뒤 계속적 용법에는 that을 쓸 수 없고 생략도 안 돼요.",
+          "intent": "계속적 용법의 관계대명사를 고르는지 확인해요.",
+          "id": "F.H083",
+          "concept": "C.rel_nonrestrict"
+        },
+        {
+          "concepts": [
+            "C.rel_nonrestrict"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "He didn't call me, ___ made me upset.",
+          "options": [
+            {
+              "id": "a",
+              "text": "which",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "that",
+              "misconception": "C.rel_nonrestrict.that_comma"
+            },
+            {
+              "id": "c",
+              "text": "what"
+            }
+          ],
+          "explanation": "앞 문장 전체(전화하지 않은 일)를 받는 계속적 용법 which예요.",
+          "intent": "앞 문장 전체를 받는 which를 아는지 확인해요.",
+          "id": "F.H084",
+          "concept": "C.rel_nonrestrict"
+        },
+        {
+          "concepts": [
+            "C.rel_compound"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "You can invite ___ you like.",
+          "options": [
+            {
+              "id": "a",
+              "text": "whoever",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "who",
+              "misconception": "C.rel_compound.who_ever"
+            },
+            {
+              "id": "c",
+              "text": "whatever"
+            }
+          ],
+          "explanation": "\"네가 좋아하는 사람은 누구든지\"라 whoever예요.",
+          "intent": "명사절 whoever를 아는지 확인해요.",
+          "id": "F.H085",
+          "concept": "C.rel_compound"
+        },
+        {
+          "concepts": [
+            "C.rel_compound"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "___ you go, I will follow you.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wherever",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Whatever"
+            },
+            {
+              "id": "c",
+              "text": "Where",
+              "misconception": "C.rel_compound.who_ever"
+            }
+          ],
+          "explanation": "\"네가 어디에 가든\"이라 Wherever예요.",
+          "intent": "양보의 wherever를 아는지 확인해요.",
+          "id": "F.H086",
+          "concept": "C.rel_compound"
+        },
+        {
+          "concepts": [
+            "C.rel_compound"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "However ___, he never gives up.",
+          "options": [
+            {
+              "id": "a",
+              "text": "tired he is",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "he is tired",
+              "misconception": "C.rel_compound.however_order"
+            },
+            {
+              "id": "c",
+              "text": "is he tired"
+            }
+          ],
+          "explanation": "However + 형용사 + 주어 + 동사 순서예요.",
+          "intent": "however 양보절 어순을 아는지 확인해요.",
+          "id": "F.H087",
+          "concept": "C.rel_compound"
+        },
+        {
+          "concepts": [
+            "C.rel_prep"
+          ],
+          "level": "H",
+          "type": "order",
+          "question": "단어를 배열해 문장을 만드세요: 이것이 내가 이야기했던 책이다.",
+          "tokens": [
+            "This is",
+            "the book",
+            "about which",
+            "I talked."
+          ],
+          "answer": [
+            "This is",
+            "the book",
+            "about which",
+            "I talked."
+          ],
+          "explanation": "전치사 about을 which 앞으로 보낸 모양이에요.",
+          "intent": "전치사 + 관계대명사 문장을 직접 만드는지 확인해요.",
+          "id": "F.H088",
+          "concept": "C.rel_prep"
+        },
+        {
+          "concepts": [
+            "X.ellipsis"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "She can play the guitar, and so ___ her brother.",
+          "options": [
+            {
+              "id": "a",
+              "text": "can",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "does",
+              "misconception": "X.ellipsis.wrong_aux"
+            },
+            {
+              "id": "c",
+              "text": "is",
+              "misconception": "X.ellipsis.wrong_aux"
+            }
+          ],
+          "explanation": "앞 문장이 can 문장이라 so + can + 주어예요.",
+          "intent": "so 도치에서 앞 문장의 조동사를 따라가는지 확인해요.",
+          "id": "F.H089",
+          "concept": "X.ellipsis"
+        },
+        {
+          "concepts": [
+            "X.ellipsis"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "Though ___, he finished the race.",
+          "options": [
+            {
+              "id": "a",
+              "text": "tired",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "tiring"
+            },
+            {
+              "id": "c",
+              "text": "he tired"
+            }
+          ],
+          "explanation": "Though (he was) tired에서 주어와 be동사가 생략됐어요. \"피곤했지만\"이에요.",
+          "intent": "부사절의 주어 + be동사 생략을 아는지 확인해요.",
+          "id": "F.H090",
+          "concept": "X.ellipsis"
+        },
+        {
+          "concepts": [
+            "X.speech"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "She said, \"I will call you tomorrow.\" → She said that she would call me ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "the next day",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "tomorrow",
+              "misconception": "X.speech.tense"
+            },
+            {
+              "id": "c",
+              "text": "yesterday"
+            }
+          ],
+          "explanation": "간접화법에서 tomorrow는 the next day(그다음 날)로 바꿔요.",
+          "intent": "화법 전환에서 시간 표현을 바꾸는지 확인해요.",
+          "id": "F.H091",
+          "concept": "X.speech"
+        },
+        {
+          "concepts": [
+            "X.speech"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "He said to me, \"Are you hungry?\" → He asked me ___ I was hungry.",
+          "options": [
+            {
+              "id": "a",
+              "text": "if",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "that"
+            },
+            {
+              "id": "c",
+              "text": "are",
+              "misconception": "X.speech.q_order"
+            }
+          ],
+          "explanation": "Yes/No 의문문은 if/whether로 전해요.",
+          "intent": "Yes/No 의문문의 화법 전환을 아는지 확인해요.",
+          "id": "F.H092",
+          "concept": "X.speech"
+        },
+        {
+          "concepts": [
+            "X.speech"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "The teacher said to us, \"Be quiet.\" → The teacher told us ___ quiet.",
+          "options": [
+            {
+              "id": "a",
+              "text": "to be",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "be",
+              "misconception": "X.speech.imperative"
+            },
+            {
+              "id": "c",
+              "text": "that be",
+              "misconception": "X.speech.imperative"
+            }
+          ],
+          "explanation": "명령문은 tell + 사람 + to부정사로 전해요.",
+          "intent": "명령문의 화법 전환을 아는지 확인해요.",
+          "id": "F.H093",
+          "concept": "X.speech"
+        },
+        {
+          "concepts": [
+            "X.inversion"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "Hardly ___ a word during the meeting.",
+          "options": [
+            {
+              "id": "a",
+              "text": "did she say",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "she said",
+              "misconception": "X.inversion.no_inv"
+            },
+            {
+              "id": "c",
+              "text": "did she said",
+              "misconception": "X.inversion.do_form"
+            }
+          ],
+          "explanation": "부정어 Hardly가 앞에 오면 did + 주어 + 동사원형 어순이에요.",
+          "intent": "부정어 도치에서 did와 원형을 쓰는지 확인해요.",
+          "id": "F.H094",
+          "concept": "X.inversion"
+        },
+        {
+          "concepts": [
+            "X.inversion"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "Only then ___ how important it was.",
+          "options": [
+            {
+              "id": "a",
+              "text": "did I understand",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "I understood",
+              "misconception": "X.inversion.no_inv"
+            },
+            {
+              "id": "c",
+              "text": "understood I",
+              "misconception": "X.inversion.do_form"
+            }
+          ],
+          "explanation": "Only + 부사구가 앞에 오면 의문문 어순이 돼요.",
+          "intent": "only 도치를 아는지 확인해요.",
+          "id": "F.H095",
+          "concept": "X.inversion"
+        },
+        {
+          "concepts": [
+            "X.inversion"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "Here ___ our taxi!",
+          "options": [
+            {
+              "id": "a",
+              "text": "comes",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "come"
+            },
+            {
+              "id": "c",
+              "text": "does come",
+              "misconception": "X.inversion.do_form"
+            }
+          ],
+          "explanation": "장소 부사 Here가 앞에 오고 주어가 명사면 동사 + 주어로 도치해요.",
+          "intent": "장소 도치 어순을 아는지 확인해요.",
+          "id": "F.H096",
+          "concept": "X.inversion"
+        },
+        {
+          "concepts": [
+            "X.inversion"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "Look! There ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "he goes",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "goes he",
+              "misconception": "X.inversion.pronoun"
+            },
+            {
+              "id": "c",
+              "text": "does he go"
+            }
+          ],
+          "explanation": "주어가 대명사면 장소 도치를 하지 않아요. There he goes.예요.",
+          "intent": "바로 앞 문제와 짝이에요. 대명사 주어는 도치하지 않는다는 것을 아는지 확인해요.",
+          "id": "F.H097",
+          "concept": "X.inversion"
+        },
+        {
+          "concepts": [
+            "X.emphasis"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "It was in 2020 ___ we moved to Seoul.",
+          "options": [
+            {
+              "id": "a",
+              "text": "that",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "which"
+            },
+            {
+              "id": "c",
+              "text": "when it"
+            }
+          ],
+          "explanation": "강조 구문 It was ~ that이에요. 강조할 때(in 2020)를 사이에 넣었어요.",
+          "intent": "It ~ that 강조 구문을 알아보는지 확인해요.",
+          "id": "F.H098",
+          "concept": "X.emphasis"
+        },
+        {
+          "concepts": [
+            "X.emphasis"
+          ],
+          "level": "H",
+          "type": "mc",
+          "question": "I ___ want to go, but I was too busy.",
+          "options": [
+            {
+              "id": "a",
+              "text": "did",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "was"
+            },
+            {
+              "id": "c",
+              "text": "do",
+              "misconception": "X.emphasis.tense"
+            }
+          ],
+          "explanation": "\"정말 가고 싶었다\"는 과거 동사 강조라 did + 원형이에요.",
+          "intent": "동사 강조 do/did를 시제에 맞게 쓰는지 확인해요.",
+          "id": "F.H099",
+          "concept": "X.emphasis"
+        },
+        {
+          "concepts": [
+            "X.emphasis"
+          ],
+          "level": "H",
+          "type": "order",
+          "question": "단어를 배열해 문장을 만드세요: 내가 어제 공원에서 본 것은 바로 너의 고양이였다.",
+          "tokens": [
+            "It was",
+            "your cat",
+            "that I saw",
+            "in the park yesterday."
+          ],
+          "answer": [
+            "It was",
+            "your cat",
+            "that I saw",
+            "in the park yesterday."
+          ],
+          "explanation": "It was + 강조할 말 + that + 나머지 순서예요.",
+          "intent": "강조 구문을 직접 배열할 수 있는지 확인해요.",
+          "id": "F.H100",
+          "concept": "X.emphasis"
+        }
+      ]
     }
   }
 }
