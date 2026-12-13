@@ -1,0 +1,713 @@
+{
+  "area": "C",
+  "title": "문장 연결 종합",
+  "count": 15,
+  "questions": [
+    {
+      "concepts": [
+        "C.conj_coord"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "I was hungry, ___ I ate a sandwich.",
+      "options": [
+        {
+          "id": "a",
+          "text": "so",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "but",
+          "misconception": "C.conj_coord.but_and"
+        },
+        {
+          "id": "c",
+          "text": "or"
+        }
+      ],
+      "explanation": "배가 고팠다 → 그래서 샌드위치를 먹었다. 뒤 문장이 결과라서 so예요.",
+      "intent": "두 문장의 관계(결과)를 보고 알맞은 접속사를 고르는지 확인해요.",
+      "id": "C.T01",
+      "concept": "C.conj_coord"
+    },
+    {
+      "concepts": [
+        "C.conj_coord"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "The bag is small ___ heavy.",
+      "options": [
+        {
+          "id": "a",
+          "text": "but",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "and",
+          "misconception": "C.conj_coord.but_and"
+        },
+        {
+          "id": "c",
+          "text": "so"
+        }
+      ],
+      "explanation": "작은데 무겁다는, 예상과 반대되는 내용이라 but이에요.",
+      "intent": "and(더하기)와 but(반대)을 내용으로 구분하는지 확인해요.",
+      "id": "C.T02",
+      "concept": "C.conj_coord"
+    },
+    {
+      "concepts": [
+        "C.conj_coord"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "Do you want milk ___ juice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "or",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "and"
+        },
+        {
+          "id": "c",
+          "text": "so"
+        }
+      ],
+      "explanation": "둘 중 하나를 고르게 하는 질문이라 or예요.",
+      "intent": "or가 \"고르기\"를 나타낸다는 것을 아는지 확인해요.",
+      "id": "C.T03",
+      "concept": "C.conj_coord"
+    },
+    {
+      "concepts": [
+        "C.conj_coord"
+      ],
+      "level": "E",
+      "type": "order",
+      "question": "단어를 배열해 문장을 만드세요: 나는 고양이와 개를 좋아한다.",
+      "tokens": [
+        "I",
+        "like",
+        "cats",
+        "and dogs."
+      ],
+      "answer": [
+        "I",
+        "like",
+        "cats",
+        "and dogs."
+      ],
+      "explanation": "같은 종류(명사) cats와 dogs를 and로 이어요.",
+      "intent": "and로 같은 종류의 말을 이어 문장을 만들 수 있는지 확인해요.",
+      "id": "C.T04",
+      "concept": "C.conj_coord"
+    },
+    {
+      "concepts": [
+        "C.conj_sub",
+        "C.conj_coord"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I stayed home ___ I was sick.",
+      "options": [
+        {
+          "id": "a",
+          "text": "because",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "so",
+          "misconception": "C.conj_coord.so_because"
+        },
+        {
+          "id": "c",
+          "text": "because of",
+          "misconception": "C.conj_sub.because_of"
+        }
+      ],
+      "explanation": "아팠던 것이 집에 있던 \"이유\"라서 because예요. 뒤에 주어 + 동사가 있으니 because of(뒤에 명사)는 안 돼요.",
+      "intent": "so(결과)와 because(이유)의 방향, because와 because of를 함께 구분하는지 확인해요.",
+      "id": "C.T05",
+      "concept": "C.conj_sub"
+    },
+    {
+      "concepts": [
+        "C.conj_sub"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "___ it was cold, we went swimming.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Although",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Because",
+          "misconception": "C.conj_sub.although_because"
+        },
+        {
+          "id": "c",
+          "text": "If"
+        }
+      ],
+      "explanation": "추웠는데도 수영하러 갔다는, 예상과 반대되는 결과라서 Although예요.",
+      "intent": "양보(although)와 이유(because)를 문장 흐름으로 구분하는지 확인해요.",
+      "id": "C.T06",
+      "concept": "C.conj_sub"
+    },
+    {
+      "concepts": [
+        "C.noun_clause",
+        "C.conj_sub"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I don't know if he ___ tomorrow.",
+      "options": [
+        {
+          "id": "a",
+          "text": "will come",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "comes",
+          "misconception": "C.noun_clause.if_will"
+        },
+        {
+          "id": "c",
+          "text": "came"
+        }
+      ],
+      "explanation": "이 if절은 know의 목적어로 \"~인지\"라는 명사절이에요. 조건(~하면)이 아니라서 내일 일은 will을 써요.",
+      "intent": "같은 if라도 조건 부사절과 명사절을 구분하는지 확인해요.",
+      "id": "C.T07",
+      "concept": "C.noun_clause"
+    },
+    {
+      "concepts": [
+        "C.conj_sub",
+        "C.noun_clause"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "If he ___ tomorrow, I will be happy.",
+      "options": [
+        {
+          "id": "a",
+          "text": "comes",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "will come",
+          "misconception": "C.conj_sub.will_clause"
+        },
+        {
+          "id": "c",
+          "text": "came"
+        }
+      ],
+      "explanation": "\"그가 오면\"이라는 조건 부사절이라 미래 일도 현재형 comes를 써요.",
+      "intent": "바로 앞 문제와 짝이에요. 조건의 if절에서는 현재형을 쓰는지 확인해요.",
+      "id": "C.T08",
+      "concept": "C.conj_sub"
+    },
+    {
+      "concepts": [
+        "C.rel_pronoun",
+        "C.rel_case"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I have a friend ___ lives in Busan.",
+      "options": [
+        {
+          "id": "a",
+          "text": "who",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "which",
+          "misconception": "C.rel_pronoun.who_which"
+        },
+        {
+          "id": "c",
+          "text": "whose",
+          "misconception": "C.rel_case.whose"
+        }
+      ],
+      "explanation": "선행사 a friend가 사람이고, 뒤에 바로 동사 lives가 오니 주격 who예요.",
+      "intent": "선행사(사람/사물)와 관계대명사 뒤 구조를 보고 고르는지 확인해요.",
+      "id": "C.T09",
+      "concept": "C.rel_pronoun"
+    },
+    {
+      "concepts": [
+        "C.rel_case"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I have a friend ___ father is a pilot.",
+      "options": [
+        {
+          "id": "a",
+          "text": "whose",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "who",
+          "misconception": "C.rel_case.whose"
+        },
+        {
+          "id": "c",
+          "text": "which",
+          "misconception": "C.rel_pronoun.who_which"
+        }
+      ],
+      "explanation": "\"친구의 아버지\"라는 소유 관계라 whose예요. 뒤에 명사(father)가 바로 와요.",
+      "intent": "바로 앞 문제와 짝이에요. 관계대명사 뒤에 명사가 오면 소유격 whose라는 것을 아는지 확인해요.",
+      "id": "C.T10",
+      "concept": "C.rel_case"
+    },
+    {
+      "concepts": [
+        "C.rel_case"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "This is the book which I bought ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "yesterday",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "it yesterday",
+          "misconception": "C.rel_case.double_obj"
+        },
+        {
+          "id": "c",
+          "text": "them yesterday",
+          "misconception": "C.rel_case.double_obj"
+        }
+      ],
+      "explanation": "which가 이미 bought의 목적어 역할을 해서, 뒤에 it을 또 쓰면 안 돼요.",
+      "intent": "관계대명사가 빠진 자리를 채우고 있다는 것을 이해했는지 확인해요.",
+      "id": "C.T11",
+      "concept": "C.rel_case"
+    },
+    {
+      "concepts": [
+        "C.rel_what",
+        "C.rel_pronoun"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "___ I want is a new phone.",
+      "options": [
+        {
+          "id": "a",
+          "text": "What",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "That",
+          "misconception": "C.rel_what.no_antecedent_that"
+        },
+        {
+          "id": "c",
+          "text": "Which",
+          "misconception": "C.rel_what.no_antecedent_that"
+        }
+      ],
+      "explanation": "앞에 선행사가 없고 \"내가 원하는 것\"이라는 뜻이라 what이에요. what = the thing which예요.",
+      "intent": "선행사가 없는 자리에서 what을 고르는지 확인해요.",
+      "id": "C.T12",
+      "concept": "C.rel_what"
+    },
+    {
+      "concepts": [
+        "C.rel_what",
+        "C.rel_pronoun"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "This is the phone ___ I want.",
+      "options": [
+        {
+          "id": "a",
+          "text": "that",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "what",
+          "misconception": "C.rel_what.with_antecedent"
+        },
+        {
+          "id": "c",
+          "text": "who",
+          "misconception": "C.rel_pronoun.who_which"
+        }
+      ],
+      "explanation": "선행사 the phone이 있으니 that(또는 which)을 써요. what은 선행사를 이미 품고 있어서 명사 뒤에 쓸 수 없어요.",
+      "intent": "바로 앞 문제와 짝이에요. 선행사가 있으면 what을 쓰지 않는지 확인해요.",
+      "id": "C.T13",
+      "concept": "C.rel_what"
+    },
+    {
+      "concepts": [
+        "C.indirect_q"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "Do you know where ___?",
+      "options": [
+        {
+          "id": "a",
+          "text": "she lives",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "does she live",
+          "misconception": "C.indirect_q.q_order"
+        },
+        {
+          "id": "c",
+          "text": "lives she",
+          "misconception": "C.indirect_q.q_order"
+        }
+      ],
+      "explanation": "의문문이 다른 문장 안에 들어가면 \"의문사 + 주어 + 동사\" 평서문 순서가 돼요. does는 사라져요.",
+      "intent": "간접의문문의 어순을 아는지 확인해요.",
+      "id": "C.T14",
+      "concept": "C.indirect_q"
+    },
+    {
+      "concepts": [
+        "C.correlative",
+        "C.rel_pronoun"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "Neither I nor my sister ___ carrots.",
+      "options": [
+        {
+          "id": "a",
+          "text": "likes",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "like",
+          "misconception": "C.correlative.agree"
+        },
+        {
+          "id": "c",
+          "text": "doesn't like",
+          "misconception": "C.correlative.double_neg"
+        }
+      ],
+      "explanation": "neither A nor B는 동사와 가까운 B(my sister)에 맞춰 likes예요. neither에 이미 부정이 있어서 doesn't를 또 쓰지 않아요.",
+      "intent": "상관접속사의 수 일치와 이중 부정 실수를 함께 확인해요.",
+      "id": "C.T15",
+      "concept": "C.correlative"
+    },
+    {
+      "concepts": [
+        "C.rel_pronoun",
+        "C.rel_case"
+      ],
+      "level": "M",
+      "type": "order",
+      "question": "단어를 배열해 문장을 만드세요: 내가 어제 만난 소녀는 내 사촌이다.",
+      "tokens": [
+        "The girl",
+        "I met yesterday",
+        "is",
+        "my cousin."
+      ],
+      "answer": [
+        "The girl",
+        "I met yesterday",
+        "is",
+        "my cousin."
+      ],
+      "explanation": "목적격 관계대명사(who/that)가 생략되고 I met yesterday가 the girl을 뒤에서 꾸며요. 진짜 동사는 is예요.",
+      "intent": "관계대명사가 생략된 문장을 직접 만들며 뼈대(The girl ... is)를 유지하는지 확인해요.",
+      "id": "C.T16",
+      "concept": "C.rel_pronoun"
+    },
+    {
+      "concepts": [
+        "C.rel_adverb",
+        "C.rel_pronoun"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "This is the town ___ I was born.",
+      "options": [
+        {
+          "id": "a",
+          "text": "where",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "which",
+          "misconception": "C.rel_adverb.where_which"
+        },
+        {
+          "id": "c",
+          "text": "when",
+          "misconception": "C.rel_adverb.wrong_word"
+        }
+      ],
+      "explanation": "뒤 문장 I was born이 빠진 자리 없이 완전해서 관계부사 where예요.",
+      "intent": "관계부사 뒤에는 완전한 문장이 온다는 것을 아는지 확인해요.",
+      "id": "C.T17",
+      "concept": "C.rel_adverb"
+    },
+    {
+      "concepts": [
+        "C.rel_adverb",
+        "C.rel_pronoun"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "This is the town ___ I visited last year.",
+      "options": [
+        {
+          "id": "a",
+          "text": "which",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "where",
+          "misconception": "C.rel_adverb.where_which"
+        },
+        {
+          "id": "c",
+          "text": "when",
+          "misconception": "C.rel_adverb.wrong_word"
+        }
+      ],
+      "explanation": "visited 뒤에 목적어가 빠져 있어서 관계대명사 which예요. 선행사가 장소라고 무조건 where가 아니에요.",
+      "intent": "바로 앞 문제와 짝이에요. 뒤 문장에 빠진 자리가 있는지로 관계대명사와 관계부사를 구분하는지 확인해요.",
+      "id": "C.T18",
+      "concept": "C.rel_adverb"
+    },
+    {
+      "concepts": [
+        "C.rel_prep"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "This is the house in ___ I live.",
+      "options": [
+        {
+          "id": "a",
+          "text": "which",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "that",
+          "misconception": "C.rel_prep.prep_that"
+        },
+        {
+          "id": "c",
+          "text": "where"
+        }
+      ],
+      "explanation": "전치사 바로 뒤에는 which(사람은 whom)만 와요. that은 전치사 뒤에 쓸 수 없어요.",
+      "intent": "전치사 + 관계대명사에서 that을 쓸 수 없다는 것을 아는지 확인해요.",
+      "id": "C.T19",
+      "concept": "C.rel_prep"
+    },
+    {
+      "concepts": [
+        "C.rel_nonrestrict"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "He passed the test, ___ surprised everyone.",
+      "options": [
+        {
+          "id": "a",
+          "text": "which",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "that",
+          "misconception": "C.rel_nonrestrict.that_comma"
+        },
+        {
+          "id": "c",
+          "text": "what"
+        }
+      ],
+      "explanation": "쉼표 뒤의 계속적 용법에는 that을 쓸 수 없어요. 여기서 which는 \"그가 시험에 붙은 일\" 전체를 받아요.",
+      "intent": "계속적 용법의 which가 앞 문장 전체를 받을 수 있다는 것을 아는지 확인해요.",
+      "id": "C.T20",
+      "concept": "C.rel_nonrestrict"
+    },
+    {
+      "concepts": [
+        "C.rel_nonrestrict"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "I have two sons, who are doctors. 에서 알 수 있는 것은?",
+      "options": [
+        {
+          "id": "a",
+          "text": "아들이 둘이고, 둘 다 의사다.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "의사인 아들이 둘이고, 다른 아들도 있을 수 있다.",
+          "misconception": "C.rel_nonrestrict.meaning"
+        },
+        {
+          "id": "c",
+          "text": "아들 둘이 의사가 되고 싶어 한다."
+        }
+      ],
+      "explanation": "쉼표가 있는 계속적 용법은 덧붙이는 정보라서 \"아들은 둘뿐이고, 그들은 의사\"라는 뜻이에요.",
+      "intent": "쉼표 하나로 뜻이 달라지는 한정적·계속적 용법을 구분하는지 확인해요.",
+      "id": "C.T21",
+      "concept": "C.rel_nonrestrict"
+    },
+    {
+      "concepts": [
+        "C.rel_compound"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "___ you say, I won't change my mind.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whatever",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "What",
+          "misconception": "C.rel_compound.who_ever"
+        },
+        {
+          "id": "c",
+          "text": "Whoever"
+        }
+      ],
+      "explanation": "\"네가 무슨 말을 하더라도\"라는 양보의 뜻이라 Whatever예요.",
+      "intent": "복합관계사 -ever가 \"~하더라도\"라는 양보 부사절이 되는 경우를 아는지 확인해요.",
+      "id": "C.T22",
+      "concept": "C.rel_compound"
+    },
+    {
+      "concepts": [
+        "C.rel_compound"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "However ___, I will finish it.",
+      "options": [
+        {
+          "id": "a",
+          "text": "hard it is",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "it is hard",
+          "misconception": "C.rel_compound.however_order"
+        },
+        {
+          "id": "c",
+          "text": "is it hard"
+        }
+      ],
+      "explanation": "\"아무리 ~하더라도\"의 however는 바로 뒤에 형용사가 와요. However + 형용사 + 주어 + 동사예요.",
+      "intent": "however 양보절의 어순을 아는지 확인해요.",
+      "id": "C.T23",
+      "concept": "C.rel_compound"
+    },
+    {
+      "concepts": [
+        "C.noun_clause",
+        "C.rel_what"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "I know ___ he is honest.",
+      "options": [
+        {
+          "id": "a",
+          "text": "that",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "what",
+          "misconception": "C.rel_what.what_vs_that"
+        },
+        {
+          "id": "c",
+          "text": "which"
+        }
+      ],
+      "explanation": "he is honest는 빠진 자리가 없는 완전한 문장이라 that이에요. what 뒤에는 주어나 목적어가 빠진 문장이 와요.",
+      "intent": "같은 명사절이라도 뒤 문장이 완전한지로 that과 what을 구분하는지 확인해요.",
+      "id": "C.T24",
+      "concept": "C.noun_clause"
+    },
+    {
+      "concepts": [
+        "C.correlative"
+      ],
+      "level": "H",
+      "type": "order",
+      "question": "단어를 배열해 문장을 만드세요: 너뿐만 아니라 그도 틀렸다.",
+      "tokens": [
+        "Not only you",
+        "but also he",
+        "is wrong."
+      ],
+      "answer": [
+        "Not only you",
+        "but also he",
+        "is wrong."
+      ],
+      "explanation": "not only A but also B는 동사를 B(he)에 맞춰 is예요.",
+      "intent": "상관접속사 문장을 수 일치까지 맞춰 직접 만들 수 있는지 확인해요.",
+      "id": "C.T25",
+      "concept": "C.correlative"
+    }
+  ]
+}
