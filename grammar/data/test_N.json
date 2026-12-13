@@ -1,0 +1,716 @@
+{
+  "area": "N",
+  "title": "명사 주변 종합",
+  "count": 15,
+  "questions": [
+    {
+      "concepts": [
+        "N.plural",
+        "N.article_basic"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "I have two ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "dogs",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "dog",
+          "misconception": "N.plural.missing"
+        },
+        {
+          "id": "c",
+          "text": "a dogs",
+          "misconception": "N.article_basic.a_with_plural"
+        }
+      ],
+      "explanation": "two(둘)는 여러 개라서 명사에 -s를 붙여 dogs예요. a는 \"하나\"라는 뜻이라 복수와 함께 쓰지 않아요.",
+      "intent": "수를 보고 복수형을 만들고, a를 복수 명사 앞에 붙이지 않는지 확인해요.",
+      "id": "N.T01",
+      "concept": "N.plural"
+    },
+    {
+      "concepts": [
+        "N.plural"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "There are three ___ in the room.",
+      "options": [
+        {
+          "id": "a",
+          "text": "children",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "childs",
+          "misconception": "N.plural.irregular"
+        },
+        {
+          "id": "c",
+          "text": "child",
+          "misconception": "N.plural.missing"
+        }
+      ],
+      "explanation": "child의 복수형은 -s를 붙이지 않고 children으로 바뀌어요(불규칙 복수).",
+      "intent": "-s 규칙만 쓰지 않고 불규칙 복수형을 아는지 확인해요.",
+      "id": "N.T02",
+      "concept": "N.plural"
+    },
+    {
+      "concepts": [
+        "N.article_basic"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "I ate ___ apple and ___ banana.",
+      "options": [
+        {
+          "id": "a",
+          "text": "an / a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "a / an",
+          "misconception": "N.article_basic.a_an_sound"
+        },
+        {
+          "id": "c",
+          "text": "an / an",
+          "misconception": "N.article_basic.a_an_sound"
+        }
+      ],
+      "explanation": "apple은 모음 소리(애)로 시작해서 an, banana는 자음 소리(바)로 시작해서 a예요.",
+      "intent": "a와 an을 첫 소리로 구분하는지 두 단어를 함께 비교하며 확인해요.",
+      "id": "N.T03",
+      "concept": "N.article_basic"
+    },
+    {
+      "concepts": [
+        "N.article_basic"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "I saw a cat. ___ cat was black.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "A",
+          "misconception": "N.article_basic.second_mention"
+        },
+        {
+          "id": "c",
+          "text": "An"
+        }
+      ],
+      "explanation": "처음 말할 때는 a cat, 이미 말한 그 고양이를 다시 말할 때는 the cat이에요.",
+      "intent": "처음 나온 것(a)과 이미 아는 것(the)을 구분하는지 확인해요.",
+      "id": "N.T04",
+      "concept": "N.article_basic"
+    },
+    {
+      "concepts": [
+        "N.pronoun"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "Tom is my friend. I like ___ very much.",
+      "options": [
+        {
+          "id": "a",
+          "text": "him",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "he",
+          "misconception": "N.pronoun.subject_object"
+        },
+        {
+          "id": "c",
+          "text": "his",
+          "misconception": "N.pronoun.possessive"
+        }
+      ],
+      "explanation": "like의 목적어 자리라서 목적격 him이에요. he는 주어 자리, his는 \"그의\"예요.",
+      "intent": "대명사가 문장 속 자리에 따라 모양이 바뀌는 것을 아는지 확인해요.",
+      "id": "N.T05",
+      "concept": "N.pronoun"
+    },
+    {
+      "concepts": [
+        "N.pronoun"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "This is not my bag. It is ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "hers",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "her",
+          "misconception": "N.pronoun.mine"
+        },
+        {
+          "id": "c",
+          "text": "she",
+          "misconception": "N.pronoun.subject_object"
+        }
+      ],
+      "explanation": "\"그녀의 것\"이라는 뜻으로 혼자 쓰일 때는 소유대명사 hers예요. her는 뒤에 명사가 와야 해요(her bag).",
+      "intent": "소유격(her)과 소유대명사(hers)를 구분하는지 확인해요.",
+      "id": "N.T06",
+      "concept": "N.pronoun"
+    },
+    {
+      "concepts": [
+        "N.pronoun",
+        "N.plural"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "The dog is wagging ___ tail.",
+      "options": [
+        {
+          "id": "a",
+          "text": "its",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "it's",
+          "misconception": "N.pronoun.its"
+        },
+        {
+          "id": "c",
+          "text": "it"
+        }
+      ],
+      "explanation": "\"그것의 꼬리\"라서 소유격 its예요. it's는 it is의 줄임말이에요.",
+      "intent": "모양이 비슷한 its와 it's를 구분하는지 확인해요.",
+      "id": "N.T07",
+      "concept": "N.pronoun"
+    },
+    {
+      "concepts": [
+        "N.pronoun",
+        "N.article_basic"
+      ],
+      "level": "E",
+      "type": "order",
+      "question": "단어를 배열해 문장을 만드세요: 그녀는 나에게 사과 하나를 주었다.",
+      "tokens": [
+        "She",
+        "gave",
+        "me",
+        "an apple."
+      ],
+      "answer": [
+        "She",
+        "gave",
+        "me",
+        "an apple."
+      ],
+      "explanation": "주어 She, 동사 gave, 받는 사람 me(목적격), 받은 물건 an apple 순서예요.",
+      "intent": "대명사의 격과 관사를 한 문장 안에서 바르게 쓰는지 확인해요.",
+      "id": "N.T08",
+      "concept": "N.pronoun"
+    },
+    {
+      "concepts": [
+        "N.countable",
+        "N.quantifier"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "How ___ water do you drink a day?",
+      "options": [
+        {
+          "id": "a",
+          "text": "much",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "many",
+          "misconception": "N.quantifier.many_much"
+        },
+        {
+          "id": "c",
+          "text": "a lot"
+        }
+      ],
+      "explanation": "water는 셀 수 없는 명사라서 양을 물을 때 How much예요. 셀 수 있으면 How many예요.",
+      "intent": "명사가 셀 수 있는지부터 판단하고 many/much를 고르는지 확인해요.",
+      "id": "N.T09",
+      "concept": "N.countable"
+    },
+    {
+      "concepts": [
+        "N.countable",
+        "N.quantifier"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "How ___ books do you read a month?",
+      "options": [
+        {
+          "id": "a",
+          "text": "many",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "much",
+          "misconception": "N.quantifier.many_much"
+        },
+        {
+          "id": "c",
+          "text": "more"
+        }
+      ],
+      "explanation": "books는 셀 수 있는 복수 명사라 How many예요.",
+      "intent": "바로 앞 문제와 짝이에요. 같은 질문 모양이라도 명사에 따라 many와 much가 바뀌는지 확인해요.",
+      "id": "N.T10",
+      "concept": "N.countable"
+    },
+    {
+      "concepts": [
+        "N.countable"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I need some ___ for my project.",
+      "options": [
+        {
+          "id": "a",
+          "text": "information",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "informations",
+          "misconception": "N.countable.plural_s"
+        },
+        {
+          "id": "c",
+          "text": "an information",
+          "misconception": "N.countable.a_with_uncount"
+        }
+      ],
+      "explanation": "information(정보)은 영어에서 셀 수 없는 명사라 -s나 a/an을 붙이지 않아요.",
+      "intent": "한국어로는 셀 수 있을 것 같지만 영어에서 셀 수 없는 명사를 아는지 확인해요.",
+      "id": "N.T11",
+      "concept": "N.countable"
+    },
+    {
+      "concepts": [
+        "N.countable"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "Can I have two ___ of water?",
+      "options": [
+        {
+          "id": "a",
+          "text": "glasses",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "glass",
+          "misconception": "N.countable.unit_plural"
+        },
+        {
+          "id": "c",
+          "text": "waters",
+          "misconception": "N.countable.plural_s"
+        }
+      ],
+      "explanation": "셀 수 없는 water는 그릇 단위(glass)로 세요. 두 잔이니 단위에 -es를 붙여 two glasses of water예요.",
+      "intent": "셀 수 없는 명사를 셀 때 단위를 복수로 만드는지 확인해요.",
+      "id": "N.T12",
+      "concept": "N.countable"
+    },
+    {
+      "concepts": [
+        "N.quantifier"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I have ___ friends here, so I'm happy.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a few",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "few",
+          "misconception": "N.quantifier.few_afew"
+        },
+        {
+          "id": "c",
+          "text": "a little"
+        }
+      ],
+      "explanation": "친구가 \"조금 있어서\" 행복하다는 긍정이라 a few예요. few는 \"거의 없다\"는 부정의 느낌이에요. friends는 셀 수 있어서 little은 안 돼요.",
+      "intent": "a few(조금 있는)와 few(거의 없는)의 느낌 차이, few와 little의 구분을 함께 확인해요.",
+      "id": "N.T13",
+      "concept": "N.quantifier"
+    },
+    {
+      "concepts": [
+        "N.quantifier"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "Do you have ___ questions?",
+      "options": [
+        {
+          "id": "a",
+          "text": "any",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "some",
+          "misconception": "N.quantifier.some_any"
+        },
+        {
+          "id": "c",
+          "text": "a"
+        }
+      ],
+      "explanation": "보통 의문문과 부정문에는 any를 써요. some은 긍정문이나 권유할 때 주로 써요.",
+      "intent": "some과 any를 문장 종류로 구분하는지 확인해요.",
+      "id": "N.T14",
+      "concept": "N.quantifier"
+    },
+    {
+      "concepts": [
+        "N.agreement",
+        "N.quantifier"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "Every student ___ a laptop.",
+      "options": [
+        {
+          "id": "a",
+          "text": "has",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "have",
+          "misconception": "N.agreement.every_plural"
+        },
+        {
+          "id": "c",
+          "text": "are having"
+        }
+      ],
+      "explanation": "every는 \"하나하나 모두\"라서 단수 취급해요. 그래서 has예요.",
+      "intent": "뜻은 \"모든\"이지만 단수 동사를 쓰는 every를 아는지 확인해요.",
+      "id": "N.T15",
+      "concept": "N.agreement"
+    },
+    {
+      "concepts": [
+        "N.agreement"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "The boys in my class ___ very kind.",
+      "options": [
+        {
+          "id": "a",
+          "text": "are",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "is",
+          "misconception": "N.agreement.modifier"
+        },
+        {
+          "id": "c",
+          "text": "be"
+        }
+      ],
+      "explanation": "진짜 주어는 The boys(복수)예요. in my class는 꾸미는 말이에요.",
+      "intent": "주어 뒤 꾸미는 말에 끌리지 않고 수 일치를 하는지 확인해요.",
+      "id": "N.T16",
+      "concept": "N.agreement"
+    },
+    {
+      "concepts": [
+        "N.reflexive"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "Be careful! Don't hurt ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "yourself",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "you",
+          "misconception": "N.reflexive.object"
+        },
+        {
+          "id": "c",
+          "text": "yourselfs",
+          "misconception": "N.reflexive.form"
+        }
+      ],
+      "explanation": "다치는 사람이 주어(명령문의 you)와 같은 사람이라 재귀대명사 yourself예요.",
+      "intent": "주어와 목적어가 같은 사람일 때 재귀대명사를 쓰는지 확인해요.",
+      "id": "N.T17",
+      "concept": "N.reflexive"
+    },
+    {
+      "concepts": [
+        "N.indefinite"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I have two pens. One is red, and ___ is blue.",
+      "options": [
+        {
+          "id": "a",
+          "text": "the other",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "another",
+          "misconception": "N.indefinite.another_other"
+        },
+        {
+          "id": "c",
+          "text": "other"
+        }
+      ],
+      "explanation": "둘 중 하나를 말하고 남은 \"나머지 하나\"는 정해져 있어서 the other예요.",
+      "intent": "정해진 나머지(the other)와 아무거나 하나 더(another)를 구분하는지 확인해요.",
+      "id": "N.T18",
+      "concept": "N.indefinite"
+    },
+    {
+      "concepts": [
+        "N.indefinite"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I lost my umbrella. I need to buy ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "one",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "it",
+          "misconception": "N.indefinite.one_it"
+        },
+        {
+          "id": "c",
+          "text": "other"
+        }
+      ],
+      "explanation": "잃어버린 \"그\" 우산이 아니라 같은 종류의 새 우산 하나라서 one이에요. it은 바로 그 물건을 가리켜요.",
+      "intent": "one(같은 종류 아무거나)과 it(바로 그것)을 구분하는지 확인해요.",
+      "id": "N.T19",
+      "concept": "N.indefinite"
+    },
+    {
+      "concepts": [
+        "N.it"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "___ is raining outside.",
+      "options": [
+        {
+          "id": "a",
+          "text": "It",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "This",
+          "misconception": "N.it.wrong_word"
+        },
+        {
+          "id": "c",
+          "text": "(아무것도 쓰지 않음)",
+          "misconception": "N.it.missing"
+        }
+      ],
+      "explanation": "날씨를 말할 때는 뜻이 없는 주어 It을 써요. 영어 문장에는 주어가 꼭 필요해요.",
+      "intent": "날씨·시간·거리에 쓰는 비인칭 it을 아는지 확인해요.",
+      "id": "N.T20",
+      "concept": "N.it"
+    },
+    {
+      "concepts": [
+        "N.quantifier",
+        "N.countable"
+      ],
+      "level": "M",
+      "type": "order",
+      "question": "단어를 배열해 문장을 만드세요: 냉장고에 우유가 조금 있다.",
+      "tokens": [
+        "There is",
+        "a little",
+        "milk",
+        "in the fridge."
+      ],
+      "answer": [
+        "There is",
+        "a little",
+        "milk",
+        "in the fridge."
+      ],
+      "explanation": "milk는 셀 수 없어서 a little, 셀 수 없는 명사는 단수 취급이라 There is예요.",
+      "intent": "셀 수 없는 명사와 어울리는 수량 표현·동사를 함께 쓸 수 있는지 확인해요.",
+      "id": "N.T21",
+      "concept": "N.quantifier"
+    },
+    {
+      "concepts": [
+        "N.article_adv"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "She plays ___ piano, and her brother plays ___ soccer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "the / (없음)",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "(없음) / the",
+          "misconception": "N.article_adv.instrument"
+        },
+        {
+          "id": "c",
+          "text": "the / the",
+          "misconception": "N.article_adv.meals_sports"
+        }
+      ],
+      "explanation": "악기 앞에는 the를 쓰고(play the piano), 운동 경기 앞에는 관사를 쓰지 않아요(play soccer).",
+      "intent": "악기와 운동에서 관사 쓰임이 다르다는 것을 한 문장에서 비교하며 확인해요.",
+      "id": "N.T22",
+      "concept": "N.article_adv"
+    },
+    {
+      "concepts": [
+        "N.article_adv"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "My mom goes to ___ church every Sunday.",
+      "options": [
+        {
+          "id": "a",
+          "text": "(관사 없음)",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "the",
+          "misconception": "N.article_adv.purpose"
+        },
+        {
+          "id": "c",
+          "text": "a"
+        }
+      ],
+      "explanation": "예배를 드리러 가는 \"본래 목적\"으로 교회에 갈 때는 관사 없이 go to church예요. 건물 자체를 가리키면 the church예요.",
+      "intent": "장소 명사를 본래 목적으로 쓸 때 관사를 빼는 규칙을 아는지 확인해요.",
+      "id": "N.T23",
+      "concept": "N.article_adv"
+    },
+    {
+      "concepts": [
+        "N.agreement"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "The number of students in this school ___ increasing.",
+      "options": [
+        {
+          "id": "a",
+          "text": "is",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "are",
+          "misconception": "N.agreement.number"
+        },
+        {
+          "id": "c",
+          "text": "be"
+        }
+      ],
+      "explanation": "The number of ~는 \"~의 수\"라서 단수 동사 is예요. A number of ~(많은 ~)는 복수 동사를 써요.",
+      "intent": "the number of와 a number of의 수 일치 차이를 아는지 확인해요.",
+      "id": "N.T24",
+      "concept": "N.agreement"
+    },
+    {
+      "concepts": [
+        "N.agreement",
+        "N.article_adv"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "The rich ___ not always happy.",
+      "options": [
+        {
+          "id": "a",
+          "text": "are",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "is"
+        },
+        {
+          "id": "c",
+          "text": "be"
+        }
+      ],
+      "explanation": "the + 형용사는 \"~한 사람들\"이라는 복수 명사예요. The rich = rich people이라 are예요.",
+      "intent": "the + 형용사가 복수 명사 역할을 한다는 것과 그에 맞는 수 일치를 아는지 확인해요.",
+      "id": "N.T25",
+      "concept": "N.agreement"
+    }
+  ]
+}
