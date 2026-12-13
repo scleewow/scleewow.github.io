@@ -1,0 +1,717 @@
+{
+  "area": "X",
+  "title": "특수 구문 종합",
+  "count": 15,
+  "questions": [
+    {
+      "concepts": [
+        "X.negative",
+        "X.question"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "He ___ like milk.",
+      "options": [
+        {
+          "id": "a",
+          "text": "doesn't",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "isn't",
+          "misconception": "X.negative.be_do"
+        },
+        {
+          "id": "c",
+          "text": "don't",
+          "misconception": "X.negative.do_agree"
+        }
+      ],
+      "explanation": "like는 일반동사이고 주어 He가 3인칭 단수라 doesn't예요.",
+      "intent": "일반동사 부정에서 be동사를 쓰거나 do/does를 잘못 고르는 실수를 점검해요.",
+      "id": "X.T01",
+      "concept": "X.negative"
+    },
+    {
+      "concepts": [
+        "X.negative"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "She ___ at home now.",
+      "options": [
+        {
+          "id": "a",
+          "text": "isn't",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "doesn't",
+          "misconception": "X.negative.be_do"
+        },
+        {
+          "id": "c",
+          "text": "not",
+          "misconception": "X.negative.be_do"
+        }
+      ],
+      "explanation": "at home(장소)이 오는 be동사 문장이라 isn't예요.",
+      "intent": "바로 앞 문제와 짝이에요. be동사 문장의 부정은 not만 붙이는지 확인해요.",
+      "id": "X.T02",
+      "concept": "X.negative"
+    },
+    {
+      "concepts": [
+        "X.question"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "___ she like cats?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Does",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Is",
+          "misconception": "X.negative.be_do"
+        },
+        {
+          "id": "c",
+          "text": "Do",
+          "misconception": "X.negative.do_agree"
+        }
+      ],
+      "explanation": "like는 일반동사, 주어 she는 3인칭 단수라 Does로 물어요.",
+      "intent": "일반동사 의문문에서 Does를 고르는지 확인해요.",
+      "id": "X.T03",
+      "concept": "X.question"
+    },
+    {
+      "concepts": [
+        "X.question"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "Where ___ you live?",
+      "options": [
+        {
+          "id": "a",
+          "text": "do",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "are",
+          "misconception": "X.negative.be_do"
+        },
+        {
+          "id": "c",
+          "text": "(아무것도 쓰지 않음)",
+          "misconception": "X.question.no_inversion"
+        }
+      ],
+      "explanation": "일반동사 live가 있는 의문문이라 의문사 뒤에 do가 필요해요.",
+      "intent": "의문사 의문문에서도 do를 빼먹지 않는지 확인해요.",
+      "id": "X.T04",
+      "concept": "X.question"
+    },
+    {
+      "concepts": [
+        "X.imperative"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "___ quiet, please.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Be",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Are",
+          "misconception": "X.imperative.form"
+        },
+        {
+          "id": "c",
+          "text": "(아무것도 쓰지 않음)",
+          "misconception": "X.imperative.no_be"
+        }
+      ],
+      "explanation": "quiet는 형용사라 명령문에는 Be를 붙여요. 명령문은 동사원형으로 시작해요.",
+      "intent": "형용사로 하는 명령문에 Be를 쓰는지 확인해요.",
+      "id": "X.T05",
+      "concept": "X.imperative"
+    },
+    {
+      "concepts": [
+        "X.imperative"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "Let's ___ to the park.",
+      "options": [
+        {
+          "id": "a",
+          "text": "go",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "goes",
+          "misconception": "X.imperative.form"
+        },
+        {
+          "id": "c",
+          "text": "to go"
+        }
+      ],
+      "explanation": "Let's 뒤에는 동사원형이 와요. \"공원에 가자\"예요.",
+      "intent": "제안문 Let's 뒤 동사원형 규칙을 아는지 확인해요.",
+      "id": "X.T06",
+      "concept": "X.imperative"
+    },
+    {
+      "concepts": [
+        "X.there"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "There ___ two cats on the sofa.",
+      "options": [
+        {
+          "id": "a",
+          "text": "are",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "is",
+          "misconception": "X.there.agree"
+        },
+        {
+          "id": "c",
+          "text": "have",
+          "misconception": "X.there.have"
+        }
+      ],
+      "explanation": "There 뒤 be동사는 뒤의 진짜 주어 two cats(복수)에 맞춰 are예요.",
+      "intent": "There is/are에서 진짜 주어가 뒤에 있다는 것을 아는지 확인해요.",
+      "id": "X.T07",
+      "concept": "X.there"
+    },
+    {
+      "concepts": [
+        "X.there"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "There ___ some milk in the cup.",
+      "options": [
+        {
+          "id": "a",
+          "text": "is",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "are",
+          "misconception": "X.there.uncountable"
+        },
+        {
+          "id": "c",
+          "text": "has",
+          "misconception": "X.there.have"
+        }
+      ],
+      "explanation": "milk는 셀 수 없는 명사라 단수 취급해서 There is예요.",
+      "intent": "바로 앞 문제와 짝이에요. 셀 수 없는 명사에는 is를 쓰는지 확인해요.",
+      "id": "X.T08",
+      "concept": "X.there"
+    },
+    {
+      "concepts": [
+        "X.negative",
+        "X.imperative"
+      ],
+      "level": "E",
+      "type": "order",
+      "question": "단어를 배열해 문장을 만드세요: 복도에서 뛰지 마.",
+      "tokens": [
+        "Don't",
+        "run",
+        "in the hallway."
+      ],
+      "answer": [
+        "Don't",
+        "run",
+        "in the hallway."
+      ],
+      "explanation": "부정 명령은 Don't + 동사원형이에요.",
+      "intent": "부정 명령문을 직접 만들 수 있는지 확인해요.",
+      "id": "X.T09",
+      "concept": "X.negative"
+    },
+    {
+      "concepts": [
+        "X.question"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "Who ___ the window?",
+      "options": [
+        {
+          "id": "a",
+          "text": "broke",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "did break",
+          "misconception": "X.question.subject_wh"
+        },
+        {
+          "id": "c",
+          "text": "did he break",
+          "misconception": "X.question.subject_wh"
+        }
+      ],
+      "explanation": "의문사 Who가 주어라서 do 없이 평서문처럼 동사가 바로 와요.",
+      "intent": "의문사가 주어일 때는 do를 쓰지 않는다는 것을 아는지 확인해요.",
+      "id": "X.T10",
+      "concept": "X.question"
+    },
+    {
+      "concepts": [
+        "X.tag"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "It's hot today, ___?",
+      "options": [
+        {
+          "id": "a",
+          "text": "isn't it",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "is it",
+          "misconception": "X.tag.same_polarity"
+        },
+        {
+          "id": "c",
+          "text": "doesn't it",
+          "misconception": "X.tag.wrong_aux"
+        }
+      ],
+      "explanation": "앞이 긍정 be동사 문장이라 꼬리는 부정 isn't it?이에요.",
+      "intent": "부가의문문은 앞 문장과 반대(긍정↔부정)이고 같은 종류 동사를 쓰는지 확인해요.",
+      "id": "X.T11",
+      "concept": "X.tag"
+    },
+    {
+      "concepts": [
+        "X.tag"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "He didn't come to school, ___?",
+      "options": [
+        {
+          "id": "a",
+          "text": "did he",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "didn't he",
+          "misconception": "X.tag.same_polarity"
+        },
+        {
+          "id": "c",
+          "text": "was he",
+          "misconception": "X.tag.wrong_aux"
+        }
+      ],
+      "explanation": "앞이 부정 과거 일반동사 문장이라 꼬리는 긍정 did he?예요.",
+      "intent": "바로 앞 문제와 짝이에요. 앞이 부정이면 꼬리는 긍정이 되는지 확인해요.",
+      "id": "X.T12",
+      "concept": "X.tag"
+    },
+    {
+      "concepts": [
+        "X.tag"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "Tom plays the guitar, ___?",
+      "options": [
+        {
+          "id": "a",
+          "text": "doesn't he",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "doesn't Tom",
+          "misconception": "X.tag.noun_subject"
+        },
+        {
+          "id": "c",
+          "text": "isn't he",
+          "misconception": "X.tag.wrong_aux"
+        }
+      ],
+      "explanation": "일반동사 현재 3인칭 문장이라 doesn't, 꼬리의 주어는 대명사 he로 바꿔요.",
+      "intent": "부가의문문에서 명사 주어를 대명사로 바꾸는지 확인해요.",
+      "id": "X.T13",
+      "concept": "X.tag"
+    },
+    {
+      "concepts": [
+        "X.exclamation"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "___ a beautiful day it is!",
+      "options": [
+        {
+          "id": "a",
+          "text": "What",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "How",
+          "misconception": "X.exclamation.what_how"
+        },
+        {
+          "id": "c",
+          "text": "Very"
+        }
+      ],
+      "explanation": "감탄하는 덩어리에 명사(day)가 있으니 What이에요.",
+      "intent": "명사가 있으면 What, 없으면 How라는 기준을 아는지 확인해요.",
+      "id": "X.T14",
+      "concept": "X.exclamation"
+    },
+    {
+      "concepts": [
+        "X.exclamation"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "___ beautiful the flowers are!",
+      "options": [
+        {
+          "id": "a",
+          "text": "How",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "What",
+          "misconception": "X.exclamation.what_how"
+        },
+        {
+          "id": "c",
+          "text": "What a",
+          "misconception": "X.exclamation.article"
+        }
+      ],
+      "explanation": "앞으로 나간 말이 형용사(beautiful)뿐이라 How예요.",
+      "intent": "바로 앞 문제와 짝이에요. 명사 없이 형용사만 있으면 How를 고르는지 확인해요.",
+      "id": "X.T15",
+      "concept": "X.exclamation"
+    },
+    {
+      "concepts": [
+        "X.ellipsis"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I like pizza. - So ___ I.",
+      "options": [
+        {
+          "id": "a",
+          "text": "do",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "am",
+          "misconception": "X.ellipsis.wrong_aux"
+        },
+        {
+          "id": "c",
+          "text": "like"
+        }
+      ],
+      "explanation": "앞 문장이 일반동사 현재라서 do로 받아요. \"나도 그래\"예요.",
+      "intent": "So + 동사 + 주어에서 앞 문장의 동사 종류를 따라가는지 확인해요.",
+      "id": "X.T16",
+      "concept": "X.ellipsis"
+    },
+    {
+      "concepts": [
+        "X.ellipsis"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I can't swim. - ___ can I.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Neither",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "So",
+          "misconception": "X.ellipsis.so_neither"
+        },
+        {
+          "id": "c",
+          "text": "Either"
+        }
+      ],
+      "explanation": "부정 문장에 \"나도 못 해\"라고 맞장구칠 때는 Neither예요.",
+      "intent": "긍정 맞장구(So)와 부정 맞장구(Neither)를 구분하는지 확인해요.",
+      "id": "X.T17",
+      "concept": "X.ellipsis"
+    },
+    {
+      "concepts": [
+        "X.exclamation"
+      ],
+      "level": "M",
+      "type": "order",
+      "question": "단어를 배열해 문장을 만드세요: 그는 정말 빨리 달리는구나!",
+      "tokens": [
+        "How",
+        "fast",
+        "he runs!"
+      ],
+      "answer": [
+        "How",
+        "fast",
+        "he runs!"
+      ],
+      "explanation": "How + 부사 + 주어 + 동사 순서예요. 의문문처럼 동사를 앞으로 보내지 않아요.",
+      "intent": "감탄문의 어순(주어 + 동사)을 직접 배열하며 확인해요.",
+      "id": "X.T18",
+      "concept": "X.exclamation"
+    },
+    {
+      "concepts": [
+        "X.speech"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "He said, \"I am tired.\" → He said that he ___ tired.",
+      "options": [
+        {
+          "id": "a",
+          "text": "was",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "is",
+          "misconception": "X.speech.tense"
+        },
+        {
+          "id": "c",
+          "text": "am",
+          "misconception": "X.speech.person"
+        }
+      ],
+      "explanation": "전달동사 said가 과거라서 전하는 내용도 과거 was로 바꿔요. I는 전하는 사람 입장에서 he가 돼요.",
+      "intent": "화법 전환에서 인칭과 시제를 함께 바꾸는지 확인해요.",
+      "id": "X.T19",
+      "concept": "X.speech"
+    },
+    {
+      "concepts": [
+        "X.speech",
+        "X.question"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "She said to me, \"Where do you live?\" → She asked me where ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "I lived",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "did I live",
+          "misconception": "X.speech.q_order"
+        },
+        {
+          "id": "c",
+          "text": "you lived",
+          "misconception": "X.speech.person"
+        }
+      ],
+      "explanation": "의문문을 전할 때는 의문사 + 주어 + 동사 순서이고, you는 me 입장에서 I, 시제는 과거로 바꿔요.",
+      "intent": "의문문 화법 전환의 어순·인칭·시제를 모두 맞추는지 확인해요.",
+      "id": "X.T20",
+      "concept": "X.speech"
+    },
+    {
+      "concepts": [
+        "X.speech",
+        "X.imperative"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "Mom said to me, \"Don't be late.\" → Mom told me ___ late.",
+      "options": [
+        {
+          "id": "a",
+          "text": "not to be",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "don't be",
+          "misconception": "X.speech.imperative"
+        },
+        {
+          "id": "c",
+          "text": "to not be"
+        }
+      ],
+      "explanation": "명령문을 전할 때는 tell + 사람 + to부정사, 부정은 not to예요.",
+      "intent": "명령문 화법 전환을 to부정사로 바꾸는지 확인해요.",
+      "id": "X.T21",
+      "concept": "X.speech"
+    },
+    {
+      "concepts": [
+        "X.inversion"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "Never ___ such a big fish.",
+      "options": [
+        {
+          "id": "a",
+          "text": "have I seen",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "I have seen",
+          "misconception": "X.inversion.no_inv"
+        },
+        {
+          "id": "c",
+          "text": "I saw",
+          "misconception": "X.inversion.no_inv"
+        }
+      ],
+      "explanation": "부정어 Never가 문장 맨 앞에 오면 뒤는 의문문 어순(have + 주어 + p.p.)이 돼요.",
+      "intent": "부정어 강조 도치의 어순을 아는지 확인해요.",
+      "id": "X.T22",
+      "concept": "X.inversion"
+    },
+    {
+      "concepts": [
+        "X.inversion"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "Little ___ that he was watching me.",
+      "options": [
+        {
+          "id": "a",
+          "text": "did I know",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "I knew",
+          "misconception": "X.inversion.no_inv"
+        },
+        {
+          "id": "c",
+          "text": "did I knew",
+          "misconception": "X.inversion.do_form"
+        }
+      ],
+      "explanation": "Little이 앞에 오면 의문문 어순이 되고, 일반동사는 did + 주어 + 동사원형이에요.",
+      "intent": "일반동사 문장의 도치에서 did를 쓰고 동사를 원형으로 바꾸는지 확인해요.",
+      "id": "X.T23",
+      "concept": "X.inversion"
+    },
+    {
+      "concepts": [
+        "X.emphasis",
+        "X.ellipsis"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "Tom broke the window. 에서 Tom을 강조한 문장은?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It was Tom that broke the window.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It is Tom that broke the window.",
+          "misconception": "X.emphasis.tense"
+        },
+        {
+          "id": "c",
+          "text": "It was Tom that he broke the window."
+        }
+      ],
+      "explanation": "강조할 말을 It was와 that 사이에 넣고 나머지는 그대로 둬요. 원래 문장이 과거라 It was예요.",
+      "intent": "It ~ that 강조 구문을 시제까지 맞춰 만들 수 있는지 확인해요.",
+      "id": "X.T24",
+      "concept": "X.emphasis"
+    },
+    {
+      "concepts": [
+        "X.emphasis"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "강조 구문이 아닌 것은?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is important that we save water.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It was my sister that made this cake.",
+          "misconception": "X.emphasis.vs_dummy"
+        },
+        {
+          "id": "c",
+          "text": "It was yesterday that I lost my bag.",
+          "misconception": "X.emphasis.vs_dummy"
+        }
+      ],
+      "explanation": "It is와 that을 지우면 \"important we save water\"는 문장이 안 돼요. 그래서 가주어 구문이에요. 나머지 둘은 지워도 완전한 문장이 남아요.",
+      "intent": "모양이 같은 강조 구문과 가주어 구문을 구별하는 방법을 아는지 확인해요.",
+      "id": "X.T25",
+      "concept": "X.emphasis"
+    }
+  ]
+}
