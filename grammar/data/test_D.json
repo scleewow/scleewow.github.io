@@ -1,0 +1,711 @@
+{
+  "area": "D",
+  "title": "꾸미는 말 종합",
+  "count": 15,
+  "questions": [
+    {
+      "concepts": [
+        "D.adj",
+        "D.adv"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "She is a ___ runner.",
+      "options": [
+        {
+          "id": "a",
+          "text": "fast",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "fastly",
+          "misconception": "D.adv.ly_only"
+        },
+        {
+          "id": "c",
+          "text": "fasts",
+          "misconception": "D.adj.plural_s"
+        }
+      ],
+      "explanation": "runner(명사)를 꾸미니 형용사 fast예요. fast는 형용사와 부사 모양이 같아서 fastly라는 말은 없어요.",
+      "intent": "명사를 꾸미는 자리에 형용사를 쓰고, 모든 부사가 -ly로 끝나는 건 아니라는 것을 아는지 확인해요.",
+      "id": "D.T01",
+      "concept": "D.adj"
+    },
+    {
+      "concepts": [
+        "D.adv",
+        "D.adj"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "She runs very ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "fast",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "fastly",
+          "misconception": "D.adv.ly_only"
+        },
+        {
+          "id": "c",
+          "text": "quick"
+        }
+      ],
+      "explanation": "runs(동사)를 꾸미니 부사가 필요해요. fast는 부사로도 그대로 fast예요. quick의 부사는 quickly예요.",
+      "intent": "바로 앞 문제와 짝이에요. 같은 fast가 형용사도 되고 부사도 되는 것을 아는지 확인해요.",
+      "id": "D.T02",
+      "concept": "D.adv"
+    },
+    {
+      "concepts": [
+        "D.adv"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "He speaks English ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "well",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "good",
+          "misconception": "D.adv.good_well"
+        },
+        {
+          "id": "c",
+          "text": "goodly"
+        }
+      ],
+      "explanation": "speaks(동사)를 꾸미는 부사 자리예요. good의 부사는 well이에요.",
+      "intent": "good(형용사)과 well(부사)을 구분하는지 확인해요.",
+      "id": "D.T03",
+      "concept": "D.adv"
+    },
+    {
+      "concepts": [
+        "D.adj"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "I have ___ umbrella.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a red",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "an red",
+          "misconception": "D.adj.a_an"
+        },
+        {
+          "id": "c",
+          "text": "red a",
+          "misconception": "D.adj.order"
+        }
+      ],
+      "explanation": "a/an은 바로 뒤 단어의 소리로 정해요. red가 자음 소리라 a red umbrella예요. 순서는 관사 → 형용사 → 명사예요.",
+      "intent": "형용사가 끼어들 때 a/an을 형용사 소리에 맞추는지, 어순을 지키는지 확인해요.",
+      "id": "D.T04",
+      "concept": "D.adj"
+    },
+    {
+      "concepts": [
+        "D.adj"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "They are ___ dogs.",
+      "options": [
+        {
+          "id": "a",
+          "text": "big",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "bigs",
+          "misconception": "D.adj.plural_s"
+        },
+        {
+          "id": "c",
+          "text": "a big"
+        }
+      ],
+      "explanation": "영어 형용사는 꾸미는 명사가 복수여도 모양이 바뀌지 않아요. 복수라서 a도 쓰지 않아요.",
+      "intent": "형용사에 복수 -s를 붙이는 실수를 하지 않는지 확인해요.",
+      "id": "D.T05",
+      "concept": "D.adj"
+    },
+    {
+      "concepts": [
+        "D.prep"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "I get up ___ 7 o'clock ___ Monday.",
+      "options": [
+        {
+          "id": "a",
+          "text": "at / on",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "on / at",
+          "misconception": "D.prep.time"
+        },
+        {
+          "id": "c",
+          "text": "in / in",
+          "misconception": "D.prep.time"
+        }
+      ],
+      "explanation": "정확한 시각 앞에는 at, 요일 앞에는 on을 써요.",
+      "intent": "시간 전치사 at(시각)과 on(요일)을 한 문장에서 비교하며 확인해요.",
+      "id": "D.T06",
+      "concept": "D.prep"
+    },
+    {
+      "concepts": [
+        "D.prep"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "The cat is ___ the box.",
+      "options": [
+        {
+          "id": "a",
+          "text": "in",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "at",
+          "misconception": "D.prep.place"
+        },
+        {
+          "id": "c",
+          "text": "to"
+        }
+      ],
+      "explanation": "상자 \"안에\" 있으니 in이에요. at은 \"~에(지점)\", to는 방향(~로)이에요.",
+      "intent": "위치를 나타내는 전치사의 기본 뜻을 아는지 확인해요.",
+      "id": "D.T07",
+      "concept": "D.prep"
+    },
+    {
+      "concepts": [
+        "D.adj",
+        "D.prep"
+      ],
+      "level": "E",
+      "type": "order",
+      "question": "단어를 배열해 문장을 만드세요: 탁자 위에 귀여운 고양이가 있다.",
+      "tokens": [
+        "There is",
+        "a cute cat",
+        "on the table."
+      ],
+      "answer": [
+        "There is",
+        "a cute cat",
+        "on the table."
+      ],
+      "explanation": "형용사 cute는 명사 cat 앞에, 장소를 나타내는 on the table은 문장 뒤에 와요.",
+      "intent": "형용사와 전치사구가 각자 어디에 들어가는지 직접 배열하며 확인해요.",
+      "id": "D.T08",
+      "concept": "D.adj"
+    },
+    {
+      "concepts": [
+        "D.adj_vs_adv"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "You look ___ today.",
+      "options": [
+        {
+          "id": "a",
+          "text": "happy",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "happily",
+          "misconception": "D.adj_vs_adv.adv_complement"
+        },
+        {
+          "id": "c",
+          "text": "happiness"
+        }
+      ],
+      "explanation": "look은 \"~하게 보이다\"라는 2형식 동사라 뒤에 주어 상태를 설명하는 형용사가 와요. 한국어 \"~하게\"에 끌려 부사를 쓰면 안 돼요.",
+      "intent": "한국어 해석(행복하게)에 끌려 보어 자리에 부사를 쓰는 실수를 점검해요.",
+      "id": "D.T09",
+      "concept": "D.adj_vs_adv"
+    },
+    {
+      "concepts": [
+        "D.adj_vs_adv"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "She smiled ___ at me.",
+      "options": [
+        {
+          "id": "a",
+          "text": "happily",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "happy",
+          "misconception": "D.adj_vs_adv.adj_modifier"
+        },
+        {
+          "id": "c",
+          "text": "happiness"
+        }
+      ],
+      "explanation": "smiled는 동작이고 \"어떻게\" 웃었는지를 꾸미니 부사 happily예요.",
+      "intent": "바로 앞 문제와 짝이에요. 동작을 꾸밀 때는 부사를 쓰는지 확인해요.",
+      "id": "D.T10",
+      "concept": "D.adj_vs_adv"
+    },
+    {
+      "concepts": [
+        "D.adv"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I studied ___ for the test.",
+      "options": [
+        {
+          "id": "a",
+          "text": "hard",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "hardly",
+          "misconception": "D.adv.hardly"
+        },
+        {
+          "id": "c",
+          "text": "hardy"
+        }
+      ],
+      "explanation": "\"열심히\" 공부했다는 부사는 hard예요. hardly는 \"거의 ~않다\"라는 전혀 다른 뜻이에요.",
+      "intent": "hard와 hardly처럼 -ly를 붙이면 뜻이 바뀌는 단어를 아는지 확인해요.",
+      "id": "D.T11",
+      "concept": "D.adv"
+    },
+    {
+      "concepts": [
+        "D.freq"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "She ___ late for school.",
+      "options": [
+        {
+          "id": "a",
+          "text": "is never",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "never is",
+          "misconception": "D.freq.before_be"
+        },
+        {
+          "id": "c",
+          "text": "is not never",
+          "misconception": "D.freq.double_neg"
+        }
+      ],
+      "explanation": "빈도부사는 be동사 뒤에 와요. never 자체가 부정이라 not을 또 쓰지 않아요.",
+      "intent": "be동사 문장에서 빈도부사의 위치, 그리고 never와 not을 겹쳐 쓰지 않는지 확인해요.",
+      "id": "D.T12",
+      "concept": "D.freq"
+    },
+    {
+      "concepts": [
+        "D.freq"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "He ___ breakfast.",
+      "options": [
+        {
+          "id": "a",
+          "text": "always eats",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "eats always",
+          "misconception": "D.freq.after_verb"
+        },
+        {
+          "id": "c",
+          "text": "always eat"
+        }
+      ],
+      "explanation": "빈도부사는 일반동사 앞에 와요. 주어 He가 3인칭 단수라 eats예요.",
+      "intent": "바로 앞 문제와 짝이에요. 일반동사 문장에서는 빈도부사가 동사 앞에 오는지 확인해요.",
+      "id": "D.T13",
+      "concept": "D.freq"
+    },
+    {
+      "concepts": [
+        "D.compare"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "This box is ___ than that one.",
+      "options": [
+        {
+          "id": "a",
+          "text": "heavier",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "more heavy",
+          "misconception": "D.compare.long_er"
+        },
+        {
+          "id": "c",
+          "text": "more heavier",
+          "misconception": "D.compare.double"
+        }
+      ],
+      "explanation": "heavy는 짧은 단어라 -er을 붙여요. y로 끝나면 y를 i로 바꿔 heavier예요. more와 -er을 함께 쓰면 안 돼요.",
+      "intent": "비교급을 만드는 두 방법(-er / more)을 구분하고 겹쳐 쓰지 않는지 확인해요.",
+      "id": "D.T14",
+      "concept": "D.compare"
+    },
+    {
+      "concepts": [
+        "D.compare"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "This is the ___ movie of the year.",
+      "options": [
+        {
+          "id": "a",
+          "text": "most interesting",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "interestingest",
+          "misconception": "D.compare.long_er"
+        },
+        {
+          "id": "c",
+          "text": "more interesting"
+        }
+      ],
+      "explanation": "긴 단어 interesting의 최상급은 the most interesting이에요. \"올해 중에 가장\"이라 최상급이에요.",
+      "intent": "긴 형용사의 최상급과, 비교급·최상급을 상황으로 고르는지 확인해요.",
+      "id": "D.T15",
+      "concept": "D.compare"
+    },
+    {
+      "concepts": [
+        "D.compare"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "He is the tallest ___ my class.",
+      "options": [
+        {
+          "id": "a",
+          "text": "in",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "of",
+          "misconception": "D.compare.in_of"
+        },
+        {
+          "id": "c",
+          "text": "than"
+        }
+      ],
+      "explanation": "최상급 뒤 범위가 장소·집단(my class)이면 in, 같은 종류의 무리(of the three)면 of예요.",
+      "intent": "최상급 뒤 in과 of를 구분하는지 확인해요.",
+      "id": "D.T16",
+      "concept": "D.compare"
+    },
+    {
+      "concepts": [
+        "D.compare"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "Your idea is ___ than mine.",
+      "options": [
+        {
+          "id": "a",
+          "text": "better",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "gooder",
+          "misconception": "D.compare.irregular"
+        },
+        {
+          "id": "c",
+          "text": "more good",
+          "misconception": "D.compare.irregular"
+        }
+      ],
+      "explanation": "good의 비교급은 불규칙이라 better예요.",
+      "intent": "불규칙 비교급을 아는지 확인해요.",
+      "id": "D.T17",
+      "concept": "D.compare"
+    },
+    {
+      "concepts": [
+        "D.as_as",
+        "D.compare"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "My bag is as ___ as yours.",
+      "options": [
+        {
+          "id": "a",
+          "text": "big",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "bigger",
+          "misconception": "D.as_as.comparative_inside"
+        },
+        {
+          "id": "c",
+          "text": "biggest"
+        }
+      ],
+      "explanation": "as ~ as 사이에는 원래 모양(원급)이 와요. \"네 것만큼 크다\"예요.",
+      "intent": "원급 비교와 비교급을 섞어 쓰는 실수를 점검해요.",
+      "id": "D.T18",
+      "concept": "D.as_as"
+    },
+    {
+      "concepts": [
+        "D.as_as"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "Tom is not as tall as Jim. 의 뜻은?",
+      "options": [
+        {
+          "id": "a",
+          "text": "톰은 짐만큼 크지 않다. (짐이 더 크다)",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "톰은 짐과 키가 같다.",
+          "misconception": "D.as_as.not_meaning"
+        },
+        {
+          "id": "c",
+          "text": "톰이 짐보다 크다.",
+          "misconception": "D.as_as.not_meaning"
+        }
+      ],
+      "explanation": "not as ~ as는 \"~만큼 …하지 않다\"라서 짐이 더 커요.",
+      "intent": "not as ~ as의 뜻을 정확히 해석하는지 확인해요.",
+      "id": "D.T19",
+      "concept": "D.as_as"
+    },
+    {
+      "concepts": [
+        "D.compare_adv",
+        "D.compare"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "Today is ___ colder than yesterday.",
+      "options": [
+        {
+          "id": "a",
+          "text": "much",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "very",
+          "misconception": "D.compare_adv.very"
+        },
+        {
+          "id": "c",
+          "text": "more",
+          "misconception": "D.compare.double"
+        }
+      ],
+      "explanation": "비교급을 \"훨씬\"으로 강조할 때는 much, far, even, a lot을 써요. very는 비교급을 꾸미지 못해요.",
+      "intent": "비교급 강조에 very를 쓰는 실수를 점검해요.",
+      "id": "D.T20",
+      "concept": "D.compare_adv"
+    },
+    {
+      "concepts": [
+        "D.compare",
+        "D.prep"
+      ],
+      "level": "M",
+      "type": "order",
+      "question": "단어를 배열해 문장을 만드세요: 이것은 세계에서 가장 긴 강이다.",
+      "tokens": [
+        "This is",
+        "the longest river",
+        "in the world."
+      ],
+      "answer": [
+        "This is",
+        "the longest river",
+        "in the world."
+      ],
+      "explanation": "최상급 the longest가 명사 river 앞에 오고, 범위 in the world가 뒤에 와요.",
+      "intent": "최상급 문장을 범위 표현까지 넣어 직접 만들 수 있는지 확인해요.",
+      "id": "D.T21",
+      "concept": "D.compare"
+    },
+    {
+      "concepts": [
+        "D.compare_adv"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "The more you practice, ___ you will become.",
+      "options": [
+        {
+          "id": "a",
+          "text": "the better",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "better",
+          "misconception": "D.compare_adv.the_the"
+        },
+        {
+          "id": "c",
+          "text": "the best"
+        }
+      ],
+      "explanation": "\"~할수록 더 …하다\"는 the + 비교급, the + 비교급이에요. 뒤쪽에도 the가 필요해요.",
+      "intent": "the 비교급, the 비교급 구문의 모양을 정확히 아는지 확인해요.",
+      "id": "D.T22",
+      "concept": "D.compare_adv"
+    },
+    {
+      "concepts": [
+        "D.compare_adv"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "He is taller than any other ___ in his class.",
+      "options": [
+        {
+          "id": "a",
+          "text": "student",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "students",
+          "misconception": "D.compare_adv.any_other_plural"
+        },
+        {
+          "id": "c",
+          "text": "the student"
+        }
+      ],
+      "explanation": "any other 뒤에는 단수 명사가 와요. \"반의 다른 어떤 학생보다 크다\" = 가장 크다는 최상급의 뜻이에요.",
+      "intent": "비교급으로 최상급 뜻을 나타내는 표현과 그 뒤 명사의 수를 아는지 확인해요.",
+      "id": "D.T23",
+      "concept": "D.compare_adv"
+    },
+    {
+      "concepts": [
+        "D.compare_adv"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "Seoul is one of the biggest ___ in the world.",
+      "options": [
+        {
+          "id": "a",
+          "text": "cities",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "city",
+          "misconception": "D.compare_adv.one_of_singular"
+        },
+        {
+          "id": "c",
+          "text": "citys"
+        }
+      ],
+      "explanation": "one of the + 최상급 뒤에는 \"여러 개 중 하나\"라서 복수 명사가 와요. city의 복수는 cities예요.",
+      "intent": "바로 앞 문제와 반대로 복수가 오는 경우예요. any other(단수)와 one of(복수)를 구분하는지 확인해요.",
+      "id": "D.T24",
+      "concept": "D.compare_adv"
+    },
+    {
+      "concepts": [
+        "D.compare_adv",
+        "D.as_as"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "This room is ___ that one. (저 방보다 세 배 크다)",
+      "options": [
+        {
+          "id": "a",
+          "text": "three times as large as",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "as large as three times",
+          "misconception": "D.as_as.multiplier_position"
+        },
+        {
+          "id": "c",
+          "text": "as three times large as",
+          "misconception": "D.as_as.multiplier_position"
+        }
+      ],
+      "explanation": "\"몇 배\"는 배수를 as 앞에 둬서 three times as large as예요.",
+      "intent": "배수 비교 표현에서 배수의 위치를 아는지 확인해요.",
+      "id": "D.T25",
+      "concept": "D.compare_adv"
+    }
+  ]
+}
