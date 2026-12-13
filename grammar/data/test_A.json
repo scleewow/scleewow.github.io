@@ -1,0 +1,716 @@
+{
+  "area": "A",
+  "title": "동사의 태도 종합",
+  "count": 15,
+  "questions": [
+    {
+      "concepts": [
+        "A.can"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "My sister can ___ very well.",
+      "options": [
+        {
+          "id": "a",
+          "text": "swim",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "swims",
+          "misconception": "A.can.verb_s"
+        },
+        {
+          "id": "c",
+          "text": "to swim",
+          "misconception": "A.can.to"
+        }
+      ],
+      "explanation": "can 뒤에는 주어와 상관없이 동사원형이 와요. 그래서 swims나 to swim이 아니라 swim이에요.",
+      "intent": "조동사 뒤 동사원형 규칙을 3인칭 단수 주어에서도 지키는지 확인해요.",
+      "id": "A.T01",
+      "concept": "A.can"
+    },
+    {
+      "concepts": [
+        "A.can"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "___ you play the piano?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Can",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Do you can",
+          "misconception": "A.can.do_question"
+        },
+        {
+          "id": "c",
+          "text": "Are"
+        }
+      ],
+      "explanation": "can 문장의 의문문은 can을 주어 앞으로 보내요. do를 함께 쓰지 않아요.",
+      "intent": "조동사 의문문을 일반동사 의문문(do)과 섞지 않는지 확인해요.",
+      "id": "A.T02",
+      "concept": "A.can"
+    },
+    {
+      "concepts": [
+        "A.can"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "Can I use your pencil? 에서 Can의 뜻은?",
+      "options": [
+        {
+          "id": "a",
+          "text": "~해도 될까요? (허락)",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "~할 수 있니? (능력)",
+          "misconception": "A.can.meaning"
+        },
+        {
+          "id": "c",
+          "text": "~해야 하니? (의무)"
+        }
+      ],
+      "explanation": "\"연필 좀 써도 돼?\"라고 허락을 구하는 말이에요. can은 능력(~할 수 있다)과 허락(~해도 된다) 두 가지 뜻이 있어요.",
+      "intent": "같은 can이라도 상황에 따라 능력과 허락을 구분하는지 확인해요.",
+      "id": "A.T03",
+      "concept": "A.can"
+    },
+    {
+      "concepts": [
+        "A.can"
+      ],
+      "level": "E",
+      "type": "order",
+      "question": "단어를 배열해 문장을 만드세요: 나는 자전거를 탈 수 없다.",
+      "tokens": [
+        "I",
+        "can't ride",
+        "a bike."
+      ],
+      "answer": [
+        "I",
+        "can't ride",
+        "a bike."
+      ],
+      "explanation": "can의 부정은 can't(cannot)이고, 뒤에 동사원형 ride가 와요.",
+      "intent": "조동사 부정문을 직접 만들 수 있는지 확인해요.",
+      "id": "A.T04",
+      "concept": "A.can"
+    },
+    {
+      "concepts": [
+        "A.semi_modal",
+        "A.modal_basic"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "Tomorrow is Sunday. You ___ get up early.",
+      "options": [
+        {
+          "id": "a",
+          "text": "don't have to",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "must not",
+          "misconception": "A.semi_modal.mustnot_donthave"
+        },
+        {
+          "id": "c",
+          "text": "should to",
+          "misconception": "A.modal_basic.double"
+        }
+      ],
+      "explanation": "일요일이라 일찍 일어날 \"필요가 없다\"는 뜻이에요. don't have to는 \"~할 필요 없다\", must not은 \"~하면 안 된다\"(금지)예요.",
+      "intent": "한국어로 비슷해 보이는 must not(금지)과 don't have to(불필요)를 구분하는지 확인해요.",
+      "id": "A.T05",
+      "concept": "A.semi_modal"
+    },
+    {
+      "concepts": [
+        "A.semi_modal",
+        "A.modal_basic"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "You ___ touch the stove. It's very hot!",
+      "options": [
+        {
+          "id": "a",
+          "text": "must not",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "don't have to",
+          "misconception": "A.semi_modal.mustnot_donthave"
+        },
+        {
+          "id": "c",
+          "text": "may",
+          "misconception": "A.modal_basic.may_meaning"
+        }
+      ],
+      "explanation": "뜨거운 난로를 만지면 \"안 된다\"는 금지라서 must not이에요.",
+      "intent": "바로 앞 문제와 짝이에요. 금지 상황에서 must not을 고르는지 확인해요.",
+      "id": "A.T06",
+      "concept": "A.semi_modal"
+    },
+    {
+      "concepts": [
+        "A.semi_modal"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I ___ go to school by bus, but now I walk.",
+      "options": [
+        {
+          "id": "a",
+          "text": "used to",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "am used to",
+          "misconception": "A.semi_modal.used_to"
+        },
+        {
+          "id": "c",
+          "text": "use to",
+          "misconception": "A.semi_modal.form"
+        }
+      ],
+      "explanation": "\"예전에는 ~했지만 지금은 아니다\"라는 과거의 습관이라 used to + 동사원형이에요.",
+      "intent": "used to(과거 습관)를 be used to(익숙하다)와 혼동하지 않는지 확인해요.",
+      "id": "A.T07",
+      "concept": "A.semi_modal"
+    },
+    {
+      "concepts": [
+        "A.semi_modal",
+        "A.can"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I will ___ swim next year.",
+      "options": [
+        {
+          "id": "a",
+          "text": "be able to",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "can",
+          "misconception": "A.modal_basic.double"
+        },
+        {
+          "id": "c",
+          "text": "can to",
+          "misconception": "A.can.to"
+        }
+      ],
+      "explanation": "조동사 두 개(will can)는 함께 쓸 수 없어요. 미래의 능력은 will be able to로 나타내요.",
+      "intent": "조동사를 겹쳐 쓰지 않고 준조동사로 바꿔 쓸 수 있는지 확인해요.",
+      "id": "A.T08",
+      "concept": "A.semi_modal"
+    },
+    {
+      "concepts": [
+        "A.semi_modal"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "You'd better ___ an umbrella.",
+      "options": [
+        {
+          "id": "a",
+          "text": "take",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "to take",
+          "misconception": "A.semi_modal.had_better_form"
+        },
+        {
+          "id": "c",
+          "text": "taking"
+        }
+      ],
+      "explanation": "had better(You'd better)는 조동사처럼 쓰여서 뒤에 동사원형이 와요.",
+      "intent": "had better 뒤에 to를 넣는 실수를 점검해요.",
+      "id": "A.T09",
+      "concept": "A.semi_modal"
+    },
+    {
+      "concepts": [
+        "A.inference",
+        "A.modal_basic"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "He has worked all day. He ___ be tired.",
+      "options": [
+        {
+          "id": "a",
+          "text": "must",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "can't",
+          "misconception": "A.inference.strength"
+        },
+        {
+          "id": "c",
+          "text": "has to",
+          "misconception": "A.inference.must_only_duty"
+        }
+      ],
+      "explanation": "하루 종일 일했다는 근거로 \"피곤한 게 틀림없다\"고 강하게 추측해요. 추측의 must예요. has to는 의무만 나타내요.",
+      "intent": "must에 의무뿐 아니라 강한 추측의 뜻도 있다는 것을 아는지 확인해요.",
+      "id": "A.T10",
+      "concept": "A.inference"
+    },
+    {
+      "concepts": [
+        "A.inference"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "She just ate a big lunch. She ___ be hungry.",
+      "options": [
+        {
+          "id": "a",
+          "text": "can't",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "must not",
+          "misconception": "A.inference.mustnot_for_cant"
+        },
+        {
+          "id": "c",
+          "text": "must",
+          "misconception": "A.inference.strength"
+        }
+      ],
+      "explanation": "방금 많이 먹었으니 \"배고플 리가 없다\"예요. 강한 부정 추측은 must not이 아니라 can't예요.",
+      "intent": "바로 앞 문제와 짝이에요. must의 반대 추측으로 can't를 쓰는지 확인해요.",
+      "id": "A.T11",
+      "concept": "A.inference"
+    },
+    {
+      "concepts": [
+        "A.cond_real",
+        "A.subj_past"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "If it ___ tomorrow, we will stay home.",
+      "options": [
+        {
+          "id": "a",
+          "text": "rains",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "will rain",
+          "misconception": "A.cond_real.will_in_if"
+        },
+        {
+          "id": "c",
+          "text": "rained",
+          "misconception": "A.cond_real.vs_subj"
+        }
+      ],
+      "explanation": "내일 실제로 비가 올 수도 있는 일이라 조건문이에요. 조건의 if절은 미래 일도 현재형으로 써요.",
+      "intent": "일어날 수 있는 일(조건문)과 사실이 아닌 상상(가정법)을 구분하는지 확인해요.",
+      "id": "A.T12",
+      "concept": "A.cond_real"
+    },
+    {
+      "concepts": [
+        "A.subj_past",
+        "A.cond_real"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "If I ___ a bird, I could fly to you.",
+      "options": [
+        {
+          "id": "a",
+          "text": "were",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "am",
+          "misconception": "A.subj_past.present_if"
+        },
+        {
+          "id": "c",
+          "text": "will be"
+        }
+      ],
+      "explanation": "나는 새가 아니에요. 지금 사실과 반대되는 상상이라 가정법 과거, be동사는 were예요.",
+      "intent": "바로 앞 문제와 짝이에요. 이번엔 사실이 아닌 상상이라 시제를 한 칸 과거로 옮기는지 확인해요.",
+      "id": "A.T13",
+      "concept": "A.subj_past"
+    },
+    {
+      "concepts": [
+        "A.subj_past"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "If I had more time, I ___ you.",
+      "options": [
+        {
+          "id": "a",
+          "text": "would help",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "will help",
+          "misconception": "A.subj_past.will_main"
+        },
+        {
+          "id": "c",
+          "text": "helped"
+        }
+      ],
+      "explanation": "if절이 과거형(had)인 가정법 과거라서 주절은 would + 동사원형이에요.",
+      "intent": "가정법 과거의 주절에 will을 쓰는 실수를 점검해요.",
+      "id": "A.T14",
+      "concept": "A.subj_past"
+    },
+    {
+      "concepts": [
+        "A.modal_basic"
+      ],
+      "level": "M",
+      "type": "order",
+      "question": "단어를 배열해 문장을 만드세요: 너는 거짓말을 하지 말아야 한다.",
+      "tokens": [
+        "You",
+        "should not",
+        "tell",
+        "a lie."
+      ],
+      "answer": [
+        "You",
+        "should not",
+        "tell",
+        "a lie."
+      ],
+      "explanation": "\"~하지 말아야 한다\"는 충고의 부정 should not이고, 뒤에 동사원형 tell이 와요.",
+      "intent": "조동사 + not + 동사원형 순서를 직접 만들 수 있는지 확인해요.",
+      "id": "A.T15",
+      "concept": "A.modal_basic"
+    },
+    {
+      "concepts": [
+        "A.modal_perfect",
+        "A.inference"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "The ground is wet. It ___ last night.",
+      "options": [
+        {
+          "id": "a",
+          "text": "must have rained",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "must rain",
+          "misconception": "A.modal_perfect.as_duty"
+        },
+        {
+          "id": "c",
+          "text": "should have rained",
+          "misconception": "A.modal_perfect.meaning"
+        }
+      ],
+      "explanation": "땅이 젖은 지금의 근거로 어젯밤 일을 강하게 추측해요. 과거에 대한 추측은 must have p.p.예요.",
+      "intent": "지금에 대한 추측(must)과 과거에 대한 추측(must have p.p.)을 구분하는지 확인해요.",
+      "id": "A.T16",
+      "concept": "A.modal_perfect"
+    },
+    {
+      "concepts": [
+        "A.modal_perfect"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "I failed the test. I ___ harder.",
+      "options": [
+        {
+          "id": "a",
+          "text": "should have studied",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "must have studied",
+          "misconception": "A.modal_perfect.meaning"
+        },
+        {
+          "id": "c",
+          "text": "should study"
+        }
+      ],
+      "explanation": "공부를 안 해서 떨어졌으니 \"더 공부했어야 했는데\"라는 후회예요. 후회는 should have p.p.예요.",
+      "intent": "should have p.p.(후회)와 must have p.p.(추측)의 뜻을 구분하는지 확인해요.",
+      "id": "A.T17",
+      "concept": "A.modal_perfect"
+    },
+    {
+      "concepts": [
+        "A.subj_pp",
+        "A.subj_past"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "If I had known his number yesterday, I ___ him.",
+      "options": [
+        {
+          "id": "a",
+          "text": "would have called",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "would call",
+          "misconception": "A.subj_pp.would_base"
+        },
+        {
+          "id": "c",
+          "text": "will call"
+        }
+      ],
+      "explanation": "yesterday의 일, 즉 과거 사실과 반대되는 상상이라 가정법 과거완료예요. 주절은 would have p.p.예요.",
+      "intent": "현재의 상상(가정법 과거)과 과거의 상상(가정법 과거완료)을 시간 표현으로 구분하는지 확인해요.",
+      "id": "A.T18",
+      "concept": "A.subj_pp"
+    },
+    {
+      "concepts": [
+        "A.subj_mixed",
+        "A.subj_pp"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "If I had slept well last night, I ___ so tired now.",
+      "options": [
+        {
+          "id": "a",
+          "text": "wouldn't be",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "wouldn't have been",
+          "misconception": "A.subj_mixed.same_tense"
+        },
+        {
+          "id": "c",
+          "text": "won't be"
+        }
+      ],
+      "explanation": "조건은 어젯밤(과거), 결과는 지금(now)이에요. 결과가 지금이라 would + 동사원형을 써요(혼합 가정법).",
+      "intent": "if절과 주절의 시간이 다를 때 각각에 맞는 시제를 고르는지 확인해요.",
+      "id": "A.T19",
+      "concept": "A.subj_mixed"
+    },
+    {
+      "concepts": [
+        "A.subj_wish"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "I wish I ___ taller.",
+      "options": [
+        {
+          "id": "a",
+          "text": "were",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "am",
+          "misconception": "A.subj_wish.present"
+        },
+        {
+          "id": "c",
+          "text": "had been",
+          "misconception": "A.subj_wish.time_mix"
+        }
+      ],
+      "explanation": "지금 키가 크지 않아서 아쉬운 마음이라 현재 사실의 반대, I wish + 과거형(were)이에요.",
+      "intent": "I wish 뒤에 가정법 시제를 쓰는지, 지금의 아쉬움과 과거의 아쉬움을 구분하는지 확인해요.",
+      "id": "A.T20",
+      "concept": "A.subj_wish"
+    },
+    {
+      "concepts": [
+        "A.subj_wish"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "I wish I ___ harder when I was young.",
+      "options": [
+        {
+          "id": "a",
+          "text": "had studied",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "studied",
+          "misconception": "A.subj_wish.time_mix"
+        },
+        {
+          "id": "c",
+          "text": "study",
+          "misconception": "A.subj_wish.present"
+        }
+      ],
+      "explanation": "어렸을 때(과거)의 일에 대한 아쉬움이라 I wish + had p.p.예요.",
+      "intent": "바로 앞 문제와 짝이에요. 아쉬움의 대상이 과거면 had p.p.로 바꾸는지 확인해요.",
+      "id": "A.T21",
+      "concept": "A.subj_wish"
+    },
+    {
+      "concepts": [
+        "A.subj_wish",
+        "A.subj_past"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "He talks as if he ___ everything, but he doesn't.",
+      "options": [
+        {
+          "id": "a",
+          "text": "knew",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "knows",
+          "misconception": "A.subj_wish.as_if"
+        },
+        {
+          "id": "c",
+          "text": "has known"
+        }
+      ],
+      "explanation": "실제로는 다 알지 못하는데 \"다 아는 것처럼\" 말해요. 사실이 아닌 비유라 as if + 과거형이에요.",
+      "intent": "as if 뒤에도 가정법 시제를 쓴다는 것을 아는지 확인해요.",
+      "id": "A.T22",
+      "concept": "A.subj_wish"
+    },
+    {
+      "concepts": [
+        "A.subj_omit",
+        "A.subj_pp"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "___ I known the truth, I would have told you.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Had",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "If",
+          "misconception": "A.subj_omit.order"
+        },
+        {
+          "id": "c",
+          "text": "Did",
+          "misconception": "A.subj_omit.do"
+        }
+      ],
+      "explanation": "If I had known에서 if를 빼고 had를 주어 앞으로 보낸 모양이에요. 뒤에 would have p.p.가 있어 가정법 과거완료예요.",
+      "intent": "if가 생략된 가정법을 알아보고, 의문문과 헷갈리지 않는지 확인해요.",
+      "id": "A.T23",
+      "concept": "A.subj_omit"
+    },
+    {
+      "concepts": [
+        "A.subj_pp",
+        "A.cond_real"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "As it rained, we didn't go out. = If it ___, we would have gone out.",
+      "options": [
+        {
+          "id": "a",
+          "text": "hadn't rained",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "didn't rain",
+          "misconception": "A.subj_pp.if_form"
+        },
+        {
+          "id": "c",
+          "text": "doesn't rain",
+          "misconception": "A.cond_real.vs_subj"
+        }
+      ],
+      "explanation": "\"비가 와서 안 나갔다\"는 과거 사실의 반대를 상상하려면 가정법 과거완료, if절은 had not p.p.예요.",
+      "intent": "사실 문장을 가정법으로 바꿀 때 시제와 긍정·부정을 함께 뒤집는지 확인해요.",
+      "id": "A.T24",
+      "concept": "A.subj_pp"
+    },
+    {
+      "concepts": [
+        "A.modal_perfect"
+      ],
+      "level": "H",
+      "type": "order",
+      "question": "단어를 배열해 문장을 만드세요: 그가 그런 말을 했을 리가 없다.",
+      "tokens": [
+        "He",
+        "can't have said",
+        "that."
+      ],
+      "answer": [
+        "He",
+        "can't have said",
+        "that."
+      ],
+      "explanation": "과거 일에 대한 강한 부정 추측은 can't have p.p.예요.",
+      "intent": "과거에 대한 부정 추측을 직접 문장으로 만들 수 있는지 확인해요.",
+      "id": "A.T25",
+      "concept": "A.modal_perfect"
+    }
+  ]
+}
