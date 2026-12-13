@@ -1,0 +1,727 @@
+{
+  "area": "T",
+  "title": "동사의 시간 종합",
+  "count": 15,
+  "questions": [
+    {
+      "concepts": [
+        "T.present",
+        "T.progressive"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "Look! The baby ___ now.",
+      "options": [
+        {
+          "id": "a",
+          "text": "is sleeping",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "sleeps",
+          "misconception": "T.present.now"
+        },
+        {
+          "id": "c",
+          "text": "sleeping",
+          "misconception": "T.progressive.no_be"
+        }
+      ],
+      "explanation": "Look!과 now는 \"지금 이 순간 하고 있는 일\"이라는 신호예요. 그래서 현재진행 be + -ing(is sleeping)를 써요.",
+      "intent": "현재시제(평소 습관)와 현재진행(지금 하는 중)을 신호어로 구분하는지 확인해요.",
+      "id": "T.T01",
+      "concept": "T.present"
+    },
+    {
+      "concepts": [
+        "T.present",
+        "T.progressive"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "My dad ___ to work every day.",
+      "options": [
+        {
+          "id": "a",
+          "text": "goes",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "is going",
+          "misconception": "T.present.prog_for_habit"
+        },
+        {
+          "id": "c",
+          "text": "go",
+          "misconception": "T.3sg.missing"
+        }
+      ],
+      "explanation": "every day는 매일 반복되는 습관이라 현재시제예요. 주어 My dad가 3인칭 단수라 goes예요.",
+      "intent": "바로 앞 문제와 짝이에요. 습관에는 진행형이 아니라 현재시제를 쓰는지 확인해요.",
+      "id": "T.T02",
+      "concept": "T.present"
+    },
+    {
+      "concepts": [
+        "T.present",
+        "T.past"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "I ___ my homework yesterday.",
+      "options": [
+        {
+          "id": "a",
+          "text": "did",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "do",
+          "misconception": "T.past.no_change"
+        },
+        {
+          "id": "c",
+          "text": "does"
+        }
+      ],
+      "explanation": "yesterday(어제)는 과거 신호예요. do의 과거형은 불규칙이라 did예요.",
+      "intent": "시간 표현을 보고 현재와 과거를 고르는지, 불규칙 과거형을 아는지 확인해요.",
+      "id": "T.T03",
+      "concept": "T.present"
+    },
+    {
+      "concepts": [
+        "T.past"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "We ___ a movie last night.",
+      "options": [
+        {
+          "id": "a",
+          "text": "watched",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "watch",
+          "misconception": "T.past.no_change"
+        },
+        {
+          "id": "c",
+          "text": "watchted",
+          "misconception": "T.past.spelling"
+        }
+      ],
+      "explanation": "last night는 과거예요. watch는 규칙동사라 -ed를 붙여 watched예요.",
+      "intent": "규칙동사의 과거형을 바르게 만드는지 확인해요.",
+      "id": "T.T04",
+      "concept": "T.past"
+    },
+    {
+      "concepts": [
+        "T.past",
+        "T.3sg"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "She didn't ___ breakfast this morning.",
+      "options": [
+        {
+          "id": "a",
+          "text": "eat",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "ate",
+          "misconception": "T.past.did_past"
+        },
+        {
+          "id": "c",
+          "text": "eats",
+          "misconception": "T.3sg.does_s"
+        }
+      ],
+      "explanation": "didn't가 이미 과거와 부정을 맡아서, 뒤의 동사는 원형 eat이에요.",
+      "intent": "did/didn't 뒤에 과거형이나 -s를 또 붙이는 실수를 하지 않는지 확인해요.",
+      "id": "T.T05",
+      "concept": "T.past"
+    },
+    {
+      "concepts": [
+        "T.3sg",
+        "T.present"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "___ your brother like pizza?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Does",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Do",
+          "misconception": "T.3sg.do_for_does"
+        },
+        {
+          "id": "c",
+          "text": "Is",
+          "misconception": "T.present.be_with_verb"
+        }
+      ],
+      "explanation": "like는 일반동사이고 주어 your brother가 3인칭 단수라서 Does로 물어요.",
+      "intent": "3인칭 단수 주어의 의문문에서 do와 does, be동사를 구분하는지 확인해요.",
+      "id": "T.T06",
+      "concept": "T.3sg"
+    },
+    {
+      "concepts": [
+        "T.progressive",
+        "T.past"
+      ],
+      "level": "E",
+      "type": "mc",
+      "question": "틀린 문장은?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I am knowing the answer.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "I know the answer."
+        },
+        {
+          "id": "c",
+          "text": "She is reading a book now."
+        }
+      ],
+      "explanation": "know(알다)는 상태를 나타내는 동사라 진행형으로 쓰지 않아요. I know the answer.가 맞아요.",
+      "intent": "모든 동사에 -ing를 붙일 수 있는 건 아니라는 것(상태동사)을 아는지 확인해요.",
+      "id": "T.T07",
+      "concept": "T.progressive"
+    },
+    {
+      "concepts": [
+        "T.progressive"
+      ],
+      "level": "E",
+      "type": "order",
+      "question": "단어를 배열해 문장을 만드세요: 아이들이 공원에서 뛰고 있다.",
+      "tokens": [
+        "The children",
+        "are running",
+        "in the park."
+      ],
+      "answer": [
+        "The children",
+        "are running",
+        "in the park."
+      ],
+      "explanation": "주어가 복수(The children)라서 are + running이에요. run은 n을 하나 더 쓰고 -ing를 붙여요.",
+      "intent": "현재진행형을 주어에 맞는 be동사와 함께 직접 만들 수 있는지 확인해요.",
+      "id": "T.T08",
+      "concept": "T.progressive"
+    },
+    {
+      "concepts": [
+        "T.perfect",
+        "T.past"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I ___ to Jeju Island last summer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "went",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "have been",
+          "misconception": "T.perfect.with_past_time"
+        },
+        {
+          "id": "c",
+          "text": "have gone",
+          "misconception": "T.perfect.with_past_time"
+        }
+      ],
+      "explanation": "last summer처럼 끝난 과거 시점이 분명하면 현재완료를 쓰지 않고 과거시제를 써요.",
+      "intent": "한국어로는 둘 다 \"갔다\"라서 헷갈리는 과거와 현재완료를 시간 표현으로 구분하는지 확인해요.",
+      "id": "T.T09",
+      "concept": "T.perfect"
+    },
+    {
+      "concepts": [
+        "T.perfect",
+        "T.past"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I ___ to Jeju Island three times.",
+      "options": [
+        {
+          "id": "a",
+          "text": "have been",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "went",
+          "misconception": "T.perfect.past_for_continuation"
+        },
+        {
+          "id": "c",
+          "text": "have gone",
+          "misconception": "T.perfect.gone_been"
+        }
+      ],
+      "explanation": "\"지금까지 세 번 가 봤다\"는 경험이라 현재완료예요. have gone은 \"가 버려서 지금 없다\"는 뜻이라 경험에는 have been을 써요.",
+      "intent": "바로 앞 문제와 짝이에요. 정해진 과거 시점 없이 지금까지의 경험을 말할 때 현재완료를 고르는지 확인해요.",
+      "id": "T.T10",
+      "concept": "T.perfect"
+    },
+    {
+      "concepts": [
+        "T.perfect"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "She has lived in Seoul ___ 2015.",
+      "options": [
+        {
+          "id": "a",
+          "text": "since",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "for",
+          "misconception": "T.perfect.since_for"
+        },
+        {
+          "id": "c",
+          "text": "from"
+        }
+      ],
+      "explanation": "2015는 시작한 \"시점\"이라 since예요. for는 \"10년 동안\"처럼 기간 앞에 써요.",
+      "intent": "현재완료의 계속 용법에서 since(시점)와 for(기간)를 구분하는지 확인해요.",
+      "id": "T.T11",
+      "concept": "T.perfect"
+    },
+    {
+      "concepts": [
+        "T.perfect",
+        "T.past"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "___ did you finish the work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "How long have",
+          "misconception": "T.perfect.when_question"
+        },
+        {
+          "id": "c",
+          "text": "Have",
+          "misconception": "T.perfect.when_question"
+        }
+      ],
+      "explanation": "did로 묻는 과거 문장이고 \"언제 끝냈니?\"라서 When이에요. When은 정확한 과거 시점을 묻기 때문에 현재완료와 함께 쓰지 않아요.",
+      "intent": "When 의문문에는 과거시제를 쓴다는 것을 아는지 확인해요.",
+      "id": "T.T12",
+      "concept": "T.perfect"
+    },
+    {
+      "concepts": [
+        "T.future"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "Look at those dark clouds! It ___ rain.",
+      "options": [
+        {
+          "id": "a",
+          "text": "is going to",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "will to",
+          "misconception": "T.future.will_to"
+        },
+        {
+          "id": "c",
+          "text": "goes to",
+          "misconception": "T.future.going_form"
+        }
+      ],
+      "explanation": "눈앞의 먹구름이라는 근거가 있는 예측은 be going to가 자연스러워요.",
+      "intent": "will과 be going to의 쓰임 차이, 그리고 will to 같은 형태 실수를 점검해요.",
+      "id": "T.T13",
+      "concept": "T.future"
+    },
+    {
+      "concepts": [
+        "T.past_prog",
+        "T.past"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "When you called me, I ___ a shower.",
+      "options": [
+        {
+          "id": "a",
+          "text": "was taking",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "took",
+          "misconception": "T.past_prog.swap_bg"
+        },
+        {
+          "id": "c",
+          "text": "am taking"
+        }
+      ],
+      "explanation": "전화가 온 순간(짧은 일)에 샤워는 \"하고 있던 중\"(배경)이라 과거진행 was taking이에요.",
+      "intent": "과거에 진행 중이던 일(배경)과 끼어든 짧은 일을 구분해서 시제를 고르는지 확인해요.",
+      "id": "T.T14",
+      "concept": "T.past_prog"
+    },
+    {
+      "concepts": [
+        "T.time_clause",
+        "T.future"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "I will call you when I ___ home.",
+      "options": [
+        {
+          "id": "a",
+          "text": "get",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "will get",
+          "misconception": "T.time_clause.will_in_adv"
+        },
+        {
+          "id": "c",
+          "text": "got"
+        }
+      ],
+      "explanation": "when이 이끄는 시간 부사절은 미래 일이어도 현재시제로 써요. 미래라는 표시는 주절의 will이 맡아요.",
+      "intent": "미래 시간을 말할 때 무조건 will을 쓰는 습관을 점검해요.",
+      "id": "T.T15",
+      "concept": "T.time_clause"
+    },
+    {
+      "concepts": [
+        "T.pp_form",
+        "T.perfect"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "Have you ever ___ a snake?",
+      "options": [
+        {
+          "id": "a",
+          "text": "seen",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "saw",
+          "misconception": "T.pp_form.past_for_pp"
+        },
+        {
+          "id": "c",
+          "text": "seed",
+          "misconception": "T.pp_form.regularize"
+        }
+      ],
+      "explanation": "have 뒤에는 과거분사(p.p.)가 와요. see - saw - seen이라 seen이에요.",
+      "intent": "과거형과 과거분사형을 구분하는지 확인해요.",
+      "id": "T.T16",
+      "concept": "T.pp_form"
+    },
+    {
+      "concepts": [
+        "T.past_perfect",
+        "T.past"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "When I arrived at the station, the train ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "had already left",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "has already left",
+          "misconception": "T.past_perfect.present_perfect"
+        },
+        {
+          "id": "c",
+          "text": "already leaves"
+        }
+      ],
+      "explanation": "내가 도착한 과거 시점보다 기차가 떠난 게 더 먼저예요. 과거보다 더 이전의 일은 과거완료 had p.p.예요.",
+      "intent": "두 과거 사건의 순서를 따져 \"더 먼저 일어난 일\"에 과거완료를 쓰는지 확인해요.",
+      "id": "T.T17",
+      "concept": "T.past_perfect"
+    },
+    {
+      "concepts": [
+        "T.perfect",
+        "T.3sg"
+      ],
+      "level": "M",
+      "type": "mc",
+      "question": "My sister ___ her homework yet.",
+      "options": [
+        {
+          "id": "a",
+          "text": "hasn't finished",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "haven't finished",
+          "misconception": "T.perfect.has_agree"
+        },
+        {
+          "id": "c",
+          "text": "didn't finished",
+          "misconception": "T.perfect.neg_do"
+        }
+      ],
+      "explanation": "yet(아직)은 현재완료 부정과 잘 어울려요. 주어가 3인칭 단수라 hasn't + p.p.예요.",
+      "intent": "현재완료에서도 주어에 맞춰 has/have를 고르고, 부정에 do를 쓰지 않는지 확인해요.",
+      "id": "T.T18",
+      "concept": "T.perfect"
+    },
+    {
+      "concepts": [
+        "T.perfect"
+      ],
+      "level": "M",
+      "type": "order",
+      "question": "단어를 배열해 문장을 만드세요: 나는 그를 10년 동안 알고 지냈다.",
+      "tokens": [
+        "I",
+        "have known",
+        "him",
+        "for ten years."
+      ],
+      "answer": [
+        "I",
+        "have known",
+        "him",
+        "for ten years."
+      ],
+      "explanation": "과거부터 지금까지 계속 아는 사이라 현재완료 have known, 기간이라 for ten years예요.",
+      "intent": "\"과거부터 지금까지 계속\"을 현재완료로 직접 표현할 수 있는지 확인해요.",
+      "id": "T.T19",
+      "concept": "T.perfect"
+    },
+    {
+      "concepts": [
+        "T.perf_prog",
+        "T.perfect"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "I'm tired. I ___ for three hours.",
+      "options": [
+        {
+          "id": "a",
+          "text": "have been studying",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "have studied",
+          "misconception": "T.perf_prog.result_vs_process"
+        },
+        {
+          "id": "c",
+          "text": "am studying",
+          "misconception": "T.perf_prog.progressive_for_duration"
+        }
+      ],
+      "explanation": "세 시간 동안 계속해 와서 지금 피곤하다는, 지금까지 이어진 \"과정\"이 중요해요. 그래서 현재완료진행 have been -ing예요.",
+      "intent": "결과를 말하는 현재완료와 계속된 과정을 강조하는 완료진행을 구분하는지 확인해요.",
+      "id": "T.T20",
+      "concept": "T.perf_prog"
+    },
+    {
+      "concepts": [
+        "T.future_perf",
+        "T.perfect"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "By next month, I ___ this book.",
+      "options": [
+        {
+          "id": "a",
+          "text": "will have finished",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "have finished",
+          "misconception": "T.future_perf.present_perfect"
+        },
+        {
+          "id": "c",
+          "text": "will finish",
+          "misconception": "T.future_perf.simple_future"
+        }
+      ],
+      "explanation": "By next month는 \"다음 달이 되면 이미 끝나 있을 것\"이라는 미래 기준점이에요. 그래서 미래완료 will have p.p.예요.",
+      "intent": "기준 시점이 미래일 때 완료형을 어떻게 쓰는지 아는지 확인해요.",
+      "id": "T.T21",
+      "concept": "T.future_perf"
+    },
+    {
+      "concepts": [
+        "T.sequence"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "She said that she ___ tired.",
+      "options": [
+        {
+          "id": "a",
+          "text": "was",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "is",
+          "misconception": "T.sequence.main_only"
+        },
+        {
+          "id": "c",
+          "text": "will be"
+        }
+      ],
+      "explanation": "주절의 동사 said가 과거라서, 그때 피곤했다는 내용도 과거 was로 맞춰요(시제 일치).",
+      "intent": "주절이 과거일 때 종속절 시제를 함께 맞추는지 확인해요.",
+      "id": "T.T22",
+      "concept": "T.sequence"
+    },
+    {
+      "concepts": [
+        "T.sequence"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "Our teacher said that the earth ___ around the sun.",
+      "options": [
+        {
+          "id": "a",
+          "text": "goes",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "went",
+          "misconception": "T.sequence.truth_exception"
+        },
+        {
+          "id": "c",
+          "text": "had gone",
+          "misconception": "T.sequence.truth_exception"
+        }
+      ],
+      "explanation": "지구가 태양 주위를 도는 것은 변하지 않는 진리라서 주절이 과거여도 현재시제를 써요.",
+      "intent": "바로 앞 문제와 짝이에요. 시제 일치의 예외(진리)를 아는지 확인해요.",
+      "id": "T.T23",
+      "concept": "T.sequence"
+    },
+    {
+      "concepts": [
+        "T.time_clause"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "I don't know if he ___ tomorrow.",
+      "options": [
+        {
+          "id": "a",
+          "text": "will come",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "comes",
+          "misconception": "T.time_clause.present_in_noun"
+        },
+        {
+          "id": "c",
+          "text": "came"
+        }
+      ],
+      "explanation": "여기서 if절은 know의 목적어(~인지)인 명사절이에요. 조건 부사절이 아니라서 미래 일은 will을 써요.",
+      "intent": "\"if절이면 무조건 현재형\"이 아니라, 부사절인지 명사절인지에 따라 달라진다는 것을 아는지 확인해요.",
+      "id": "T.T24",
+      "concept": "T.time_clause"
+    },
+    {
+      "concepts": [
+        "T.past_perfect",
+        "T.perf_prog"
+      ],
+      "level": "H",
+      "type": "mc",
+      "question": "He ___ for an hour when the bus finally came.",
+      "options": [
+        {
+          "id": "a",
+          "text": "had been waiting",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "has been waiting",
+          "misconception": "T.past_perfect.present_perfect"
+        },
+        {
+          "id": "c",
+          "text": "was waited"
+        }
+      ],
+      "explanation": "버스가 온 과거 시점까지 한 시간 동안 계속 기다리고 있던 중이에요. 과거 기준점까지의 계속은 과거완료진행 had been -ing예요.",
+      "intent": "기준점이 과거일 때 완료진행형을 고를 수 있는지 확인해요.",
+      "id": "T.T25",
+      "concept": "T.past_perfect"
+    }
+  ]
+}
