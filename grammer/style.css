@@ -305,3 +305,23 @@ body.toc-open { overflow: hidden; }
 
 /* 이 문제 다시 풀기 안내 */
 .retry-note { font-size: 13px; color: var(--warn); background: var(--warn-soft); border-radius: 8px; padding: 6px 10px; margin: 4px 0 8px; }
+
+/* 학생(아이)별 기록 */
+.user-chip {
+  font-weight: 700; color: var(--primary) !important; background: var(--primary-soft);
+  border-radius: 8px; padding: 4px 10px; max-width: 7em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.user-list { display: grid; gap: 10px; margin-bottom: 14px; }
+.user-card { display: flex; align-items: center; gap: 10px; margin: 0; }
+.user-card.current { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary) inset; }
+.user-pick {
+  flex: 1; min-width: 0; text-align: left; background: none; border: none; padding: 4px 0; cursor: pointer;
+  font: inherit; color: var(--text); display: flex; flex-direction: column; gap: 4px;
+}
+.user-pick .user-name { font-size: 18px; font-weight: 700; }
+.user-pick .hint { margin: 0; }
+.user-tools { display: flex; flex-direction: column; gap: 6px; }
+.btn.danger { color: var(--bad, #c62828); }
+@media (max-width: 560px) {
+  .brand { display: none; }
+}

@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  // ---------- 설정 ----------
+  // ---------- 기본 값 ----------
   // ready는 시작할 때 data 폴더의 파일을 확인해서 자동으로 정해짐 (detectAreas)
   const AREAS = ['S', 'T', 'A', 'P', 'N', 'D', 'V', 'C', 'X'].map(code => ({ code, ready: false }));
   const LEVELS = { E: '초등', M: '중등', H: '고등' };
@@ -24,14 +24,45 @@
     llmModel: ''
   });
 
+  // 학생(아이)별 기록: 학생 목록은 grammar.users, 각 학생 기록은 grammar.v1.<학생id>
+  const USERS_KEY = 'grammar.users';
+  const userKey = id => STORE_KEY + '.' + id;
+  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+  function readJSON(key) {
+    try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; }
+  }
+  function writeJSON(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+  }
+
+  let users = readJSON(USERS_KEY);
+  if (!users || !Array.isArray(users.list)) {
+    users = { list: [], current: null };
+    // 예전 버전(학생 구분 없음)의 기록이 있으면 첫 학생으로 옮김
+    const old = readJSON(STORE_KEY);
+    if (old) {
+      const id = newId();
+      users.list.push({ id, name: '학생 1' });
+      users.current = id;
+      if (writeJSON(userKey(id), old) && writeJSON(USERS_KEY, users)) {
+        try { localStorage.removeItem(STORE_KEY); } catch (e) { /* 무시 */ }
+      }
+    }
+  }
+  const saveUsers = () => writeJSON(USERS_KEY, users);
+  const currentUser = () => users.list.find(u => u.id === users.current) || null;
+  if (users.current && !currentUser()) users.current = null;
+
   let state = defaultState();
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-    if (saved) state = Object.assign(defaultState(), saved);
-  } catch (e) { /* 저장소를 쓸 수 없으면 기본값으로 진행 */ }
+  function loadState(id) {
+    const saved = id ? readJSON(userKey(id)) : null;
+    state = saved ? Object.assign(defaultState(), saved) : defaultState();
+  }
+  loadState(users.current);
 
   function save() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* 무시 */ }
+    if (users.current) writeJSON(userKey(users.current), state);
   }
 
   // ---------- 데이터 ----------
@@ -140,6 +171,9 @@
     return Object.keys(state.review).filter(id => state.review[id].due <= now);
   }
   function updateNav() {
+    const u = currentUser();
+    const chip = document.getElementById('nav-user');
+    if (chip) chip.textContent = u ? u.name : '학생 선택';
     const n = dueReviews().length;
     document.getElementById('nav-review').innerHTML = '복습' + (n ? `<span class="count">${n}</span>` : '');
   }
@@ -778,6 +812,161 @@
     app.innerHTML = html;
   }
 
+  // ---------- 학생 선택 ----------
+  function userSummary(id) {
+    const st = Object.assign(defaultState(), readJSON(userKey(id)) || {});
+    const good = Object.values(st.progress).filter(p => p.status === 'good').length;
+    const due = Object.values(st.review).filter(r => r.due <= Date.now()).length;
+    return `${LEVELS[st.level] || '중등'} · 이해함 ${good}개${due ? ` · 복습 ${due}개` : ''}`;
+  }
+  function selectUser(id) {
+    users.current = id;
+    saveUsers();
+    loadState(id);
+    session = null;
+    updateNav();
+  }
+  function renderUsers() {
+    const cur = users.current;
+    let html = `${cur ? crumbs([['학생 선택']]) : ''}<h1>누가 공부하나요?</h1>`;
+    if (!users.list.length) html += `<p class="hint">처음이네요! 공부할 사람의 이름을 넣어 주세요. 아이마다 따로 만들면 진도와 복습이 섞이지 않아요.</p>`;
+    html += `<div class="user-list">${users.list.map(u => `
+      <div class="card user-card ${u.id === cur ? 'current' : ''}">
+        <button class="user-pick" data-id="${esc(u.id)}">
+          <span class="user-name">${esc(u.name)}${u.id === cur ? ' <span class="badge">지금</span>' : ''}</span>
+          <span class="hint">${esc(userSummary(u.id))}</span>
+        </button>
+        <div class="user-tools">
+          <button class="btn small ghost" data-act="rename" data-id="${esc(u.id)}">이름 바꾸기</button>
+          <button class="btn small ghost danger" data-act="del" data-id="${esc(u.id)}">삭제</button>
+        </div>
+      </div>`).join('')}</div>
+      <div class="card">
+        <h3>학생 추가</h3>
+        <label for="new-name">이름</label>
+        <input type="text" id="new-name" maxlength="12" placeholder="예: 민준">
+        <label for="new-level">단계</label>
+        <select id="new-level">${Object.keys(LEVELS).map(k => `<option value="${k}" ${k === 'M' ? 'selected' : ''}>${LEVELS[k]}</option>`).join('')}</select>
+        <div class="btn-row"><button class="btn" id="add-user">추가하고 시작</button></div>
+        <p id="user-msg" class="hint"></p>
+      </div>
+      <p class="hint">기록은 이 기기의 이 브라우저에만 저장돼요. 다른 기기에서는 따로 만들어야 해요.</p>`;
+    app.innerHTML = html;
+
+    app.querySelectorAll('.user-pick').forEach(b => {
+      b.onclick = () => { selectUser(b.dataset.id); goHome(); };
+    });
+    app.querySelectorAll('[data-act="rename"]').forEach(b => {
+      b.onclick = () => {
+        const u = users.list.find(x => x.id === b.dataset.id);
+        const name = (prompt('새 이름을 넣어 주세요', u.name) || '').trim().slice(0, 12);
+        if (!name) return;
+        if (users.list.some(x => x.id !== u.id && x.name === name)) { alert('같은 이름이 이미 있어요.'); return; }
+        u.name = name;
+        saveUsers(); updateNav(); renderUsers();
+      };
+    });
+    app.querySelectorAll('[data-act="del"]').forEach(b => {
+      b.onclick = () => {
+        const u = users.list.find(x => x.id === b.dataset.id);
+        if (!confirm(`${u.name}의 학생 정보와 학습 기록을 모두 지울까요? 되돌릴 수 없어요.`)) return;
+        users.list = users.list.filter(x => x.id !== u.id);
+        try { localStorage.removeItem(userKey(u.id)); } catch (e) { /* 무시 */ }
+        if (users.current === u.id) { users.current = null; loadState(null); session = null; }
+        saveUsers(); updateNav(); renderUsers();
+      };
+    });
+    document.getElementById('add-user').onclick = () => {
+      const name = document.getElementById('new-name').value.trim().slice(0, 12);
+      const msg = document.getElementById('user-msg');
+      if (!name) { msg.textContent = '이름을 넣어 주세요.'; return; }
+      if (users.list.some(x => x.name === name)) { msg.textContent = '같은 이름이 이미 있어요.'; return; }
+      const id = newId();
+      // AI 서버 설정은 기기 공용이라 지금 학생 것을 그대로 이어받음
+      const fresh = Object.assign(defaultState(), { level: document.getElementById('new-level').value, llmUrl: state.llmUrl, llmModel: state.llmModel });
+      writeJSON(userKey(id), fresh);
+      users.list.push({ id, name });
+      selectUser(id);
+      goHome();
+    };
+  }
+  // 이미 #/ 이면 주소가 안 바뀌어 화면이 그대로라서 직접 다시 그림
+  function goHome() {
+    if (location.hash === '#/') route();
+    else location.hash = '#/';
+  }
+
+  // ---------- 기록 백업 / 불러오기 ----------
+  function exportBackup() {
+    save();
+    const data = {
+      app: 'grammar', version: 1, exported: new Date().toISOString(),
+      users: users.list.map(u => ({ name: u.name, data: readJSON(userKey(u.id)) || defaultState() }))
+    };
+    const d = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const fname = `문법학습_백업_${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = fname;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return fname;
+  }
+
+  // 같은 이름의 학생은 백업 내용으로 바꾸고, 없는 학생은 새로 추가 (다른 학생은 그대로)
+  function importBackup(text) {
+    let data;
+    try { data = JSON.parse(text); } catch (e) { throw new Error('백업 파일을 읽을 수 없어요.'); }
+    if (!data || data.app !== 'grammar' || !Array.isArray(data.users)) throw new Error('이 프로그램의 백업 파일이 아니에요.');
+    const list = data.users.filter(u => u && typeof u.name === 'string' && u.name.trim() && u.data && typeof u.data === 'object');
+    if (!list.length) throw new Error('백업 파일에 학생 기록이 없어요.');
+    const names = list.map(u => u.name.trim().slice(0, 12));
+    const overwrite = names.filter(n => users.list.some(x => x.name === n));
+    let ask = `백업 파일의 학생 ${names.length}명(${names.join(', ')})의 기록을 불러올까요?`;
+    if (overwrite.length) ask += `\n\n${overwrite.join(', ')}의 지금 기록은 백업 내용으로 바뀌어요.`;
+    if (!confirm(ask)) return null;
+    list.forEach((u, k) => {
+      const name = names[k];
+      let target = users.list.find(x => x.name === name);
+      if (!target) { target = { id: newId(), name }; users.list.push(target); }
+      writeJSON(userKey(target.id), Object.assign(defaultState(), u.data));
+    });
+    if (!currentUser()) users.current = users.list[0].id;
+    saveUsers();
+    loadState(users.current);
+    session = null;
+    updateNav();
+    return names;
+  }
+
+  function bindBackup() {
+    const msg = document.getElementById('backup-msg');
+    const file = document.getElementById('import-file');
+    document.getElementById('export').onclick = () => {
+      const fname = exportBackup();
+      msg.textContent = `${fname} 파일을 내려받았어요. 다운로드 폴더를 확인해 주세요.`;
+    };
+    document.getElementById('import').onclick = () => { file.value = ''; file.click(); };
+    file.onchange = () => {
+      const f = file.files && file.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const names = importBackup(String(reader.result));
+          if (!names) return;
+          renderSettings();
+          document.getElementById('backup-msg').textContent = `불러왔어요: ${names.join(', ')}`;
+        } catch (e) {
+          msg.textContent = e.message;
+        }
+      };
+      reader.onerror = () => { msg.textContent = '파일을 읽지 못했어요.'; };
+      reader.readAsText(f);
+    };
+  }
+
   // ---------- 설정 ----------
   function renderSettings() {
     app.innerHTML = `${crumbs([['설정']])}<h1>설정</h1>
@@ -795,7 +984,18 @@
 
         <div class="btn-row"><button class="btn ghost" id="reset">학습 기록 초기화</button><button class="btn" id="save">저장</button></div>
         <p id="msg" class="hint"></p>
+      </div>
+      <div class="card">
+        <h3>기록 백업</h3>
+        <p class="hint">모든 학생의 기록을 파일 하나로 내려받아요. 브라우저 데이터를 지웠거나 다른 기기로 옮길 때 불러오면 돼요.</p>
+        <div class="btn-row">
+          <button class="btn ghost" id="import">기록 불러오기</button>
+          <button class="btn" id="export">기록 백업</button>
+        </div>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+        <p id="backup-msg" class="hint"></p>
       </div>`;
+    bindBackup();
     document.getElementById('save').onclick = () => {
       state.level = document.getElementById('level').value;
       state.llmUrl = document.getElementById('llm').value.trim();
@@ -804,7 +1004,8 @@
       document.getElementById('msg').textContent = '저장했어요.';
     };
     document.getElementById('reset').onclick = () => {
-      if (!confirm('학습 기록(진도, 노트, 복습)을 모두 지울까요?')) return;
+      const who = currentUser() ? currentUser().name + '의 ' : '';
+      if (!confirm(who + '학습 기록(진도, 노트, 복습)을 모두 지울까요?')) return;
       const keep = { level: state.level, llmUrl: state.llmUrl, llmModel: state.llmModel };
       state = Object.assign(defaultState(), keep);
       save();
@@ -816,6 +1017,7 @@
   // ---------- 라우터 ----------
   async function route() {
     const parts = (location.hash.replace(/^#\/?/, '') || '').split('/');
+    if (!currentUser() || parts[0] === 'users') { renderUsers(); updateNav(); window.scrollTo(0, 0); return; }
     try {
       switch (parts[0]) {
         case 'area': await renderArea(decodeURIComponent(parts[1])); break;
