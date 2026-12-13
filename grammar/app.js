@@ -67,12 +67,14 @@
   }
 
   // ---------- 데이터 ----------
+  // 데이터 파일은 매번 서버에 새 버전이 있는지 확인 (문제를 추가해도 예전 파일이 남지 않게)
+  const getData = url => fetch(url, { cache: 'no-cache' });
   const cache = {};
   async function loadArea(code) {
     if (cache[code]) return cache[code];
     // 개념 파일이 없으면(아직 준비 중인 영역) 문제 파일은 요청하지 않음
-    const c = await fetch(`data/concepts_${code}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-    const q = await fetch(`data/questions_${code}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const c = await getData(`data/concepts_${code}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const q = await getData(`data/questions_${code}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const area = {
       code, title: c.title, intro: c.intro,
       concepts: c.concepts,
@@ -109,14 +111,14 @@
   }
   async function loadTest(code) {
     if (code in testCache) return testCache[code];
-    testCache[code] = await fetch(`data/test_${code}.json`).then(r => (r.ok ? r.json() : null)).catch(() => null);
+    testCache[code] = await getData(`data/test_${code}.json`).then(r => (r.ok ? r.json() : null)).catch(() => null);
     if (testCache[code]) indexTestQuestions(testCache[code].questions);
     return testCache[code];
   }
   let finalData;
   async function loadFinal() {
     if (finalData !== undefined) return finalData;
-    finalData = await fetch('data/final.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
+    finalData = await getData('data/final.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
     if (finalData) Object.values(finalData.levels).forEach(lv => indexTestQuestions(lv.questions));
     return finalData;
   }
@@ -162,7 +164,7 @@
   let MAP = null;
   async function loadMap() {
     if (MAP) return MAP;
-    const m = await fetch('data/map.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const m = await getData('data/map.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const byId = {}, next = {};
     m.concepts.forEach(c => { byId[c.id] = c; next[c.id] = []; });
     m.concepts.forEach(c => c.prerequisites.forEach(p => { if (next[p]) next[p].push(c.id); }));
