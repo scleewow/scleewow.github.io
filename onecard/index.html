@@ -92,6 +92,8 @@
         .piles .oc .lbl { font-size: 0.75rem; }
         .piles .deck-count { font-size: 0.95rem; }
         .deck-count { font-size: 0.85rem; font-weight: 900; background: rgba(0,0,0,0.55); border-radius: 999px; padding: 0.05rem 0.45rem; white-space: nowrap; }
+        .draw-label { margin-top: 0.3rem; background: #fde047; color: #422006; font-size: 0.72rem; font-weight: 900; line-height: 1.25; padding: 0.2rem 0.35rem; border-radius: 6px; }
+        .draw-label.hit { background: #dc2626; color: #fff; }
         .attack-badge { display: inline-block; background: #dc2626; border: 2px solid #fecaca; border-radius: 999px; padding: 0.15rem 0.5rem; font-weight: 900; font-size: 0.8rem; white-space: nowrap; animation: pulse 1s infinite; }
 
         /* 카드 */
@@ -288,7 +290,7 @@
                 <p>• 플레이어 사이의 화살표가 진행 방향입니다. 주황색 화살표는 지금 차례에서 다음으로 가는 쪽입니다.</p>
                 <p>• 새로 받은 카드에는 <b>NEW</b> 표시가 붙습니다.<br>
                 • 바닥 카드와 <b>색깔</b>이나 <b>숫자</b>, <b>기능</b>이 같은 카드 1장을 냅니다.<br>
-                • 낼 카드가 없거나 내기 싫으면 더미에서 1장 가져오고 차례를 마칩니다.<br>
+                • 낼 카드가 없거나 내기 싫으면 <b>위쪽 더미를 눌러</b> 1장 가져오고 차례를 마칩니다.<br>
                 • 카드를 한 번 누르면 선택, 한 번 더 누르면 냅니다.</p>
                 <h4>✨ 특수 카드</h4>
                 <p>• <b>공격 +2</b>: 다음 사람은 2장을 가져갑니다. 아무 색의 +2로 방어할 수 있고, 방어하면 장수가 쌓여서 넘어갑니다.<br>
@@ -319,7 +321,7 @@
         const CONFIG_PATH = '/minus/config.js';
         const FALLBACK_URL = 'https://efjndencakarbucwxfie.supabase.co';
         const FALLBACK_KEY = 'sb_publishable_Lt3gzMPGZTIi4n4GuQZn2g_T3gzTT8c';
-        const GAME_BUILD = 'onecard-v1.11';
+        const GAME_BUILD = 'onecard-v1.12';
         let sb = null;
 
         async function loadSupabaseConfig() {
@@ -764,7 +766,10 @@
 
             $('seats').className = `seats ${(pub.dir || 1) === 1 ? 'cw' : 'ccw'}`;
             const canDraw = isMyTurn();
-            $('deck').innerHTML = `<div class="oc back ${canDraw ? 'go' : ''}" onclick="drawCard()"><span class="deck-count">${pub.deckN}장</span></div>`;
+            $('deck').innerHTML = `<div class="oc back ${canDraw ? 'go' : ''}" onclick="drawCard()" role="button" aria-label="카드 가져오기">
+                <span class="deck-count">${pub.deckN}장</span>
+                ${canDraw ? `<span class="draw-label ${Number(pub.attack || 0) > 0 ? 'hit' : ''}">${Number(pub.attack || 0) > 0 ? `${pub.attack}장<br>가져가기` : '눌러서<br>가져오기'}</span>` : ''}
+            </div>`;
             $('top-card').innerHTML = cardHtml(pub.top, fresh && pub.ev && pub.ev.kind === 'play' ? 'drop' : '');
             const attack = Number(pub.attack || 0);
             $('color-now').innerHTML = `<span class="color-now"><span class="dot" style="background:var(--${pub.color})"></span>지금 색깔: ${CN[pub.color]}</span>`;
@@ -796,13 +801,12 @@
             }).join('');
             const scroller = area.querySelector('.hand');
             const top = scroller ? scroller.scrollTop : 0;
-            const title = mine ? (attack > 0 ? `⚔️ 공격 받는 중! +2로 막거나 ${attack}장 가져가기` : '▶ 내 차례!') : '내 카드';
+            const title = mine ? (attack > 0 ? `⚔️ 공격 받는 중! +2로 막거나 더미를 눌러요` : '▶ 내 차례!') : '내 카드';
             area.innerHTML = `<div class="hand-wrap ${mine ? 'myturn' : ''}">
                 <div class="hand-head"><span>${title}</span><span>${hand.length}장</span></div>
                 <div class="hand ${mine ? 'playing' : ''}">${cards}</div>
                 ${mine ? `<div class="actions">
                     <button ${sel && !busy ? '' : 'disabled'} onclick="playSelected()">${sel ? `${cardName(sel)} 내기` : '낼 카드를 고르세요'}</button>
-                    <button class="${attack > 0 ? 'danger' : 'secondary'}" ${busy ? 'disabled' : ''} onclick="drawCard()">${attack > 0 ? `${attack}장 가져가기` : '1장 가져오기'}</button>
                 </div>` : ''}
             </div>`;
             area.querySelector('.hand').scrollTop = top;
