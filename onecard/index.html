@@ -78,7 +78,11 @@
         .status .msg { color: #fef9c3; }
         .dot { width: 0.75rem; height: 0.75rem; border-radius: 50%; border: 2px solid #fff; display: inline-block; }
         .piles { display: grid; grid-template-columns: 1fr auto auto 1fr; align-items: center; column-gap: 0.9rem; }
-        .piles .oc { width: 54px; height: 78px; }
+        .piles .oc { width: 76px; height: 112px; }
+        .piles .oc .big { font-size: 2.7rem; }
+        .piles .oc svg { width: 46px; height: 46px; }
+        .piles .oc .lbl { font-size: 0.75rem; }
+        .piles .deck-count { font-size: 0.95rem; }
         .piles > #deck { grid-column: 2; }
         .piles > #attack-box { text-align: left; }
         .deck-count { font-size: 0.85rem; font-weight: 900; background: rgba(0,0,0,0.55); border-radius: 999px; padding: 0.05rem 0.45rem; white-space: nowrap; }
@@ -309,7 +313,7 @@
         const CONFIG_PATH = '/minus/config.js';
         const FALLBACK_URL = 'https://efjndencakarbucwxfie.supabase.co';
         const FALLBACK_KEY = 'sb_publishable_Lt3gzMPGZTIi4n4GuQZn2g_T3gzTT8c';
-        const GAME_BUILD = 'onecard-v1.4';
+        const GAME_BUILD = 'onecard-v1.5';
         let sb = null;
 
         async function loadSupabaseConfig() {
