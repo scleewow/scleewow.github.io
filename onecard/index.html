@@ -257,8 +257,6 @@
     <div id="color-modal" class="modal-overlay hidden">
         <div class="modal-content" style="text-align:center;">
             <h3>🌈 다음 색깔을 고르세요</h3>
-            <div class="small" style="margin-top:0.5rem;">내 남은 카드</div>
-            <div id="color-hand" class="hand" style="max-height:28vh;"></div>
             <div class="color-grid">
                 <button style="background:var(--R)" onclick="chooseColor('R')">빨강 <small id="cnt-R"></small></button>
                 <button style="background:var(--Y)" onclick="chooseColor('Y')">노랑 <small id="cnt-Y"></small></button>
@@ -321,7 +319,7 @@
         const CONFIG_PATH = '/minus/config.js';
         const FALLBACK_URL = 'https://efjndencakarbucwxfie.supabase.co';
         const FALLBACK_KEY = 'sb_publishable_Lt3gzMPGZTIi4n4GuQZn2g_T3gzTT8c';
-        const GAME_BUILD = 'onecard-v1.10';
+        const GAME_BUILD = 'onecard-v1.11';
         let sb = null;
 
         async function loadSupabaseConfig() {
@@ -864,23 +862,15 @@
             const card = hand[selIdx];
             if (card === 'W0' && hand.length > 1) {
                 pendingWild = true;
-                renderColorHand();
+                renderColorCounts();
                 $('color-modal').classList.remove('hidden');
                 return;
             }
             act('oc_play', { p_card: card, p_color: null });
         }
-        // 색을 고르는 창에 남은 손패(지금 내는 무지개 1장 제외)와 색깔별 장수를 보여준다.
-        function renderColorHand() {
-            const rest = hand.slice();
-            rest.splice(rest.indexOf('W0'), 1);
-            const left = Object.assign({}, newCards);
-            $('color-hand').innerHTML = rest.map(c => {
-                const isNew = left[c] > 0;
-                if (isNew) left[c]--;
-                return cardHtml(c, isNew ? 'new' : '');
-            }).join('');
-            ['R', 'Y', 'G', 'B'].forEach(k => { $('cnt-' + k).innerText = `${rest.filter(c => c[0] === k).length}장`; });
+        // 색 버튼에 남은 손패(지금 내는 무지개 제외)의 색깔별 장수를 보여준다.
+        function renderColorCounts() {
+            ['R', 'Y', 'G', 'B'].forEach(k => { $('cnt-' + k).innerText = `${hand.filter(c => c[0] === k).length}장`; });
         }
         function chooseColor(c) {
             if (!pendingWild) return;
