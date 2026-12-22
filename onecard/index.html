@@ -72,14 +72,17 @@
         .seat.one { background: #fee2e2; }
 
         /* 테이블 */
-        .table { background: radial-gradient(ellipse at center, #2b8a69, #175340); border-radius: 18px; padding: 0.8rem; color: #fff; margin-bottom: 0.7rem; text-align: center; }
-        .piles { display: flex; justify-content: center; align-items: center; gap: 1.6rem; min-height: 128px; }
-        .pile-label { font-size: 0.72rem; opacity: 0.85; margin-top: 0.3rem; }
-        .dir { font-size: 0.8rem; font-weight: 700; margin-bottom: 0.5rem; opacity: 0.95; }
-        .color-now { display: inline-flex; align-items: center; gap: 0.35rem; background: rgba(0,0,0,0.3); border-radius: 999px; padding: 0.2rem 0.7rem; font-size: 0.85rem; font-weight: 800; margin-top: 0.5rem; }
-        .dot { width: 0.95rem; height: 0.95rem; border-radius: 50%; border: 2px solid #fff; display: inline-block; }
-        .attack-badge { display: inline-block; margin-left: 0.4rem; background: #dc2626; border: 2px solid #fecaca; border-radius: 999px; padding: 0.15rem 0.6rem; font-weight: 900; font-size: 0.85rem; animation: pulse 1s infinite; }
-        .msg { min-height: 1.4rem; font-size: 0.9rem; font-weight: 700; margin-top: 0.5rem; color: #fef9c3; }
+        .table { background: radial-gradient(ellipse at center, #2b8a69, #175340); border-radius: 14px; padding: 0.4rem 0.5rem 0.55rem; color: #fff; margin-bottom: 0.5rem; text-align: center; }
+        .status { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 0.5rem; row-gap: 0.15rem; font-size: 0.76rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4; }
+        .status .color-now { display: inline-flex; align-items: center; gap: 0.25rem; background: rgba(0,0,0,0.3); border-radius: 999px; padding: 0.05rem 0.5rem; white-space: nowrap; }
+        .status .msg { color: #fef9c3; }
+        .dot { width: 0.75rem; height: 0.75rem; border-radius: 50%; border: 2px solid #fff; display: inline-block; }
+        .piles { display: grid; grid-template-columns: 1fr auto auto 1fr; align-items: center; column-gap: 0.9rem; }
+        .piles .oc { width: 54px; height: 78px; }
+        .piles > #deck { grid-column: 2; }
+        .piles > #attack-box { text-align: left; }
+        .deck-count { font-size: 0.85rem; font-weight: 900; background: rgba(0,0,0,0.55); border-radius: 999px; padding: 0.05rem 0.45rem; white-space: nowrap; }
+        .attack-badge { display: inline-block; background: #dc2626; border: 2px solid #fecaca; border-radius: 999px; padding: 0.15rem 0.5rem; font-weight: 900; font-size: 0.8rem; white-space: nowrap; animation: pulse 1s infinite; }
 
         /* 카드 */
         .oc { width: 62px; height: 92px; border-radius: 9px; border: 3px solid #fff; color: #fff; position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 3px 8px rgba(0,0,0,0.3); flex: 0 0 auto; }
@@ -88,7 +91,6 @@
         .oc .big { font-size: 2.1rem; font-weight: 900; line-height: 1; text-shadow: 0 2px 3px rgba(0,0,0,0.35); }
         .oc svg { width: 36px; height: 36px; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3)); }
         .oc .lbl { font-size: 0.62rem; font-weight: 800; margin-top: 0.2rem; }
-        .oc .corner { position: absolute; top: 2px; left: 4px; font-size: 0.6rem; font-weight: 900; }
         .oc.back { background: repeating-linear-gradient(45deg, #334155, #334155 7px, #475569 7px, #475569 14px); cursor: pointer; }
         .oc.back.go { outline: 3px solid #fde047; }
         .oc.drop { animation: dropIn 0.35s ease-out; }
@@ -98,8 +100,13 @@
         .hand-wrap { border: 2px solid var(--line); background: var(--soft); border-radius: 12px; padding: 0.6rem; margin-bottom: 0.9rem; }
         .hand-wrap.myturn { border-color: #f59e0b; background: #fffbeb; }
         .hand-head { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 800; margin-bottom: 0.2rem; }
-        .hand { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; padding: 14px 4px 6px; max-height: 330px; overflow-y: auto; }
-        .hand .oc { cursor: pointer; transition: transform 0.12s; }
+        .hand { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; padding: 14px 6px 6px; max-height: 330px; overflow-y: auto; }
+        .hand .oc { width: 50px; height: 74px; border-width: 2px; cursor: pointer; transition: transform 0.12s; }
+        .hand .oc .big { font-size: 1.65rem; }
+        .hand .oc svg { width: 28px; height: 28px; }
+        .hand .oc .lbl { font-size: 0.56rem; margin-top: 0.1rem; }
+        .hand .oc.new { box-shadow: 0 0 0 3px #d946ef; }
+        .hand .oc.new::after { content: 'NEW'; position: absolute; top: -8px; right: -6px; background: #d946ef; color: #fff; font-size: 0.55rem; font-weight: 900; padding: 1px 4px; border-radius: 999px; border: 1px solid #fff; }
         .hand.playing .oc.no { opacity: 0.4; cursor: default; }
         .hand.playing .oc.ok { transform: translateY(-7px); }
         .hand .oc.sel { transform: translateY(-13px); outline: 4px solid #111827; }
@@ -130,7 +137,15 @@
             body { padding: 0.35rem; }
             .container { padding: 0.7rem 0.55rem; border-width: 1px; }
             .seats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-            .hand .oc { width: 54px; height: 82px; }
+            .hand .oc { width: 46px; height: 68px; }
+            .hand .oc .big { font-size: 1.5rem; }
+            header { margin-bottom: 0.5rem; padding-bottom: 0.4rem; }
+            h1 { font-size: 1.15rem; }
+            .title-icon { width: 1.8rem; height: 1.8rem; }
+            .top-row { margin-bottom: 0.4rem; }
+            .badge { padding: 0.2rem; }
+            .seats { margin-bottom: 0.45rem; gap: 0.3rem; }
+            .seat { padding: 0.2rem 0.4rem; }
         }
     </style>
 </head>
@@ -202,13 +217,16 @@
             </div>
             <div id="seats" class="seats"></div>
             <div class="table">
-                <div class="dir" id="dir-text"></div>
-                <div class="piles">
-                    <div><div id="deck"></div><div class="pile-label" id="deck-label"></div></div>
-                    <div><div id="top-card"></div><div class="pile-label">버린 카드</div></div>
+                <div class="status">
+                    <span id="dir-text"></span>
+                    <span id="color-now"></span>
+                    <span class="msg" id="msg"></span>
                 </div>
-                <div id="color-now"></div>
-                <div class="msg" id="msg"></div>
+                <div class="piles">
+                    <div id="deck"></div>
+                    <div id="top-card"></div>
+                    <div id="attack-box"></div>
+                </div>
             </div>
             <div id="my-area"></div>
             <div id="host-controls" class="hidden">
@@ -253,7 +271,8 @@
                 • +2 공격 8장, 점프(자물쇠) 8장, 유턴(종이비행기) 8장, 무지개(바람개비) 4장<br>
                 • 7장씩 받고 시작합니다.</p>
                 <h4>▶ 내 차례</h4>
-                <p>• 바닥 카드와 <b>색깔</b>이나 <b>숫자</b>, <b>기능</b>이 같은 카드 1장을 냅니다.<br>
+                <p>• 새로 받은 카드에는 <b>NEW</b> 표시가 붙습니다.<br>
+                • 바닥 카드와 <b>색깔</b>이나 <b>숫자</b>, <b>기능</b>이 같은 카드 1장을 냅니다.<br>
                 • 낼 카드가 없거나 내기 싫으면 더미에서 1장 가져오고 차례를 마칩니다.<br>
                 • 카드를 한 번 누르면 선택, 한 번 더 누르면 냅니다.</p>
                 <h4>✨ 특수 카드</h4>
@@ -285,7 +304,7 @@
         const CONFIG_PATH = '/minus/config.js';
         const FALLBACK_URL = 'https://efjndencakarbucwxfie.supabase.co';
         const FALLBACK_KEY = 'sb_publishable_Lt3gzMPGZTIi4n4GuQZn2g_T3gzTT8c';
-        const GAME_BUILD = 'onecard-v1.2';
+        const GAME_BUILD = 'onecard-v1.3';
         let sb = null;
 
         async function loadSupabaseConfig() {
@@ -417,6 +436,7 @@
         let pub = null, hand = [];
         let selIdx = -1, busy = false, lastSeq = null, lastTickAt = 0, lastBotTickAt = 0, lastWasMyTurn = false;
         let pendingWild = false, resultDismissed = false, lastOc = null, lastBeep = '';
+        let newCards = {};   // 새로 받은 카드: { 카드코드: 장수 }
 
         const $ = id => document.getElementById(id);
         const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -436,8 +456,7 @@
             else if (t === 'A') inner = `<span class="big">+2</span><span class="lbl">공격</span>`;
             else if (t === 'J' || t === 'U') inner = `${ICON[t]}<span class="lbl">${TYPE_NAME[t]}</span>`;
             else inner = `<span class="big">${t}</span>`;
-            const corner = code === 'W0' ? '' : `<span class="corner">${CN[color]}</span>`;
-            return `<div class="oc c${color} ${cls || ''}" ${attrs || ''}>${corner}${inner}</div>`;
+            return `<div class="oc c${color} ${cls || ''}" ${attrs || ''} aria-label="${cardName(code)}">${inner}</div>`;
         }
         function playable(code) {
             const attack = Number(pub.attack || 0);
@@ -621,14 +640,16 @@
             if (!view) { alert('방이 삭제되었습니다.'); goHome(); return; }
             const p = view.pub || {};
             if (!view.me || !p.players || !p.players[myPlayerId]) { alert('퇴장 되었거나 접속이 끊겼습니다.'); goHome(); return; }
+            const prevRound = pub && pub.round;
             pub = p;
             const newHand = sortHand(view.me.hand || []);
             if (newHand.join() !== hand.join()) selIdx = -1;
+            trackNewCards(hand, newHand, p, prevRound);
             hand = newHand;
             isHost = (p.hostId === myPlayerId);
 
             if (p.state === 'LOBBY') {
-                lastSeq = null; resultDismissed = false; lastWasMyTurn = false; lastOc = null;
+                lastSeq = null; resultDismissed = false; lastWasMyTurn = false; lastOc = null; hand = []; newCards = {};
                 closeColor();
                 $('screen-game').classList.add('hidden');
                 $('result-modal').classList.add('hidden');
@@ -659,6 +680,19 @@
 
             if (p.state === 'ENDED') { if (!resultDismissed) showResult(); }
             else { resultDismissed = false; if (p.state === 'ROUND') showResult(); else $('result-modal').classList.add('hidden'); }
+        }
+
+        // 이전 손패와 비교해 새로 들어온 카드를 기억한다. 내가 카드를 내거나 다시 가져올 때까지 표시.
+        function trackNewCards(before, after, p, prevRound) {
+            const ev = p.ev || {};
+            if (!before.length || p.round !== prevRound || ev.kind === 'deal') { newCards = {}; return; }
+            const count = list => list.reduce((m, c) => (m[c] = (m[c] || 0) + 1, m), {});
+            const a = count(before), b = count(after), added = {};
+            Object.keys(b).forEach(c => { if (b[c] > (a[c] || 0)) added[c] = b[c] - (a[c] || 0); });
+            const removed = Object.keys(a).some(c => a[c] > (b[c] || 0));
+            const gained = Object.keys(added).length > 0;
+            if (removed || (gained && ev.kind === 'draw' && ev.pid === myPlayerId)) newCards = added;
+            else Object.keys(added).forEach(c => { newCards[c] = (newCards[c] || 0) + added[c]; });
         }
 
         function sortHand(cards) {
@@ -714,14 +748,13 @@
                 </div>`;
             }).join('');
 
-            $('dir-text').innerText = (pub.dir || 1) === 1 ? '진행 방향 → (위 목록 순서대로)' : '진행 방향 ← (위 목록 거꾸로)';
+            $('dir-text').innerText = (pub.dir || 1) === 1 ? '진행 → (목록 순)' : '진행 ← (거꾸로)';
             const canDraw = isMyTurn();
-            $('deck').innerHTML = `<div class="oc back ${canDraw ? 'go' : ''}" onclick="drawCard()"></div>`;
-            $('deck-label').innerText = `더미 ${pub.deckN}장`;
+            $('deck').innerHTML = `<div class="oc back ${canDraw ? 'go' : ''}" onclick="drawCard()"><span class="deck-count">${pub.deckN}장</span></div>`;
             $('top-card').innerHTML = cardHtml(pub.top, fresh && pub.ev && pub.ev.kind === 'play' ? 'drop' : '');
             const attack = Number(pub.attack || 0);
-            $('color-now').innerHTML = `<span class="color-now"><span class="dot" style="background:var(--${pub.color})"></span>지금 색깔: ${CN[pub.color]}</span>`
-                + (attack > 0 ? `<span class="attack-badge">⚔️ 공격 +${attack}</span>` : '');
+            $('color-now').innerHTML = `<span class="color-now"><span class="dot" style="background:var(--${pub.color})"></span>지금 색깔: ${CN[pub.color]}</span>`;
+            $('attack-box').innerHTML = attack > 0 ? `<span class="attack-badge">⚔️ +${attack}</span>` : '';
             $('msg').innerText = pub.ev ? eventText(pub.ev) : '';
 
             renderMyArea();
@@ -741,7 +774,12 @@
             const attack = Number(pub.attack || 0);
             if (!mine) selIdx = -1;
             const sel = selIdx >= 0 ? hand[selIdx] : null;
-            const cards = hand.map((c, i) => cardHtml(c, `${mine ? (playable(c) ? 'ok' : 'no') : ''} ${i === selIdx ? 'sel' : ''}`, `onclick="tapCard(${i})"`)).join('');
+            const left = Object.assign({}, newCards);
+            const cards = hand.map((c, i) => {
+                const isNew = left[c] > 0;
+                if (isNew) left[c]--;
+                return cardHtml(c, `${mine ? (playable(c) ? 'ok' : 'no') : ''} ${i === selIdx ? 'sel' : ''} ${isNew ? 'new' : ''}`, `onclick="tapCard(${i})"`);
+            }).join('');
             const scroller = area.querySelector('.hand');
             const top = scroller ? scroller.scrollTop : 0;
             const title = mine ? (attack > 0 ? `⚔️ 공격 받는 중! +2로 막거나 ${attack}장 가져가기` : '▶ 내 차례!') : '내 카드';
