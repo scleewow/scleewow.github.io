@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 휴대폰 다크 모드가 색을 멋대로 바꾸지 않도록 밝은 화면으로 고정 -->
+    <meta name="color-scheme" content="only light">
+    <meta name="supported-color-schemes" content="light">
+    <meta name="theme-color" content="#ffffff">
     <title>원카드</title>
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -11,9 +15,10 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
         :root {
-            --bg: #dfe9e2; --panel: #fbfdfb; --soft: #eef5f0; --line: #bcd3c4;
+            color-scheme: only light;
+            --bg: #ffffff; --panel: #ffffff; --soft: #eef5f0; --line: #bcd3c4;
             --ink: #17261e; --muted: #5d7266; --accent: #1f6f54; --accent-d: #155240;
-            --R: #dc2626; --Y: #e0a100; --G: #16a34a; --B: #2563eb;
+            --R: #dc2626; --Y: #f5b800; --G: #16a34a; --B: #2563eb;
             --rainbow: conic-gradient(#ef4444, #f59e0b, #22c55e, #3b82f6, #ef4444);
         }
         body {
@@ -95,7 +100,7 @@
         .hand-head { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 800; margin-bottom: 0.2rem; }
         .hand { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; padding: 14px 4px 6px; max-height: 330px; overflow-y: auto; }
         .hand .oc { cursor: pointer; transition: transform 0.12s; }
-        .hand.playing .oc.no { filter: grayscale(0.4) brightness(0.7); cursor: default; }
+        .hand.playing .oc.no { opacity: 0.4; cursor: default; }
         .hand.playing .oc.ok { transform: translateY(-7px); }
         .hand .oc.sel { transform: translateY(-13px); outline: 4px solid #111827; }
         .actions { display: flex; gap: 0.4rem; }
@@ -280,7 +285,7 @@
         const CONFIG_PATH = '/minus/config.js';
         const FALLBACK_URL = 'https://efjndencakarbucwxfie.supabase.co';
         const FALLBACK_KEY = 'sb_publishable_Lt3gzMPGZTIi4n4GuQZn2g_T3gzTT8c';
-        const GAME_BUILD = 'onecard-v1.1';
+        const GAME_BUILD = 'onecard-v1.2';
         let sb = null;
 
         async function loadSupabaseConfig() {
