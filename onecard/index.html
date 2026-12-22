@@ -137,8 +137,13 @@
             body { padding: 0.35rem; }
             .container { padding: 0.7rem 0.55rem; border-width: 1px; }
             .seats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-            .hand .oc { width: 46px; height: 68px; }
-            .hand .oc .big { font-size: 1.5rem; }
+            /* 7장이 항상 한 줄에 들어가도록 화면 너비의 1/7 */
+            .hand-wrap { padding: 0.5rem 0.3rem; }
+            .hand { gap: 4px; padding: 14px 4px 6px; }
+            .hand .oc { width: calc((100% - 24px) / 7); max-width: 46px; min-width: 0; height: auto; aspect-ratio: 2 / 3; border-radius: 7px; }
+            .hand .oc .big { font-size: 1.35rem; }
+            .hand .oc svg { width: 65%; height: auto; }
+            .hand .oc .lbl { font-size: 0.5rem; white-space: nowrap; }
             header { margin-bottom: 0.5rem; padding-bottom: 0.4rem; }
             h1 { font-size: 1.15rem; }
             .title-icon { width: 1.8rem; height: 1.8rem; }
@@ -304,7 +309,7 @@
         const CONFIG_PATH = '/minus/config.js';
         const FALLBACK_URL = 'https://efjndencakarbucwxfie.supabase.co';
         const FALLBACK_KEY = 'sb_publishable_Lt3gzMPGZTIi4n4GuQZn2g_T3gzTT8c';
-        const GAME_BUILD = 'onecard-v1.3';
+        const GAME_BUILD = 'onecard-v1.4';
         let sb = null;
 
         async function loadSupabaseConfig() {
