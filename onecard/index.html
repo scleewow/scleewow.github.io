@@ -133,7 +133,10 @@
     <div class="container">
         <header>
             <h1><img src="icon.svg" alt="" class="title-icon">원카드</h1>
-            <button class="guide-btn" onclick="openGuide()">📖 게임 설명</button>
+            <div style="display:flex; gap:0.4rem;">
+                <button class="guide-btn" id="sound-btn" onclick="toggleSound()" aria-label="소리 켜기/끄기">🔊</button>
+                <button class="guide-btn" onclick="openGuide()">📖 게임 설명</button>
+            </div>
         </header>
 
         <div id="screen-main">
@@ -260,6 +263,9 @@
                 <h4>🏆 승리</h4>
                 <p>• 마지막 카드는 특수 카드여도 내는 순간 승리합니다.<br>
                 • 방장이 2·3·5승을 정하면 먼저 그만큼 이긴 사람이 최종 승자입니다.</p>
+                <h4>🔊 소리</h4>
+                <p>• 위쪽 🔊 버튼으로 끄고 켭니다. 설정은 이 기기에 저장됩니다.<br>
+                • 새로고침한 뒤에는 화면을 한 번 눌러야 소리가 납니다.</p>
                 <h4>🤖 AI 봇 · 재접속</h4>
                 <p>• 방장이 대기실에서 쉬움·보통·어려움 봇을 추가할 수 있습니다.<br>
                 • 같은 기기·브라우저라면 새로고침해도 자리가 유지됩니다.<br>
@@ -274,7 +280,7 @@
         const CONFIG_PATH = '/minus/config.js';
         const FALLBACK_URL = 'https://efjndencakarbucwxfie.supabase.co';
         const FALLBACK_KEY = 'sb_publishable_Lt3gzMPGZTIi4n4GuQZn2g_T3gzTT8c';
-        const GAME_BUILD = 'onecard-v1.0';
+        const GAME_BUILD = 'onecard-v1.1';
         let sb = null;
 
         async function loadSupabaseConfig() {
@@ -405,7 +411,7 @@
         let roomCode = '', myPlayerId = '', myNickname = '', isHost = false;
         let pub = null, hand = [];
         let selIdx = -1, busy = false, lastSeq = null, lastTickAt = 0, lastBotTickAt = 0, lastWasMyTurn = false;
-        let pendingWild = false, resultDismissed = false;
+        let pendingWild = false, resultDismissed = false, lastOc = null, lastBeep = '';
 
         const $ = id => document.getElementById(id);
         const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -436,8 +442,97 @@
         }
         const isMyTurn = () => pub && pub.state === 'PLAY' && pub.turn === myPlayerId;
 
+        // ===== 효과음 (파일 없이 브라우저에서 직접 만든다) =====
+        let actx = null, noiseBuf = null;
+        let soundOn = store.get('oc_sound') !== 'off';
+        // 휴대폰은 화면을 한 번 누른 뒤에야 소리를 낼 수 있다.
+        function unlockAudio() {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            try {
+                if (!actx) actx = new AC();
+                if (actx.state !== 'running') actx.resume();
+            } catch (e) {}
+        }
+        ['pointerdown', 'touchend', 'keydown'].forEach(t => document.addEventListener(t, unlockAudio, true));
+
+        function tone(freq, at, dur, type = 'sine', vol = 0.18, to = 0) {
+            const t = actx.currentTime + at;
+            const o = actx.createOscillator(), g = actx.createGain();
+            o.type = type;
+            o.frequency.setValueAtTime(freq, t);
+            if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            o.connect(g).connect(actx.destination);
+            o.start(t); o.stop(t + dur + 0.02);
+        }
+        // 카드가 스치는 소리
+        function swish(at, dur, freq, vol = 0.35) {
+            if (!noiseBuf) {
+                noiseBuf = actx.createBuffer(1, actx.sampleRate / 2, actx.sampleRate);
+                const d = noiseBuf.getChannelData(0);
+                for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+            }
+            const t = actx.currentTime + at;
+            const src = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
+            src.buffer = noiseBuf;
+            f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 0.9;
+            g.gain.setValueAtTime(vol, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            src.connect(f).connect(g).connect(actx.destination);
+            src.start(t); src.stop(t + dur + 0.02);
+        }
+        const SOUNDS = {
+            deal:    () => { for (let i = 0; i < 7; i++) swish(i * 0.08, 0.07, 2600); },
+            play:    () => { swish(0, 0.09, 1800, 0.5); tone(220, 0.01, 0.08, 'triangle', 0.14); },
+            draw:    () => { swish(0, 0.14, 3200); swish(0.1, 0.12, 2400, 0.2); },
+            attack:  () => { tone(200, 0, 0.16, 'sawtooth', 0.16, 90); tone(200, 0.17, 0.25, 'sawtooth', 0.18, 70); },
+            hit:     () => { for (let i = 0; i < 4; i++) swish(i * 0.09, 0.08, 2800); tone(300, 0, 0.45, 'square', 0.08, 80); },
+            jump:    () => tone(300, 0, 0.22, 'square', 0.1, 900),
+            uturn:   () => { tone(800, 0, 0.15, 'sine', 0.18, 350); tone(350, 0.15, 0.18, 'sine', 0.18, 800); },
+            rainbow: () => [523, 659, 784, 988, 1175].forEach((f, i) => tone(f, i * 0.06, 0.22, 'sine', 0.14)),
+            one:     () => { tone(880, 0, 0.14, 'square', 0.12); tone(1319, 0.14, 0.3, 'square', 0.12); },
+            caught:  () => { for (let i = 0; i < 3; i++) tone(950, i * 0.13, 0.09, 'sawtooth', 0.13, 600); },
+            alert:   () => { tone(660, 0, 0.1, 'triangle', 0.16); tone(660, 0.14, 0.1, 'triangle', 0.16); },
+            turn:    () => { tone(587, 0, 0.12, 'sine', 0.2); tone(880, 0.11, 0.2, 'sine', 0.2); },
+            tick:    () => tone(1200, 0, 0.05, 'square', 0.08),
+            win:     () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * 0.13, i === 5 ? 0.5 : 0.14, 'triangle', 0.22)),
+            lose:    () => [392, 349, 294].forEach((f, i) => tone(f, i * 0.18, 0.25, 'triangle', 0.18))
+        };
+        function sfx(name, delay = 0) {
+            if (!soundOn || !actx || actx.state !== 'running' || document.hidden) return;
+            setTimeout(() => { try { SOUNDS[name](); } catch (e) {} }, delay);
+        }
+        function updateSoundButton() { $('sound-btn').innerText = soundOn ? '🔊' : '🔇'; }
+        function toggleSound() {
+            soundOn = !soundOn;
+            store.set('oc_sound', soundOn ? 'on' : 'off');
+            updateSoundButton();
+            if (soundOn) { unlockAudio(); setTimeout(() => sfx('turn'), 60); }
+        }
+
+        // 새로 일어난 일에 맞는 소리
+        function eventSound(ev) {
+            if (pub.winner && (pub.state === 'ENDED' || pub.state === 'ROUND')) {
+                sfx('play');
+                sfx(pub.winner === myPlayerId || !seats().includes(myPlayerId) ? 'win' : 'lose', 250);
+                return;
+            }
+            if (ev.kind === 'deal') return sfx('deal');
+            if (ev.kind === 'call') return sfx('one');
+            if (ev.kind === 'catch') return sfx('caught');
+            if (ev.kind === 'draw') return sfx(ev.attack ? 'hit' : 'draw');
+            sfx('play');
+            const t = ev.card.slice(1);
+            const extra = ev.card === 'W0' ? 'rainbow' : t === 'A' ? 'attack' : t === 'J' ? 'jump' : t === 'U' ? 'uturn' : '';
+            if (extra) sfx(extra, 90);
+        }
+
         // ===== 시작 / 입장 =====
         window.onload = function () {
+            updateSoundButton();
             myPlayerId = store.get('oc_playerId') || 'p_' + Math.random().toString(36).substring(2, 10);
             store.set('oc_playerId', myPlayerId);
             const qr = new URLSearchParams(window.location.search).get('room');
@@ -528,7 +623,7 @@
             isHost = (p.hostId === myPlayerId);
 
             if (p.state === 'LOBBY') {
-                lastSeq = null; resultDismissed = false; lastWasMyTurn = false;
+                lastSeq = null; resultDismissed = false; lastWasMyTurn = false; lastOc = null;
                 closeColor();
                 $('screen-game').classList.add('hidden');
                 $('result-modal').classList.add('hidden');
@@ -542,11 +637,19 @@
 
             const ev = p.ev;
             const fresh = ev && lastSeq !== null && ev.seq !== lastSeq;
+            const firstView = lastSeq === null;
             if (ev) lastSeq = ev.seq;
             renderGame(fresh);
-            if (fresh) announce(ev);
+            if (fresh) { announce(ev); eventSound(ev); }
+            else if (firstView && ev && ev.kind === 'deal') eventSound(ev);
+            // 누군가 카드가 1장 남으면 알림음
+            if (p.state === 'PLAY' && p.oc && p.oc !== lastOc) sfx('alert', 350);
+            lastOc = p.oc || null;
 
-            if (isMyTurn() && !lastWasMyTurn && navigator.vibrate) { try { navigator.vibrate(80); } catch (e) {} }
+            if (isMyTurn() && !lastWasMyTurn) {
+                sfx('turn', fresh ? 550 : 0);
+                if (navigator.vibrate) { try { navigator.vibrate(80); } catch (e) {} }
+            }
             lastWasMyTurn = isMyTurn();
 
             if (p.state === 'ENDED') { if (!resultDismissed) showResult(); }
@@ -752,6 +855,11 @@
             const remain = Math.max(0, Math.ceil((Number(pub.deadline) - serverNow()) / 1000));
             el.innerText = `⏱️ ${remain}초`;
             el.classList.toggle('timer-warning', remain <= 5);
+            // 내 차례 마지막 5초는 똑딱 소리
+            if (isMyTurn() && remain > 0 && remain <= 5 && lastBeep !== `${pub.deadline}:${remain}`) {
+                lastBeep = `${pub.deadline}:${remain}`;
+                sfx('tick');
+            }
         }
 
         function tick() {
