@@ -184,7 +184,7 @@
             <div class="card">
                 <h3 id="join-card-title">게임 참가하기</h3>
                 <input type="text" id="nickname-input" maxlength="20" placeholder="사용할 닉네임을 입력하세요">
-                <input type="text" id="room-code-input" placeholder="방 코드 입력 (예: AB12)">
+                <input type="text" id="room-code-input" inputmode="numeric" maxlength="6" placeholder="방 코드 6자리 숫자 입력">
                 <button class="secondary" onclick="joinRoom()">입장하기</button>
             </div>
         </div>
@@ -319,7 +319,7 @@
         const CONFIG_PATH = '/minus/config.js';
         const FALLBACK_URL = 'https://efjndencakarbucwxfie.supabase.co';
         const FALLBACK_KEY = 'sb_publishable_Lt3gzMPGZTIi4n4GuQZn2g_T3gzTT8c';
-        const GAME_BUILD = 'onecard-v1.8';
+        const GAME_BUILD = 'onecard-v1.9';
         let sb = null;
 
         async function loadSupabaseConfig() {
@@ -609,7 +609,7 @@
             if (!inputKey) return alert('방 생성 인증키를 입력하세요.');
             const inputHash = await hashPassword(inputKey);
             for (let attempt = 0; attempt < 5; attempt++) {
-                const candidate = Math.random().toString(36).substring(2, 6).toUpperCase();
+                const candidate = String(Math.floor(100000 + Math.random() * 900000));   // 숫자 6자리
                 const res = await sbCall('oc_create', { p_code: candidate, p_create_hash: inputHash, p_pid: myPlayerId, p_key: myPlayerKey, p_name: myNickname });
                 if (res.error) {
                     const c = res.error.code;
