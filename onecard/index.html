@@ -312,7 +312,7 @@
         const CONFIG_PATH = '/minus/config.js';
         const FALLBACK_URL = 'https://efjndencakarbucwxfie.supabase.co';
         const FALLBACK_KEY = 'sb_publishable_Lt3gzMPGZTIi4n4GuQZn2g_T3gzTT8c';
-        const GAME_BUILD = 'onecard-v1.6';
+        const GAME_BUILD = 'onecard-v1.7';
         let sb = null;
 
         async function loadSupabaseConfig() {
@@ -682,7 +682,6 @@
 
             if (isMyTurn() && !lastWasMyTurn) {
                 sfx('turn', fresh ? 550 : 0);
-                if (navigator.vibrate) { try { navigator.vibrate(80); } catch (e) {} }
             }
             lastWasMyTurn = isMyTurn();
 
