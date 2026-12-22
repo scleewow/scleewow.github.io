@@ -71,6 +71,13 @@
         .seat .info b { color: var(--ink); font-size: 0.95rem; }
         .seat.one { background: #fee2e2; }
 
+        /* 진행 방향 화살표: 각 자리에서 다음 차례 쪽을 가리킨다. */
+        #seats.seats { column-gap: 20px; padding: 0 17px; }
+        .seat::after { position: absolute; top: 50%; transform: translateY(-50%); width: 20px; text-align: center; font-size: 0.8rem; line-height: 1; color: #8aa596; pointer-events: none; }
+        .seats.cw .seat::after { content: '▶'; left: calc(100% + 2px); }
+        .seats.ccw .seat::after { content: '◀'; right: calc(100% + 2px); }
+        .seats .seat.turn::after { color: #ea580c; font-size: 1.15rem; animation: pulse 1s infinite; }
+
         /* 테이블 */
         .table { background: radial-gradient(ellipse at center, #2b8a69, #175340); border-radius: 14px; padding: 0.55rem; color: #fff; margin-bottom: 0.5rem; text-align: center; }
         .table { display: flex; align-items: center; gap: 0.6rem; }
@@ -226,14 +233,13 @@
             <div id="seats" class="seats"></div>
             <div class="table">
                 <div class="status">
-                    <span id="dir-text"></span>
                     <span id="color-now"></span>
                     <span id="attack-box"></span>
                     <span class="msg" id="msg"></span>
                 </div>
                 <div class="piles">
-                    <div id="deck"></div>
                     <div id="top-card"></div>
+                    <div id="deck"></div>
                 </div>
             </div>
             <div id="my-area"></div>
@@ -279,6 +285,7 @@
                 • +2 공격 8장, 점프(자물쇠) 8장, 유턴(종이비행기) 8장, 무지개(바람개비) 4장<br>
                 • 7장씩 받고 시작합니다.</p>
                 <h4>▶ 내 차례</h4>
+                <p>• 플레이어 사이의 화살표가 진행 방향입니다. 주황색 화살표는 지금 차례에서 다음으로 가는 쪽입니다.</p>
                 <p>• 새로 받은 카드에는 <b>NEW</b> 표시가 붙습니다.<br>
                 • 바닥 카드와 <b>색깔</b>이나 <b>숫자</b>, <b>기능</b>이 같은 카드 1장을 냅니다.<br>
                 • 낼 카드가 없거나 내기 싫으면 더미에서 1장 가져오고 차례를 마칩니다.<br>
@@ -312,7 +319,7 @@
         const CONFIG_PATH = '/minus/config.js';
         const FALLBACK_URL = 'https://efjndencakarbucwxfie.supabase.co';
         const FALLBACK_KEY = 'sb_publishable_Lt3gzMPGZTIi4n4GuQZn2g_T3gzTT8c';
-        const GAME_BUILD = 'onecard-v1.7';
+        const GAME_BUILD = 'onecard-v1.8';
         let sb = null;
 
         async function loadSupabaseConfig() {
@@ -755,7 +762,7 @@
                 </div>`;
             }).join('');
 
-            $('dir-text').innerText = (pub.dir || 1) === 1 ? '진행 → (목록 순)' : '진행 ← (거꾸로)';
+            $('seats').className = `seats ${(pub.dir || 1) === 1 ? 'cw' : 'ccw'}`;
             const canDraw = isMyTurn();
             $('deck').innerHTML = `<div class="oc back ${canDraw ? 'go' : ''}" onclick="drawCard()"><span class="deck-count">${pub.deckN}장</span></div>`;
             $('top-card').innerHTML = cardHtml(pub.top, fresh && pub.ev && pub.ev.kind === 'play' ? 'drop' : '');
