@@ -72,19 +72,18 @@
         .seat.one { background: #fee2e2; }
 
         /* 테이블 */
-        .table { background: radial-gradient(ellipse at center, #2b8a69, #175340); border-radius: 14px; padding: 0.4rem 0.5rem 0.55rem; color: #fff; margin-bottom: 0.5rem; text-align: center; }
-        .status { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 0.5rem; row-gap: 0.15rem; font-size: 0.76rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4; }
-        .status .color-now { display: inline-flex; align-items: center; gap: 0.25rem; background: rgba(0,0,0,0.3); border-radius: 999px; padding: 0.05rem 0.5rem; white-space: nowrap; }
+        .table { background: radial-gradient(ellipse at center, #2b8a69, #175340); border-radius: 14px; padding: 0.55rem; color: #fff; margin-bottom: 0.5rem; text-align: center; }
+        .table { display: flex; align-items: center; gap: 0.6rem; }
+        .status { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; font-size: 0.8rem; font-weight: 700; line-height: 1.35; text-align: left; word-break: keep-all; overflow-wrap: anywhere; }
+        .status .color-now { display: inline-flex; align-items: center; gap: 0.25rem; background: rgba(0,0,0,0.3); border-radius: 999px; padding: 0.1rem 0.55rem; white-space: nowrap; }
         .status .msg { color: #fef9c3; }
         .dot { width: 0.75rem; height: 0.75rem; border-radius: 50%; border: 2px solid #fff; display: inline-block; }
-        .piles { display: grid; grid-template-columns: 1fr auto auto 1fr; align-items: center; column-gap: 0.9rem; }
+        .piles { display: flex; gap: 0.7rem; flex: 0 0 auto; }
         .piles .oc { width: 76px; height: 112px; }
         .piles .oc .big { font-size: 2.7rem; }
         .piles .oc svg { width: 46px; height: 46px; }
         .piles .oc .lbl { font-size: 0.75rem; }
         .piles .deck-count { font-size: 0.95rem; }
-        .piles > #deck { grid-column: 2; }
-        .piles > #attack-box { text-align: left; }
         .deck-count { font-size: 0.85rem; font-weight: 900; background: rgba(0,0,0,0.55); border-radius: 999px; padding: 0.05rem 0.45rem; white-space: nowrap; }
         .attack-badge { display: inline-block; background: #dc2626; border: 2px solid #fecaca; border-radius: 999px; padding: 0.15rem 0.5rem; font-weight: 900; font-size: 0.8rem; white-space: nowrap; animation: pulse 1s infinite; }
 
@@ -229,12 +228,12 @@
                 <div class="status">
                     <span id="dir-text"></span>
                     <span id="color-now"></span>
+                    <span id="attack-box"></span>
                     <span class="msg" id="msg"></span>
                 </div>
                 <div class="piles">
                     <div id="deck"></div>
                     <div id="top-card"></div>
-                    <div id="attack-box"></div>
                 </div>
             </div>
             <div id="my-area"></div>
@@ -313,7 +312,7 @@
         const CONFIG_PATH = '/minus/config.js';
         const FALLBACK_URL = 'https://efjndencakarbucwxfie.supabase.co';
         const FALLBACK_KEY = 'sb_publishable_Lt3gzMPGZTIi4n4GuQZn2g_T3gzTT8c';
-        const GAME_BUILD = 'onecard-v1.5';
+        const GAME_BUILD = 'onecard-v1.6';
         let sb = null;
 
         async function loadSupabaseConfig() {
